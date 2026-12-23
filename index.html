@@ -20,21 +20,20 @@
     width: 914px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     transform-origin: center center;
-    will-change: transform;
   }
   .gba-box { background: #fdf6e3; border: 3px solid #5c3a21; border-radius: 10px; box-shadow: inset 0 0 0 2px #fffbf0, 0 5px 0 #3b2313; }
   .gba-btn {
     background: #f6b93b; color: #3e2723; font-family: inherit; font-weight: 800; border: 2.5px solid #5c3a21; border-radius: 7px;
-    box-shadow: inset 0 2px 0 #fde3a7, 0 3px 0 #8c5319; cursor: pointer; transition: transform 0.08s, filter 0.1s;
+    box-shadow: inset 0 2px 0 #fde3a7, 0 3px 0 #8c5319; cursor: pointer; transition: filter 0.08s, box-shadow 0.08s;
   }
-  .gba-btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
-  .gba-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #8c5319; }
+  .gba-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .gba-btn:active:not(:disabled) { filter: brightness(0.94); box-shadow: inset 0 2px 3px rgba(0,0,0,0.22), 0 1px 0 #8c5319; }
   .gba-btn:disabled { background: #e2d8c3; color: #9c8c74; border-color: #a89882; box-shadow: none; cursor: not-allowed; }
 
   #hud { width: 906px; display: flex; flex-direction: column; padding: 6px 10px; margin-bottom: 8px; }
   .hud-row-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .hud-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .hud-row-sub { width: 100%; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .hud-row-sub { width: 100%; min-height: 24px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .hud-row-sub > * { margin-top: 5px; }
   .brand { font-weight: 900; background: #5c3a21; color: #fde68a; padding: 4px 9px; border-radius: 6px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
   .stats { display: flex; gap: 4px; font-size: 11px; font-weight: 800; align-items: center; flex-wrap: nowrap; }
@@ -80,6 +79,19 @@
   #resign-modal { position: absolute; inset: 0; background: rgba(24, 18, 42, 0.88); display: none; align-items: center; justify-content: center; z-index: 42; }
   #rename-modal { position: absolute; inset: 0; background: rgba(24, 18, 42, 0.86); display: none; align-items: center; justify-content: center; z-index: 44; }
   #reset-modal { position: absolute; inset: 0; background: rgba(24, 18, 42, 0.88); display: none; align-items: center; justify-content: center; z-index: 46; }
+  #event-modal { position: absolute; inset: 0; background: rgba(24, 18, 42, 0.88); display: none; align-items: center; justify-content: center; z-index: 45; }
+  .ecto-pill { background: #ecfeff; border-color: #0891b2; color: #155e75; }
+  #slime-cool-badge { background: #ccfbf1; color: #115e59; border-color: #0f766e; }
+  #curse-badge { background: #3b0764; color: #f5d0fe; border-color: #c084fc; }
+  #break-comm-badge { background: #fef3c7; color: #92400e; }
+  #break-comm-badge.severe { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+  #gadgets-hud { display: none; gap: 4px; align-items: center; }
+  .gadget-chip { font-size: 10.5px; font-weight: 900; padding: 2px 6px; border: 2px solid #5c3a21; border-radius: 6px; background: #e0f2fe; color: #0c4a6e; cursor: pointer; font-family: inherit; }
+  .gadget-chip:hover:not(:disabled) { filter: brightness(1.08); }
+  .gadget-chip:disabled { opacity: 0.48; cursor: not-allowed; background: #e2e8f0; color: #64748b; }
+  .gadget-chip.active { background: #38bdf8; color: #0f172a; border-color: #0284c7; }
+  .cursed-card { background: #faf5ff; border-color: #7e22ce; }
+  .cursed-card.cleansed { background: #f0fdf4; border-color: #15803d; }
   #rename-btn { background: #f6b93b; color: #3e2723; border-color: #3e2723; box-shadow: 0 2px 0 #3e2723; padding: 2px 7px; font-size: 10.5px; margin-left: 6px; }
   #brand-name { cursor: pointer; }
   #brand-name:hover { filter: brightness(1.12); }
@@ -103,7 +115,7 @@
   .reloc-card p { font-size: 12px; text-align: left; line-height: 1.4; }
 
   .hud-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  #open-laptop-btn, #break-btn, #mute-btn, #lang-btn, #relocate-btn { padding: 4px 8px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+  #open-laptop-btn, #break-btn, #mute-btn, #fs-btn, #lang-btn, #relocate-btn { padding: 4px 8px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
   .start-lang-row { display: flex; gap: 8px; margin-top: 2px; }
   .lang-pill { padding: 5px 14px; font-size: 12px; background: #262b40; color: #cbd5e1; border: 2px solid #475569; border-radius: 7px; cursor: pointer; font-weight: 800; font-family: inherit; transition: all 0.1s; }
   .lang-pill:hover { border-color: #78e08f; color: #fff; }
@@ -162,7 +174,7 @@
     box-shadow: inset 0 2px 0 #bbf7d0, 0 4px 0 #1e6b34, 0 0 22px rgba(120, 224, 143, 0.4);
     display: none;
   }
-  #start-game-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+  #start-game-btn:hover:not(:disabled) { filter: brightness(1.1); }
   .start-sub { font-size: 11.5px; font-weight: 700; color: #94a3b8; }
 
   #intro-modal { position: absolute; inset: 0; background: rgba(24, 18, 42, 0.86); display: none; align-items: center; justify-content: center; z-index: 40; }
@@ -186,8 +198,8 @@
   .laptop-tabs { display: flex; gap: 5px; padding: 9px 12px 0 12px; background: #eedcb5; border-bottom: 3px solid #8c6239; }
   .tab-btn { padding: 6px 10px; font-size: 11.5px; background: #e2cfa4; color: #5c3a21; border: 2.5px solid #8c6239; border-bottom: none; border-radius: 8px 8px 0 0; box-shadow: none; margin-bottom: -3px; }
   .tab-btn.active { background: #fdf6e3; color: #3e2723; border-color: #5c3a21; padding-bottom: 9px; z-index: 2; }
-  .close-btn { background: #e55039; color: #fff; border-color: #7f1d1d; box-shadow: 0 2px 0 #7f1d1d; padding: 3px 10px; font-size: 11px; }
-  .reset-btn { background: #8c6239; color: #fff; border-color: #3e2723; box-shadow: 0 2px 0 #3e2723; padding: 3px 8px; font-size: 10.5px; margin-right: 6px; }
+  .close-btn { background: #e55039; color: #fff; border-color: #7f1d1d; box-shadow: 0 2px 0 #7f1d1d; padding: 5px 13px; font-size: 11.5px; }
+  .reset-btn { background: #8c6239; color: #fff; border-color: #3e2723; box-shadow: 0 2px 0 #3e2723; padding: 5px 10px; font-size: 11px; margin-right: 6px; }
   .laptop-body { flex: 1; min-height: 0; display: flex; overflow: hidden; padding: 10px; background: #fdf6e3; gap: 10px; }
 
   #mail-tab { flex: 1; min-height: 0; display: flex; gap: 10px; overflow: hidden; }
@@ -203,7 +215,7 @@
   .email-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .email-sender { font-weight: 900; font-size: 12.5px; }
   .badge { color: #fff; font-size: 9.5px; padding: 1px 5px; border-radius: 4px; margin-right: 4px; font-weight: 800; }
-  .em-badge { background: #e55039; } .boss-badge { background: #8e44ad; } .dirty-badge { background: #6ab04c; } .fallen-badge { background: #991b1b; } .horde-badge { background: #15803d; }
+  .em-badge { background: #e55039; } .boss-badge { background: #8e44ad; } .dirty-badge { background: #6ab04c; } .fallen-badge { background: #991b1b; } .horde-badge { background: #15803d; } .emf-badge { background: #0891b2; } .stealth-badge { background: #4f46e5; }
   .email-pay { font-size: 11.5px; font-weight: 900; color: #1b5e20; background: #dcfce7; padding: 1px 6px; border: 1.5px solid #2e7d32; border-radius: 5px; }
   .email-subj { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5d4037; }
   .email-meta { margin-top: 4px; font-size: 11px; font-weight: 800; color: #8d6e63; display: flex; justify-content: space-between; }
@@ -265,12 +277,14 @@
         <div class="stat-pill city-pill" id="city-hud">🏙️ ПГТ (40к)</div>
         <div class="stat-pill notes">📜 <span id="notes-val">0/5</span></div>
         <div class="stat-pill bulb-pill" id="bulbs-hud" title="Запасные лампочки [R]">💡 <span id="bulbs-val">1</span></div>
+        <div class="stat-pill ecto-pill" id="ecto-hud" title="Эктоплазма">🧪 <span id="ecto-val">0</span></div>
         <div class="stat-pill photo-pill" id="photos-hud" title="Свежие фото призраков [C / ПКМ]">📸 <span id="photos-val">0</span></div>
       </div>
     </div>
     <div class="hud-right">
       <button id="lang-btn" class="gba-btn" title="Language / Язык / Idioma">🌐 RU</button>
       <button id="mute-btn" class="gba-btn" title="Музыка вкл/выкл [M]">🔊</button>
+      <button id="fs-btn" class="gba-btn" title="На весь экран">⛶</button>
       <button id="relocate-btn" class="gba-btn">🚚 ПЕРЕЕЗД</button>
       <button id="break-btn" class="gba-btn">☕ ПЕРЕРЫВ</button>
       <button id="open-laptop-btn" class="gba-btn"><span id="laptop-btn-label">💻 НОУТ</span> (<span id="btn-mail-cnt">0</span>)</button>
@@ -289,6 +303,14 @@
     <div class="mini-badge" id="mag-badge">📰 ЖУРНАЛ</div>
     <div class="mini-badge" id="rent-badge">🏠 АРЕНДА</div>
     <div class="mini-badge" id="salary-badge">💼 ЗП</div>
+    <div class="mini-badge" id="slime-cool-badge">🧪 ОХЛАЖД.</div>
+    <div class="mini-badge" id="curse-badge">🧿 ПРОКЛЯТИЕ</div>
+    <div class="mini-badge" id="break-comm-badge">☕ КОМИССИЯ</div>
+    <div id="gadgets-hud">
+      <button class="gadget-chip" id="g-freeze-btn">[1] ❄️0</button>
+      <button class="gadget-chip" id="g-lure-btn">[2] 🧲0</button>
+      <button class="gadget-chip" id="g-cryo-btn">[3] 🧊0</button>
+    </div>
   </div>
 </div>
 
@@ -381,6 +403,15 @@
     </div>
   </div>
 
+  <div id="event-modal">
+    <div class="intro-card gba-box" style="width:540px;">
+      <h2 id="event-title">📋 СОБЫТИЕ</h2>
+      <p id="event-desc" style="font-size:13.5px;"></p>
+      <div id="event-detail" class="review-box" style="display:none;width:100%;margin-top:0;"></div>
+      <div id="event-actions" class="resign-opts"></div>
+    </div>
+  </div>
+
   <div id="activity-modal" class="gba-box">
     <div class="act-bar">
       <span id="act-title">🎮 РЕЖИМ ОТДЫХА</span>
@@ -457,18 +488,41 @@ const gameStorage = {
 };
 
 // --- АВТОМАСШТАБИРОВАНИЕ ПОД IFRAME И FULLSCREEN ---
+let lastStageScale = -1;
 function fitStageToViewport() {
   const stage = document.getElementById('yt-stage');
   if (!stage) return;
   const sw = stage.offsetWidth || 914;
   const sh = stage.offsetHeight || 665;
-  const vw = Math.max(320, window.innerWidth - 12);
-  const vh = Math.max(240, window.innerHeight - 12);
-  const scale = Math.min(vw / sw, vh / sh);
-  stage.style.transform = `scale(${scale.toFixed(4)})`;
+  const vw = Math.max(320, window.innerWidth - 8);
+  const vh = Math.max(240, window.innerHeight - 8);
+  const rawScale = Math.min(vw / sw, vh / sh);
+  const scale = (rawScale >= 0.99 && rawScale <= 1.02) ? 1 : rawScale;
+  if (Math.abs(scale - lastStageScale) < 0.004) return;
+  lastStageScale = scale;
+  stage.style.transform = scale === 1 ? 'none' : `scale(${scale.toFixed(4)})`;
 }
 window.addEventListener('resize', fitStageToViewport);
-document.addEventListener('fullscreenchange', fitStageToViewport);
+function isDocFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function updateFsButton() {
+  if (typeof fsBtn !== 'undefined' && fsBtn) fsBtn.textContent = isDocFullscreen() ? '🗗' : '⛶';
+}
+function toggleFullscreen() {
+  try {
+    if (isDocFullscreen()) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) ex.call(document);
+    } else {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) req.call(el);
+    }
+  } catch (_) {}
+}
+document.addEventListener('fullscreenchange', () => { updateFsButton(); fitStageToViewport(); });
+document.addEventListener('webkitfullscreenchange', () => { updateFsButton(); fitStageToViewport(); });
 window.addEventListener('DOMContentLoaded', () => {
   fitStageToViewport();
   const stage = document.getElementById('yt-stage');
@@ -912,7 +966,123 @@ const I18N = {
     toastRenamed: '✏️ Имя изменено на «{name}»!',
     resetModalTitle: '⚠️ НАЧАТЬ ЗАНОВО?',
     resetModalDesc: 'Весь прогресс, деньги, офис, команда и города будут сброшены. Ты начнёшь путь с нуля — с обучения и выбора имени.',
-    resetModalYes: 'СБРОСИТЬ ВСЁ'
+    resetModalYes: 'СБРОСИТЬ ВСЁ',
+    ectoTip: 'Эктоплазма — выпадает с призраков, тратится на гаджеты в «Снаряжении»',
+    slimeCoolBadge: '🧪 ОХЛАЖД. +70%',
+    toastSlimeCoolBuff: '🧪 Мини-слизни сыты! На следующий выезд пушка охлаждается на 70% быстрее!',
+    arcadeGoalLabel: 'Цель: {goal}',
+    toastArcadeRecord: '🏆 Дневной рекорд побит! Мораль штата +30%, все заявления на увольнение отозваны (+10 уюта)!',
+    breakCommShort: '☕ Отдых {time} (-40% ком.)',
+    breakCommSevere: '☕ Отдых {time} (всего $10–100!)',
+    toastAgentBreakComm: '✅ {name} закрыл заказ (+${pay}, комиссия 40% за перерыв)',
+    toastAgentBreakSevere: '💸 Ты отдыхаешь >10 мин! {name} забрал почти всё — тебе пришло лишь +${pay}!',
+    gadgetFreezeTitle: '❄️ Граната-заморозка [1]',
+    gadgetFreezeDesc: 'Замораживает всех призраков и зомби на 4.5с (босса на 2.8с).',
+    gadgetLureTitle: '🧲 Экто-приманка [2]',
+    gadgetLureDesc: 'Ставит маяк на 6с — стягивает всех призраков в одну точку.',
+    gadgetCryoTitle: '🧊 Крио-картридж [3]',
+    gadgetCryoDesc: 'Сбрасывает перегрев и даёт 12с стрельбы без нагрева пушки.',
+    gadgetCraftBtn: 'Скрафтить — {cost} 🧪',
+    gadgetHaveTag: 'ЕСТЬ: {n}/3',
+    gadgetFullBtn: '✓ МАКС. (3/3)',
+    toastGadgetCrafted: '🧪 Скрафчено: {name}!',
+    toastGadgetUsedFreeze: '❄️ Заморозка! Все враги скованы льдом!',
+    toastGadgetUsedLure: '🧲 Экто-приманка активна (6с)!',
+    toastGadgetUsedCryo: '🧊 Крио-картридж! 12с без перегрева!',
+    toastNoGadget: '❌ Нет гаджета! Скрафти за эктоплазму во вкладке «⚡ Снаряжение».',
+    floatFrozen: '❄️ ЗАМОРОЖЕН!',
+    floatEcto: '+{n} 🧪',
+    inspTitle: '📋 ПРОВЕРКА ИНСПЕКТОРА',
+    inspOkDesc: 'Инспектор осмотрел офис: чисто, уютно, никаких нарушений! Агентство получает премиальный грант.',
+    inspOkDetail: '✅ Нарушений не найдено! Грант: <strong>+${grant}</strong> и рейтинг <strong>+0.2 ★</strong>.',
+    inspLowDesc: 'Инспектор осмотрел офис: нарушений нет, но помещение пока скромное. Обустраивай офис для крупных грантов!',
+    inspLowDetail: 'ℹ️ Выдано пособие на обустройство: <strong>+${grant}</strong>.',
+    inspBadDesc: 'Инспектор в ярости от состояния офиса! Выписан санитарный штраф.',
+    inspBadDetail: '⚠️ Нарушения: {reasons}.<br>Штраф: <strong>-${fine}</strong> и рейтинг <strong>-0.2 ★</strong>.',
+    inspReasonPuddle: 'лужи от кота ({n})',
+    inspReasonPlant: 'разбитый горшок на полу',
+    inspReasonDry: 'засохшие цветы',
+    eventOkBtn: 'ПОНЯТНО',
+    cursedDropTitle: '🧿 НАЙДЕН ПРОКЛЯТЫЙ АРТЕФАКТ!',
+    cursedDropDesc: 'На месте выезда ты обнаружил редкий паранормальный трофей: <strong>{icon} {name}</strong>. Его можно выгодно продать или поставить в офис ради мощного баффа — но с тяжёлым проклятием!',
+    cursedBuffLbl: '✨ Бафф в офисе:',
+    cursedSideLbl: '☠️ Жёсткая побочка:',
+    cursedSellBtn: '💰 Продать скупщику (+${price})',
+    cursedKeepBtn: '🧿 Поставить в офис (принять проклятие на {runs} личных заказов)',
+    toastCursedSold: '💰 Артефакт «{name}» продан за +${price}!',
+    toastCursedKept: '🧿 «{name}» установлен в офисе! Проклятие продлится {runs} личных заказов.',
+    toastCurseLifted: '✨ Проклятие «{name}» полностью снято! Бафф теперь работает без побочек!',
+    cursedLeftTag: '☠️ ОСТАЛОСЬ: {left}/{max}',
+    cursedCleanTag: '✨ ОЧИЩЕН',
+    cursedExorciseBtn: '✝️ Снять проклятие и продать (-$1000)',
+    cursedSellCleanBtn: '💰 Продать (+${price})',
+    toastCursedRemoved: '✝️ Проклятый артефакт «{name}» убран из офиса.',
+    curseBadgeText: '🧿 ПРОКЛЯТИЕ ({n})',
+    curseBadgeTip: 'Активны проклятые артефакты — смотри подробности во вкладке «🛋️ Офис»',
+    fsTip: 'На весь экран',
+    badgeEmf: 'EMF',
+    badgeStealth: 'СТЕЛС',
+    tagEmf: '📡 Поиск ({n})',
+    tagStealth: '🤫 Стелс',
+    emfWarning: '📡 Режим EMF («горячо-холодно»): бластер отключён. Ориентируйся по сигналу датчика, найди {n} проклятых предмета и запечатай их на [E] или ЛКМ!',
+    stealthWarning: '🤫 Тихий заказ (Стелс): стрелять из бластера запрещено! Ставь тихие ловушки на ЛКМ или [E], избегай красных конусов обзора духов!',
+    btnEmfStart: '📡 ВКЛЮЧИТЬ EMF →',
+    btnStealthStart: '🤫 НА ТИХИЙ ЗАКАЗ →',
+    ctrlEmf: '<span>EMF-ПОИСК:</span> <span>WASD</span> — ход | <span>E / ЛКМ</span> — запечатать проклятый предмет | <span>Пробел</span> — уворот от проклятий',
+    ctrlStealth: '<span>СТЕЛС:</span> <span>WASD</span> — ход | <span>ЛКМ / E</span> — поставить тихую ловушку | <span>Пробел</span> — рывок | Не попадай в красный конус!',
+    emfHudLabel: '📡 EMF {lvl}/5',
+    emfPromptSeal: '[E / ЛКМ] ЗАПЕЧАТАТЬ! 🔮',
+    floatEmfSealed: '🔮 ЗАПЕЧАТАНО +${r}',
+    toastEmfSealed: '🔮 Проклятый предмет запечатан! Осталось: {left}',
+    stealthHudLabel: '🤫 🪤 {cur}/3',
+    floatTrapSet: '🪤 ЛОВУШКА',
+    floatTrapCatch: '🤫 ПОЙМАН +${r}',
+    floatSpotted: '❗ ЗАМЕЧЕН!',
+    toastNoTraps: '⏳ Тихие ловушки перезаряжаются...',
+    clearEmfTitle: '📡 ПРОКЛЯТИЯ ЗАПЕЧАТАНЫ!',
+    clearEmfText: 'Все проклятые предметы обезврежены! Премия +${bonus}, рейтинг +{g} ★.',
+    clearStealthTitle: '🤫 ТИХАЯ ЗАЧИСТКА!',
+    clearStealthText: 'Ни одного разбитого экспоната! Премия +${bonus}, рейтинг +{g} ★.',
+    hqAlertTitle: '🚨 ЧП В ТВОЁМ ОФИСЕ!',
+    hqAlertSlimeDesc: 'Один из мини-слизней вырос до гигантских размеров и разбил стекло террариума прямо в штабе! Хватай бластер!',
+    hqAlertIntruderDesc: 'Бродячий полтергейст и гаситель пробрались в твой офис и громят мебель! Защити штаб!',
+    hqAlertBtn: '⚡ ЗАЩИТИТЬ ОФИС!',
+    hqBannerSlime: '🚨 ЧП В ШТАБЕ: поймай сбежавшего мега-слизня между столами!',
+    hqBannerIntruder: '🚨 ЧП В ШТАБЕ: выгони незваных духов из офиса!',
+    clearHqTitle: '🛡️ ОФИС СПАСЁН!',
+    clearHqText: 'Штаб защищён! Найдено эктоплазмы +6 🧪, премия +${bonus}, рейтинг +0.2 ★.',
+    failHqTitle: '💥 ОФИС ПОСТРАДАЛ!',
+    failHqText: 'Тебя вырубило прямо в штабе... Ремонт -${fine}, уют -10.',
+    dilGrandmaTitle: '👵 ПРОСЬБА КЛИЕНТА: АМУЛЕТ ДЕДА',
+    dilGrandmaDesc: 'К тебе в офис зашла пожилая клиентка. В её доме обитает безобидный дух её покойного мужа, и она умоляет не уничтожать его пушкой, а аккуратно переселить в семейный амулет.',
+    dilGrandmaOpt1: '📿 Переселить в амулет (+${low}, +0.4 ★, +10 уюта и сувенир)',
+    dilGrandmaOpt2: '⚡ Зачистить по стандартному тарифу (+${high}, +6 🧪, -0.2 ★)',
+    dilGrandmaOpt3: '🤝 Вежливо отказаться (без последствий)',
+    toastDilGrandma1: '📿 Дух бережно переселён в амулет! Бабушка в слезах радости (+0.4 ★).',
+    toastDilGrandma2: '⚡ Заказ закрыт жёстко: +${high} и +6 🧪, но клиентка расстроена (-0.2 ★).',
+    dilVictorTitle: '💼 ПРЕДЛОЖЕНИЕ КОНКУРЕНТА',
+    dilVictorDesc: 'В офис заглянул Виктор из конкурирующей конторы. Он кладёт на стол конверт с наличкой и предлагает: «Отключи сегодня телефон, отдай мне район — и деньги твои».',
+    dilVictorOpt1: '💵 Взять взятку (+${bribe}, -0.5 ★, мораль команды падает)',
+    dilVictorOpt2: '🔥 Отказать и пристыдить (+0.2 ★, +1 жирный заказ в почту)',
+    dilVictorOpt3: '🚓 Сдать Виктора инспекции (+0.3 ★, премия +${law})',
+    toastDilVictor1: '💵 Ты взял взятку +${bribe}... Слухи быстро разошлись (-0.5 ★).',
+    toastDilVictor2: '🔥 Отличный ответ! О честности агентства узнали — пришёл новый заказ!',
+    toastDilVictor3: '🚓 Виктора оштрафовали! Город выдал благодарность +${law} и +0.3 ★.',
+    dilMarketTitle: '🕶️ ПОДПОЛЬНЫЙ СКУПЩИК ЭКТОПЛАЗМЫ',
+    dilMarketDesc: 'Таинственный тип в плаще предлагает выкупить 8 единиц чистой эктоплазмы по двойной цене — без лишних вопросов. Или ты можешь отдать часть в городской НИИ.',
+    dilMarketOpt1: '💰 Продать 8 🧪 скупщику (+${pay}, -0.2 ★)',
+    dilMarketOpt2: '🔬 Передать 4 🧪 в НИИ (+0.3 ★ и бесплатный гаджет!)',
+    dilMarketOpt3: '🚪 Выпроводить его (+0.1 ★)',
+    toastDilMarket1: '💰 Продано 8 🧪 на чёрном рынке за +${pay}!',
+    toastDilMarket2: '🔬 Учёные в восторге! +0.3 ★ и подарили гаджет в снаряжение!',
+    toastDilMarket3: '🚪 Скупщик ушёл ни с чем. Репутация +0.1 ★.',
+    dilBlogTitle: '📱 ВИЗИТ ПАРАНОРМАЛЬНОГО БЛОГЕРА',
+    dilBlogDesc: 'Популярный стример хочет снять выпуск прямо в твоём офисе про будни охотников за привидениями.',
+    dilBlogOpt1: '🎥 Пустить на бесплатную съёмку (+2 заказа, +0.2 ★, -8 уюта)',
+    dilBlogOpt2: '💳 Потребовать оплату за интеграцию (+${pay}, +1 заказ)',
+    dilBlogOpt3: '🙅 Отказать (сохранить тишину в офисе)',
+    toastDilBlog1: '🎥 Выпуск залетел в тренды! +2 свежих заказа в почту!',
+    toastDilBlog2: '💳 Стример оплатил интеграцию: +${pay} и +1 заказ!'
   },
   en: {
     sec: 's',
@@ -1326,7 +1496,123 @@ const I18N = {
     toastRenamed: '✏️ Name changed to "{name}"!',
     resetModalTitle: '⚠️ START OVER?',
     resetModalDesc: 'All progress, cash, office decor, staff, and cities will be wiped. You will start fresh from the training run and name entry.',
-    resetModalYes: 'RESET EVERYTHING'
+    resetModalYes: 'RESET EVERYTHING',
+    ectoTip: 'Ectoplasm — dropped by ghosts, used to craft gadgets in "Gear"',
+    slimeCoolBadge: '🧪 COOLING +70%',
+    toastSlimeCoolBuff: '🧪 Mini slimes fed! Gun cools 70% faster on your next personal run!',
+    arcadeGoalLabel: 'Goal: {goal}',
+    toastArcadeRecord: '🏆 Daily arcade record beaten! Staff morale +30%, resignations canceled (+10 cozy)!',
+    breakCommShort: '☕ Break {time} (-40% cut)',
+    breakCommSevere: '☕ Break {time} (only $10–100!)',
+    toastAgentBreakComm: '✅ {name} finished a job (+${pay}, 40% break commission)',
+    toastAgentBreakSevere: '💸 Resting >10 min! {name} kept almost everything — you only got +${pay}!',
+    gadgetFreezeTitle: '❄️ Freeze Grenade [1]',
+    gadgetFreezeDesc: 'Freezes all ghosts & zombies for 4.5s (bosses 2.8s).',
+    gadgetLureTitle: '🧲 Ecto-Lure [2]',
+    gadgetLureDesc: 'Drops a beacon for 6s that pulls ghosts to one spot.',
+    gadgetCryoTitle: '🧊 Cryo-Cartridge [3]',
+    gadgetCryoDesc: 'Clears overheat and grants 12s of zero-heat firing.',
+    gadgetCraftBtn: 'Craft — {cost} 🧪',
+    gadgetHaveTag: 'OWNED: {n}/3',
+    gadgetFullBtn: '✓ MAX (3/3)',
+    toastGadgetCrafted: '🧪 Crafted: {name}!',
+    toastGadgetUsedFreeze: '❄️ Freeze! All enemies locked in ice!',
+    toastGadgetUsedLure: '🧲 Ecto-Lure active (6s)!',
+    toastGadgetUsedCryo: '🧊 Cryo-Cartridge! 12s of zero heat!',
+    toastNoGadget: '❌ Out of this gadget! Craft more with ectoplasm in "⚡ Gear".',
+    floatFrozen: '❄️ FROZEN!',
+    floatEcto: '+{n} 🧪',
+    inspTitle: '📋 OFFICE INSPECTION',
+    inspOkDesc: 'The inspector checked your HQ: spotless, cozy, zero violations! Your agency earned a grant.',
+    inspOkDetail: '✅ Passed with flying colors! Grant: <strong>+${grant}</strong> & rating <strong>+0.2 ★</strong>.',
+    inspLowDesc: 'The inspector found no violations, though the office is still basic. Furnish it for bigger grants!',
+    inspLowDetail: 'ℹ️ Starter stipend granted: <strong>+${grant}</strong>.',
+    inspBadDesc: 'The inspector is furious about the mess in your office! Sanitary fine issued.',
+    inspBadDetail: '⚠️ Violations: {reasons}.<br>Fine: <strong>-${fine}</strong> & rating <strong>-0.2 ★</strong>.',
+    inspReasonPuddle: 'cat puddles ({n})',
+    inspReasonPlant: 'broken plant pot',
+    inspReasonDry: 'dried-out plants',
+    eventOkBtn: 'GOT IT',
+    cursedDropTitle: '🧿 CURSED ARTIFACT FOUND!',
+    cursedDropDesc: 'You recovered a rare paranormal trophy: <strong>{icon} {name}</strong>. Sell it immediately or display it in your office for a huge buff — at the cost of a harsh curse!',
+    cursedBuffLbl: '✨ Office Buff:',
+    cursedSideLbl: '☠️ Harsh Side-Effect:',
+    cursedSellBtn: '💰 Sell to Collector (+${price})',
+    cursedKeepBtn: '🧿 Display in Office (accept curse for {runs} personal runs)',
+    toastCursedSold: '💰 Sold "{name}" for +${price}!',
+    toastCursedKept: '🧿 "{name}" placed in office! Curse lasts {runs} personal runs.',
+    toastCurseLifted: '✨ The curse of "{name}" has lifted! You keep the buff with zero downsides!',
+    cursedLeftTag: '☠️ CURSE LEFT: {left}/{max}',
+    cursedCleanTag: '✨ CLEANSED',
+    cursedExorciseBtn: '✝️ Exorcise & Remove (-$1000)',
+    cursedSellCleanBtn: '💰 Sell (+${price})',
+    toastCursedRemoved: '✝️ Cursed artifact "{name}" removed from office.',
+    curseBadgeText: '🧿 CURSED ({n})',
+    curseBadgeTip: 'Active cursed artifacts — check details in "🛋️ Office"',
+    fsTip: 'Toggle Fullscreen',
+    badgeEmf: 'EMF',
+    badgeStealth: 'STEALTH',
+    tagEmf: '📡 EMF ({n})',
+    tagStealth: '🤫 Stealth',
+    emfWarning: '📡 EMF Hunt (Hot/Cold): blaster disabled. Follow the detector signal, find {n} cursed objects, and seal them with [E] or LMB!',
+    stealthWarning: '🤫 Quiet Contract (Stealth): firing the blaster is forbidden! Place Silent Traps with LMB or [E] and stay out of red vision cones!',
+    btnEmfStart: '📡 START EMF HUNT →',
+    btnStealthStart: '🤫 START STEALTH RUN →',
+    ctrlEmf: '<span>EMF HUNT:</span> <span>WASD</span> — move | <span>E / LMB</span> — seal cursed object | <span>Space</span> — dodge curses',
+    ctrlStealth: '<span>STEALTH:</span> <span>WASD</span> — move | <span>LMB / E</span> — place silent trap | <span>Space</span> — dash | Avoid red cones!',
+    emfHudLabel: '📡 EMF {lvl}/5',
+    emfPromptSeal: '[E / LMB] SEAL CURSE! 🔮',
+    floatEmfSealed: '🔮 SEALED +${r}',
+    toastEmfSealed: '🔮 Cursed object sealed! Remaining: {left}',
+    stealthHudLabel: '🤫 🪤 {cur}/3',
+    floatTrapSet: '🪤 TRAP SET',
+    floatTrapCatch: '🤫 CAUGHT +${r}',
+    floatSpotted: '❗ SPOTTED!',
+    toastNoTraps: '⏳ Silent traps recharging...',
+    clearEmfTitle: '📡 CURSES SEALED!',
+    clearEmfText: 'All cursed objects neutralized! Bonus +${bonus}, rating +{g} ★.',
+    clearStealthTitle: '🤫 SILENT SWEEP!',
+    clearStealthText: 'Not a single antique broken! Bonus +${bonus}, rating +{g} ★.',
+    hqAlertTitle: '🚨 HQ EMERGENCY!',
+    hqAlertSlimeDesc: 'One of your mini-slimes grew gigantic and shattered the terrarium right inside your office! Grab your blaster!',
+    hqAlertIntruderDesc: 'A stray poltergeist and bulb-breaker snuck into your headquarters and are trashing the furniture! Defend HQ!',
+    hqAlertBtn: '⚡ DEFEND THE OFFICE!',
+    hqBannerSlime: '🚨 HQ EMERGENCY: catch the escaped mega-slime between your desks!',
+    hqBannerIntruder: '🚨 HQ EMERGENCY: drive the intruding ghosts out of your office!',
+    clearHqTitle: '🛡️ OFFICE SAVED!',
+    clearHqText: 'HQ is safe! Recovered +6 🧪 ectoplasm, bonus +${bonus}, rating +0.2 ★.',
+    failHqTitle: '💥 OFFICE TRASHED!',
+    failHqText: 'Knocked out in your own HQ... Repairs -${fine}, coziness -10.',
+    dilGrandmaTitle: '👵 CLIENT DILEMMA: GRANDPA\x27S LOCKET',
+    dilGrandmaDesc: 'An elderly woman visits your office. Her house is haunted by the gentle spirit of her late husband, and she begs you not to zap him, but to transfer him into a family locket.',
+    dilGrandmaOpt1: '📿 Transfer into locket (+${low}, +0.4 ★, +10 cozy & keepsake)',
+    dilGrandmaOpt2: '⚡ Standard busting job (+${high}, +6 🧪, -0.2 ★)',
+    dilGrandmaOpt3: '🤝 Politely decline (no penalty)',
+    toastDilGrandma1: '📿 Spirit safely moved into the locket! Grandma is overjoyed (+0.4 ★).',
+    toastDilGrandma2: '⚡ Job done by the book: +${high} & +6 🧪, though the client is upset (-0.2 ★).',
+    dilVictorTitle: '💼 RIVAL\x27S BRIBE',
+    dilVictorDesc: 'Victor from the rival agency drops an envelope of cash on your desk: "Turn off your laptop today and let me take the neighborhood — the cash is yours."',
+    dilVictorOpt1: '💵 Take the bribe (+${bribe}, -0.5 ★, team morale drops)',
+    dilVictorOpt2: '🔥 Refuse & call him out (+0.2 ★, +1 juicy contract in inbox)',
+    dilVictorOpt3: '🚓 Report Victor to inspectors (+0.3 ★, reward +${law})',
+    toastDilVictor1: '💵 You took the +${bribe} bribe... Word spread fast (-0.5 ★).',
+    toastDilVictor2: '🔥 Integrity pays off! A high-profile client just emailed you!',
+    toastDilVictor3: '🚓 Victor got fined! The city awarded +${law} and +0.3 ★.',
+    dilMarketTitle: '🕶️ BLACK MARKET ECTO-BUYER',
+    dilMarketDesc: 'A shady collector offers top dollar for 8 units of pure ectoplasm — no questions asked. Or you can donate a sample to the local science lab.',
+    dilMarketOpt1: '💰 Sell 8 🧪 to collector (+${pay}, -0.2 ★)',
+    dilMarketOpt2: '🔬 Donate 4 🧪 to university (+0.3 ★ & 1 free gadget!)',
+    dilMarketOpt3: '🚪 Show him the door (+0.1 ★)',
+    toastDilMarket1: '💰 Sold 8 🧪 on the black market for +${pay}!',
+    toastDilMarket2: '🔬 Scientists are thrilled! +0.3 ★ and a free gadget crafted!',
+    toastDilMarket3: '🚪 Sent the shady buyer packing. Reputation +0.1 ★.',
+    dilBlogTitle: '📱 PARANORMAL STREAMER VISIT',
+    dilBlogDesc: 'A popular paranormal streamer wants to film a behind-the-scenes episode inside your agency HQ.',
+    dilBlogOpt1: '🎥 Allow free tour (+2 orders, +0.2 ★, -8 coziness from mess)',
+    dilBlogOpt2: '💳 Charge sponsorship fee (+${pay}, +1 order)',
+    dilBlogOpt3: '🙅 Decline (keep the office peaceful)',
+    toastDilBlog1: '🎥 The video went viral! +2 fresh orders hit your inbox!',
+    toastDilBlog2: '💳 Sponsor fee paid: +${pay} and +1 new order!'
   },
   es: {
     sec: 's',
@@ -1740,7 +2026,123 @@ const I18N = {
     toastRenamed: '✏️ ¡Nombre cambiado a «{name}»!',
     resetModalTitle: '⚠️ ¿EMPEZAR DE CERO?',
     resetModalDesc: 'Se borrará todo el progreso, dinero, oficina, equipo y ciudades. Empezarás desde cero con la prueba y eligiendo tu nombre.',
-    resetModalYes: 'BORRAR TODO'
+    resetModalYes: 'BORRAR TODO',
+    ectoTip: 'Ectoplasma — lo sueltan los fantasmas, sirve para crear artilugios en «Equipo»',
+    slimeCoolBadge: '🧪 FRÍO +70%',
+    toastSlimeCoolBuff: '🧪 ¡Mini slimes alimentados! El arma se enfría un 70% más rápido en tu próxima misión.',
+    arcadeGoalLabel: 'Meta: {goal}',
+    toastArcadeRecord: '🏆 ¡Récord diario superado! Ánimo +30%, renuncias canceladas (+10 confort).',
+    breakCommShort: '☕ Pausa {time} (-40% com.)',
+    breakCommSevere: '☕ Pausa {time} (¡solo $10–100!)',
+    toastAgentBreakComm: '✅ {name} terminó un encargo (+${pay}, 40% comisión por pausa)',
+    toastAgentBreakSevere: '💸 ¡Descansas >10 min! {name} se quedó casi todo — solo recibiste +${pay}.',
+    gadgetFreezeTitle: '❄️ Granada congelante [1]',
+    gadgetFreezeDesc: 'Congela fantasmas y zombis 4.5s (jefes 2.8s).',
+    gadgetLureTitle: '🧲 Ecto-señuelo [2]',
+    gadgetLureDesc: 'Coloca una baliza 6s que atrae a todos los fantasmas.',
+    gadgetCryoTitle: '🧊 Crio-cartucho [3]',
+    gadgetCryoDesc: 'Quita el sobrecalentamiento y da 12s sin calor.',
+    gadgetCraftBtn: 'Crear — {cost} 🧪',
+    gadgetHaveTag: 'TIENES: {n}/3',
+    gadgetFullBtn: '✓ MÁX. (3/3)',
+    toastGadgetCrafted: '🧪 Creado: {name}.',
+    toastGadgetUsedFreeze: '❄️ ¡Congelados! ¡Todos los enemigos atrapados en hielo!',
+    toastGadgetUsedLure: '🧲 ¡Ecto-señuelo activo (6s)!',
+    toastGadgetUsedCryo: '🧊 ¡Crio-cartucho! ¡12s sin sobrecalentamiento!',
+    toastNoGadget: '❌ ¡Sin unidades! Créalo con ectoplasma en «⚡ Equipo».',
+    floatFrozen: '❄️ ¡CONGELADO!',
+    floatEcto: '+{n} 🧪',
+    inspTitle: '📋 INSPECCIÓN DE OFICINA',
+    inspOkDesc: 'El inspector revisó el cuartel: limpio, acogedor y sin faltas. ¡Recibes una subvención!',
+    inspOkDetail: '✅ ¡Sin infracciones! Subvención: <strong>+${grant}</strong> y nota <strong>+0.2 ★</strong>.',
+    inspLowDesc: 'Sin infracciones, pero la oficina aún es básica. ¡Decórala para recibir mayores subvenciones!',
+    inspLowDetail: 'ℹ️ Ayuda inicial recibida: <strong>+${grant}</strong>.',
+    inspBadDesc: '¡El inspector está furioso por el desorden! Multa sanitaria impuesta.',
+    inspBadDetail: '⚠️ Faltas: {reasons}.<br>Multa: <strong>-${fine}</strong> y nota <strong>-0.2 ★</strong>.',
+    inspReasonPuddle: 'charcos de gato ({n})',
+    inspReasonPlant: 'maceta rota',
+    inspReasonDry: 'plantas secas',
+    eventOkBtn: 'ENTENDIDO',
+    cursedDropTitle: '🧿 ¡ARTEFACTO MALDITO HALLADO!',
+    cursedDropDesc: 'Recuperaste un trofeo paranormal único: <strong>{icon} {name}</strong>. Véndelo ahora o colócalo en la oficina para un gran bono — ¡con una dura maldición!',
+    cursedBuffLbl: '✨ Bono en oficina:',
+    cursedSideLbl: '☠️ Efecto adverso:',
+    cursedSellBtn: '💰 Vender al coleccionista (+${price})',
+    cursedKeepBtn: '🧿 Colocar en oficina (aceptar maldición por {runs} encargos personales)',
+    toastCursedSold: '💰 ¡Vendiste «{name}» por +${price}!',
+    toastCursedKept: '🧿 ¡«{name}» colocado! La maldición dura {runs} encargos personales.',
+    toastCurseLifted: '✨ ¡La maldición de «{name}» terminó! ¡Conservas el bono sin desventajas!',
+    cursedLeftTag: '☠️ QUEDAN: {left}/{max}',
+    cursedCleanTag: '✨ PURIFICADO',
+    cursedExorciseBtn: '✝️ Exorcizar y quitar (-$1000)',
+    cursedSellCleanBtn: '💰 Vender (+${price})',
+    toastCursedRemoved: '✝️ Artefacto «{name}» retirado de la oficina.',
+    curseBadgeText: '🧿 MALDICIÓN ({n})',
+    curseBadgeTip: 'Artefactos malditos activos — mira detalles en «🛋️ Oficina»',
+    fsTip: 'Pantalla completa',
+    badgeEmf: 'EMF',
+    badgeStealth: 'SIGILO',
+    tagEmf: '📡 EMF ({n})',
+    tagStealth: '🤫 Sigilo',
+    emfWarning: '📡 Modo EMF (frío/caliente): bláster desactivado. Sigue el detector, halla {n} objetos malditos y séllalos con [E] o Clic izq.',
+    stealthWarning: '🤫 Encargo silencioso (Sigilo): ¡prohibido disparar! Coloca trampas silenciosas con Clic izq. o [E] y evita los conos rojos.',
+    btnEmfStart: '📡 INICIAR BÚSQUEDA EMF →',
+    btnStealthStart: '🤫 INICIAR SIGILO →',
+    ctrlEmf: '<span>EMF:</span> <span>WASD</span> — mover | <span>E / Clic izq.</span> — sellar objeto maldito | <span>Espacio</span> — esquivar',
+    ctrlStealth: '<span>SIGILO:</span> <span>WASD</span> — mover | <span>Clic izq. / E</span> — trampa silenciosa | <span>Espacio</span> — esquivar',
+    emfHudLabel: '📡 EMF {lvl}/5',
+    emfPromptSeal: '[E / Clic] ¡SELLAR! 🔮',
+    floatEmfSealed: '🔮 SELLADO +${r}',
+    toastEmfSealed: '🔮 ¡Objeto maldito sellado! Faltan: {left}',
+    stealthHudLabel: '🤫 🪤 {cur}/3',
+    floatTrapSet: '🪤 TRAMPA',
+    floatTrapCatch: '🤫 ATRAPADO +${r}',
+    floatSpotted: '❗ ¡DESCUBIERTO!',
+    toastNoTraps: '⏳ Recargando trampas silenciosas...',
+    clearEmfTitle: '📡 ¡MALDICIONES SELLADAS!',
+    clearEmfText: '¡Todos los objetos malditos neutralizados! Bono +${bonus}, nota +{g} ★.',
+    clearStealthTitle: '🤫 ¡LIMPIEZA SILENCIOSA!',
+    clearStealthText: '¡Ni una antigüedad rota! Bono +${bonus}, nota +{g} ★.',
+    hqAlertTitle: '🚨 ¡EMERGENCIA EN TU OFICINA!',
+    hqAlertSlimeDesc: '¡Uno de tus mini-slimes creció enorme y rompió el terrario en pleno cuartel! ¡Agarra el bláster!',
+    hqAlertIntruderDesc: '¡Un poltergeist y un apagador se colaron en tu oficina y destrozan los muebles! ¡Defiende el cuartel!',
+    hqAlertBtn: '⚡ ¡DEFENDER OFICINA!',
+    hqBannerSlime: '🚨 EMERGENCIA EN SEDE: ¡atrapa al mega-slime escapado entre tus mesas!',
+    hqBannerIntruder: '🚨 EMERGENCIA EN SEDE: ¡expulsa a los intrusos de tu oficina!',
+    clearHqTitle: '🛡️ ¡OFICINA A SALVO!',
+    clearHqText: '¡Cuartel defendido! +6 🧪 ectoplasma, bono +${bonus}, nota +0.2 ★.',
+    failHqTitle: '💥 ¡OFICINA DAÑADA!',
+    failHqText: 'Te noquearon en tu propia oficina... Reparación -${fine}, confort -10.',
+    dilGrandmaTitle: '👵 DILEMA: EL AMULETO DEL ABUELO',
+    dilGrandmaDesc: 'Una anciana visita tu oficina. El espíritu inofensivo de su difunto esposo ronda su casa y te ruega trasladarlo a un amuleto familiar en vez de destruirlo.',
+    dilGrandmaOpt1: '📿 Trasladar al amuleto (+${low}, +0.4 ★, +10 confort y recuerdo)',
+    dilGrandmaOpt2: '⚡ Limpieza estándar (+${high}, +6 🧪, -0.2 ★)',
+    dilGrandmaOpt3: '🤝 Rechazar amablemente (sin cambios)',
+    toastDilGrandma1: '📿 ¡Espíritu trasladado al amuleto! La cliente llora de alegría (+0.4 ★).',
+    toastDilGrandma2: '⚡ Trabajo hecho: +${high} y +6 🧪, pero la cliente quedó triste (-0.2 ★).',
+    dilVictorTitle: '💼 SOBORNO DEL RIVAL',
+    dilVictorDesc: 'Víctor de la agencia rival deja un sobre con dinero: «Ignora tus pedidos hoy y déjame el barrio — el dinero es tuyo».',
+    dilVictorOpt1: '💵 Aceptar soborno (+${bribe}, -0.5 ★, baja el ánimo del equipo)',
+    dilVictorOpt2: '🔥 Rechazarlo en su cara (+0.2 ★, +1 gran encargo en correo)',
+    dilVictorOpt3: '🚓 Denunciarlo a inspección (+0.3 ★, premio +${law})',
+    toastDilVictor1: '💵 Aceptaste +${bribe}... Los rumores corrieron rápido (-0.5 ★).',
+    toastDilVictor2: '🔥 ¡Tu honestidad se corrió la voz! Llegó un nuevo encargo.',
+    toastDilVictor3: '🚓 ¡Multaron a Víctor! La ciudad te premia con +${law} y +0.3 ★.',
+    dilMarketTitle: '🕶️ COMPRADOR CLANDESTINO',
+    dilMarketDesc: 'Un coleccionista misterioso ofrece mucho dinero por 8 unidades de ectoplasma sin hacer preguntas. También puedes donar una muestra al laboratorio.',
+    dilMarketOpt1: '💰 Vender 8 🧪 al comprador (+${pay}, -0.2 ★)',
+    dilMarketOpt2: '🔬 Donar 4 🧪 a la universidad (+0.3 ★ y ¡1 artilugio gratis!)',
+    dilMarketOpt3: '🚪 Echarlo de la oficina (+0.1 ★)',
+    toastDilMarket1: '💰 ¡Vendiste 8 🧪 en el mercado negro por +${pay}!',
+    toastDilMarket2: '🔬 ¡Científicos encantados! +0.3 ★ y un artilugio gratis.',
+    toastDilMarket3: '🚪 Lo echaste. Reputación +0.1 ★.',
+    dilBlogTitle: '📱 VISITA DE STREAMER PARANORMAL',
+    dilBlogDesc: 'Un streamer famoso quiere grabar un episodio en tu oficina sobre la vida diaria de los cazafantasmas.',
+    dilBlogOpt1: '🎥 Permitir grabación gratis (+2 encargos, +0.2 ★, -8 confort)',
+    dilBlogOpt2: '💳 Cobrar patrocinio (+${pay}, +1 encargo)',
+    dilBlogOpt3: '🙅 Rechazar (mantener la calma en la oficina)',
+    toastDilBlog1: '🎥 ¡El vídeo se hizo viral! +2 encargos nuevos en tu correo.',
+    toastDilBlog2: '💳 Patrocinio pagado: +${pay} y +1 encargo nuevo.'
   }
 };
 
@@ -1952,6 +2354,10 @@ const brandNameEl=$('brand-name'), laptopOwnerEl=$('laptop-owner'), cashEl=$('ca
   resignModal=$('resign-modal'), resignTitleEl=$('resign-title'), resignReasonText=$('resign-reason-text'), resignNiceBtn=$('resign-nice-btn'), resignNoPayBtn=$('resign-nopay-btn'), resignRefuseBtn=$('resign-refuse-btn'), resignLaterBtn=$('resign-later-btn'),
   photosHud=$('photos-hud'), photosValEl=$('photos-val'), magBadge=$('mag-badge'), magPanel=$('mag-panel'), muteBtn=$('mute-btn'), langBtn=$('lang-btn'),
   startScreen=$('start-screen'), startLogoImg=$('start-logo-img'), startFallbackTitle=$('start-fallback-title'), loadWrap=$('load-wrap'), loadFill=$('load-fill'), loadStatus=$('load-status'), startGameBtn=$('start-game-btn'), startSub=$('start-sub');
+const ectoHud=$('ecto-hud'), ectoValEl=$('ecto-val'), slimeCoolBadge=$('slime-cool-badge'), curseBadge=$('curse-badge'),
+  breakCommBadge=$('break-comm-badge'), gadgetsHud=$('gadgets-hud'), gFreezeBtn=$('g-freeze-btn'), gLureBtn=$('g-lure-btn'), gCryoBtn=$('g-cryo-btn'),
+  eventModal=$('event-modal'), eventTitleEl=$('event-title'), eventDescEl=$('event-desc'), eventDetailEl=$('event-detail'), eventActionsEl=$('event-actions');
+const fsBtn=$('fs-btn');
 
 let keys = {};
 const mouse = { x: W/2 + 100, y: H/2, down: false };
@@ -1978,10 +2384,13 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyL' && state === 'OFFICE_WALK') toggleLaser();
   if (e.code === 'KeyR' && state === 'PLAYING') startBulbReplace();
   if (e.code === 'KeyC' && state === 'PLAYING') takePhoto();
+  if (e.code === 'Digit1' && state === 'PLAYING') useGadget('freeze');
+  if (e.code === 'Digit2' && state === 'PLAYING') useGadget('lure');
+  if (e.code === 'Digit3' && state === 'PLAYING') useGadget('cryo');
   if (e.code === 'KeyM') toggleMusicMute();
 });
 window.addEventListener('keyup', e => keys[e.code] = false);
-window.addEventListener('blur', () => { keys = {}; mouse.down = false; updateBeamSound(false); });
+window.addEventListener('blur', () => { keys = {}; mouse.down = false; uiPointerDown = false; updateBeamSound(false); });
 function updateCanvasPointer(clientX, clientY) {
   const r = canvas.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -1990,8 +2399,20 @@ function updateCanvasPointer(clientX, clientY) {
 }
 canvas.addEventListener('mousemove', e => updateCanvasPointer(e.clientX, e.clientY));
 canvas.addEventListener('contextmenu', e => e.preventDefault());
-canvas.addEventListener('mousedown', e => { if (e.button === 0) mouse.down = true; else if (e.button === 2 && state === 'PLAYING') takePhoto(); });
-window.addEventListener('mouseup', e => { if (e.button === 0) mouse.down = false; });
+canvas.addEventListener('mousedown', e => {
+  if (e.button === 0) {
+    if (state === 'PLAYING' && currentOrder && currentOrder.isEmf) { trySealCursedFurniture(); return; }
+    if (state === 'PLAYING' && currentOrder && currentOrder.isStealth) { placeStealthTrap(); return; }
+    mouse.down = true;
+  } else if (e.button === 2 && state === 'PLAYING') takePhoto();
+});
+let uiPointerDown = false;
+window.addEventListener('mousedown', e => {
+  uiPointerDown = true;
+  if (typeof ensureWebAudio === 'function') ensureWebAudio();
+  if (e.target && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { try { window.focus(); } catch (_) {} }
+}, true);
+window.addEventListener('mouseup', e => { uiPointerDown = false; if (e.button === 0) mouse.down = false; }, true);
 
 let toastTimer = null;
 function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3000); }
@@ -2065,6 +2486,10 @@ function syncAudioMute(fromUserClick = false) {
       try { a.pause(); a.currentTime = 0; } catch (_) {}
     }
     activeSfxSet.clear();
+    for (const n of activeWebNodes) {
+      try { n.stop(); n.disconnect(); } catch (_) {}
+    }
+    activeWebNodes.clear();
   } else if (musicState.unlocked || fromUserClick) {
     musicState.unlocked = true;
     if (!musicState.playlist) setMusicScene(getDesiredMusicScene());
@@ -2076,6 +2501,7 @@ function toggleMusicMute() {
   syncAudioMute(true);
 }
 muteBtn.addEventListener('click', toggleMusicMute);
+if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
 function unlockAudioOnce() {
   if (state === 'TITLE' || musicState.unlocked) return;
   musicState.unlocked = true;
@@ -2084,7 +2510,7 @@ function unlockAudioOnce() {
     else if (musicState.audio.paused) musicState.audio.play().catch(() => {});
   }
 }
-// --- ЗВУКОВЫЕ ЭФФЕКТЫ (SFX) ---
+// --- ЗВУКОВЫЕ ЭФФЕКТЫ (SFX + WEB AUDIO API ДЛЯ 0 МС ЗАДЕРЖКИ) ---
 const SFX_FILES = {
   coffee: 'coffe_drinking.mp3',
   match3: 'cristal_new.mp3',
@@ -2104,8 +2530,6 @@ const SFX_FILES = {
   beam1: 'beam1.mp3',
   beam2: 'beam2.mp3',
   beam3: 'beam3.mp3',
-  beam4: 'beam4.mp3',
-  beam5: 'beam5.mp3',
   ghostCatch: 'ghost_catch.mp3',
   hurt: 'hurt.mp3',
   dash: 'dash.mp3',
@@ -2116,39 +2540,134 @@ const SFX_FILES = {
   camera: 'camera.mp3'
 };
 const sfxCache = {};
-const beamAudio = new Audio();
-beamAudio.loop = true;
-beamAudio.volume = 0.45;
-let beamActiveLvl = -1;
-const BEAM_FILES_BY_PACK = ['beam1.mp3', 'beam2.mp3', 'beam3.mp3', 'beam4.mp3', 'beam5.mp3'];
-beamAudio.addEventListener('error', () => {
-  // Fallback if beam4.mp3 / beam5.mp3 are not yet added to repo
-  if (beamActiveLvl >= 3) {
-    beamAudio.src = 'beam3.mp3';
-    beamAudio.currentTime = 0;
-    if (!musicState.muted && musicState.unlocked) beamAudio.play().catch(() => {});
+const sfxRawBuffers = {};
+const sfxBuffers = {};
+const activeWebNodes = new Set();
+let webAudioCtx = null;
+let beamWebSrc = null, beamWebGain = null, beamWebKey = null;
+const beamHtmlPool = {};
+let beamHtmlActiveKey = null;
+
+function ensureWebAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!webAudioCtx) webAudioCtx = new AC();
+    if (webAudioCtx.state === 'suspended') webAudioCtx.resume().catch(() => {});
+    for (const [key, ab] of Object.entries(sfxRawBuffers)) {
+      if (!sfxBuffers[key] && ab) {
+        delete sfxRawBuffers[key];
+        webAudioCtx.decodeAudioData(ab.slice(0), buf => { sfxBuffers[key] = buf; }, () => {});
+      }
+    }
+    return webAudioCtx;
+  } catch (_) { return null; }
+}
+
+function prefetchSfxBuffer(key, src) {
+  if (location.protocol === 'file:' || typeof fetch !== 'function') return;
+  fetch(src).then(r => r.ok ? r.arrayBuffer() : null).then(ab => {
+    if (!ab) return;
+    if (webAudioCtx) {
+      webAudioCtx.decodeAudioData(ab.slice(0), buf => { sfxBuffers[key] = buf; }, () => {});
+    } else {
+      sfxRawBuffers[key] = ab;
+    }
+  }).catch(() => {});
+}
+
+function getBeamSpec() {
+  const lvl = Math.min(4, Math.max(0, upgrades.pack || 0));
+  const key = lvl === 0 ? 'beam1' : (lvl === 1 ? 'beam2' : 'beam3');
+  const rate = lvl >= 4 ? 1.24 : (lvl === 3 ? 1.12 : 1.0);
+  return { key, rate, tag: key + '@' + rate };
+}
+
+function stopBeamSoundAll() {
+  if (beamWebSrc) {
+    try { beamWebSrc.stop(); beamWebSrc.disconnect(); } catch (_) {}
+    beamWebSrc = null;
   }
-});
+  if (beamWebGain) {
+    try { beamWebGain.disconnect(); } catch (_) {}
+    beamWebGain = null;
+  }
+  beamWebKey = null;
+  if (beamHtmlActiveKey && beamHtmlPool[beamHtmlActiveKey]) {
+    const a = beamHtmlPool[beamHtmlActiveKey];
+    if (!a.paused) { a.pause(); a.currentTime = 0; }
+  }
+  beamHtmlActiveKey = null;
+}
+
 function updateBeamSound(active) {
   if (!active || musicState.muted || !musicState.unlocked) {
-    if (!beamAudio.paused) { beamAudio.pause(); beamAudio.currentTime = 0; }
-    beamActiveLvl = -1;
+    if (beamWebSrc || beamHtmlActiveKey) stopBeamSoundAll();
     return;
   }
-  const maxIdx = BEAM_FILES_BY_PACK.length - 1;
-  const lvl = Math.min(maxIdx, Math.max(0, upgrades.pack || 0));
-  if (beamActiveLvl !== lvl) {
-    beamActiveLvl = lvl;
-    beamAudio.src = BEAM_FILES_BY_PACK[lvl];
-    beamAudio.currentTime = 0;
+  const { key, rate, tag } = getBeamSpec();
+  const ac = ensureWebAudio();
+  if (ac && ac.state === 'running' && sfxBuffers[key]) {
+    if (beamWebKey === tag && beamWebSrc) return;
+    stopBeamSoundAll();
+    try {
+      const src = ac.createBufferSource();
+      const gain = ac.createGain();
+      src.buffer = sfxBuffers[key];
+      src.loop = true;
+      src.playbackRate.value = rate;
+      gain.gain.value = 0.42;
+      src.connect(gain);
+      gain.connect(ac.destination);
+      src.start(0);
+      beamWebSrc = src;
+      beamWebGain = gain;
+      beamWebKey = tag;
+      return;
+    } catch (_) { stopBeamSoundAll(); }
   }
-  if (beamAudio.paused) beamAudio.play().catch(() => {});
+  // Fallback HTMLAudio pool (never reassigns .src!)
+  if (beamHtmlActiveKey === key && beamHtmlPool[key] && !beamHtmlPool[key].paused) return;
+  stopBeamSoundAll();
+  let a = beamHtmlPool[key];
+  if (!a) {
+    a = new Audio(SFX_FILES[key]);
+    a.loop = true;
+    a.volume = 0.45;
+    a.preload = 'auto';
+    beamHtmlPool[key] = a;
+  }
+  a.playbackRate = rate;
+  beamHtmlActiveKey = key;
+  a.play().catch(() => {});
 }
+
 function playSfx(key, vol = 0.65) {
   if (musicState.muted || !SFX_FILES[key]) return;
+  const ac = ensureWebAudio();
+  if (ac && ac.state === 'running' && sfxBuffers[key]) {
+    try {
+      const src = ac.createBufferSource();
+      const gain = ac.createGain();
+      src.buffer = sfxBuffers[key];
+      gain.gain.value = vol;
+      src.connect(gain);
+      gain.connect(ac.destination);
+      activeWebNodes.add(src);
+      src.onended = () => { activeWebNodes.delete(src); try { src.disconnect(); gain.disconnect(); } catch (_) {} };
+      src.start(0);
+      return;
+    } catch (_) {}
+  }
   try {
     const base = sfxCache[key];
-    const a = base ? base.cloneNode() : new Audio(SFX_FILES[key]);
+    let a;
+    if (base && (base.paused || base.ended)) {
+      a = base;
+      a.currentTime = 0;
+    } else {
+      a = base ? base.cloneNode() : new Audio(SFX_FILES[key]);
+    }
     a.volume = vol;
     activeSfxSet.add(a);
     const cleanup = () => activeSfxSet.delete(a);
@@ -2159,11 +2678,489 @@ function playSfx(key, vol = 0.65) {
 }
 
 // --- ПЕРЕРЫВ И ЛАЗЕР ---
-let onBreak = false;
+let onBreak = false, breakElapsed = 0;
+let ectoplasm = 0, gadgets = { freeze: 0, lure: 0, cryo: 0 };
+let slimeCoolBuff = false, arcadeRecordDone = false, arcadeResetJobs = 0;
+let inspectorJobsLeft = 3, dilemmaJobsLeft = 2, hqEmergencyJobsLeft = 4, lastDilemmaIdx = -1;
+let cursedArtifacts = [], pendingCursedDrop = null;
+let activeLure = null, cryoTimer = 0, curseFlickerCd = 9, curseFlickerTimer = 0;
+let emfLevel = 1, emfBeepCd = 0.7, emfThrowCd = 4.2, emfWarnFurn = null, emfWarnTimer = 0;
+let stealthTraps = [], stealthTrapCharge = 3, stealthTrapRegen = 0;
+
+function playEmfBeep(lvl) {
+  if (musicState.muted || !musicState.unlocked) return;
+  const ac = ensureWebAudio();
+  if (!ac || ac.state !== 'running') return;
+  try {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    const freqs = [360, 480, 640, 860, 1180];
+    osc.type = lvl >= 5 ? 'square' : 'sine';
+    osc.frequency.value = freqs[Math.max(0, Math.min(4, lvl - 1))];
+    const now = ac.currentTime;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(lvl >= 4 ? 0.11 : 0.065, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.085);
+  } catch (_) {}
+}
+
+function trySealCursedFurniture() {
+  if (!currentOrder || !currentOrder.isEmf) return false;
+  let best = null, bestD = 96;
+  for (const f of furniture) {
+    if (!f.cursed || f.sealed) continue;
+    const d = Math.hypot(player.x - (f.x + f.w / 2), player.y - (f.y + f.h / 2));
+    if (d < bestD) { best = f; bestD = d; }
+  }
+  if (!best) return false;
+  best.sealed = true;
+  if (emfWarnFurn === best) { emfWarnFurn = null; emfWarnTimer = 0; }
+  const rew = Math.round(70 * getStat('car').mult);
+  cash += rew; cashEl.textContent = cash; agencyStats.totalEarned += rew;
+  addEctoplasm(2, best.x + best.w / 2, best.y);
+  playSfx('ghostCatch', 0.75);
+  shake = Math.max(shake, 6);
+  spawnParticles(best.x + best.w / 2, best.y + best.h / 2, '#c084fc', 24);
+  floatingTexts.push({ x: best.x + best.w / 2, y: best.y - 14, text: t('floatEmfSealed', { r: rew }), color: '#e9d5ff', life: 1.3 });
+  const left = furniture.filter(f => f.cursed && !f.sealed).length;
+  ghostsEl.textContent = left;
+  if (left > 0) showToast(t('toastEmfSealed', { left }));
+  return true;
+}
+
+function placeStealthTrap() {
+  if (!currentOrder || !currentOrder.isStealth) return false;
+  if (stealthTrapCharge <= 0 || stealthTraps.length >= 3) {
+    showToast(t('toastNoTraps'));
+    return false;
+  }
+  let tx = player.x + Math.cos(player.angle) * 34;
+  let ty = player.y + Math.sin(player.angle) * 34;
+  tx = Math.max(36, Math.min(ROOM_W - 36, tx));
+  ty = Math.max(36, Math.min(ROOM_H - 36, ty));
+  if (walls.some(w => circleRectCollide(tx, ty, 12, w.x, w.y, w.w, w.h)) || furniture.some(f => circleRectCollide(tx, ty, 10, f.x, f.y, f.w, f.h))) {
+    tx = player.x; ty = player.y;
+  }
+  stealthTrapCharge--;
+  stealthTraps.push({ x: tx, y: ty, pulse: 0, armed: 0.2 });
+  playSfx('laserClick', 0.7);
+  spawnParticles(tx, ty, '#38bdf8', 10);
+  floatingTexts.push({ x: tx, y: ty - 16, text: t('floatTrapSet'), color: '#7dd3fc', life: 0.9 });
+  return true;
+}
+
+function triggerMoralDilemma() {
+  dilemmaJobsLeft = 2 + Math.floor(Math.random() * 2);
+  const cMult = CITIES[Math.min(cityIdx, CITIES.length - 1)].mult;
+  let idx = Math.floor(Math.random() * 4);
+  if (idx === lastDilemmaIdx) idx = (idx + 1) % 4;
+  lastDilemmaIdx = idx;
+
+  if (idx === 0) {
+    const low = Math.round(70 * cMult), high = Math.round(250 * cMult);
+    showEventModal(t('dilGrandmaTitle'), t('dilGrandmaDesc'), null, false, [
+      { label: t('dilGrandmaOpt1', { low }), cls: 'buy-btn', onClick: () => {
+        cash += low; cashEl.textContent = cash; agencyStats.totalEarned += low; coziness += 10;
+        changeRating(0.4); awardOfficeTrophy('📿', { ru:'Семейный амулет', en:'Family Locket', es:'Amuleto familiar' });
+        saveGame(); showToast(t('toastDilGrandma1'));
+      }},
+      { label: t('dilGrandmaOpt2', { high }), cls: 'warn', onClick: () => {
+        cash += high; cashEl.textContent = cash; agencyStats.totalEarned += high; addEctoplasm(6);
+        changeRating(-0.2); saveGame(); showToast(t('toastDilGrandma2', { high }));
+      }},
+      { label: t('dilGrandmaOpt3'), cls: '' }
+    ]);
+  } else if (idx === 1) {
+    const bribe = Math.round(320 * cMult), law = Math.round(90 * cMult);
+    showEventModal(t('dilVictorTitle'), t('dilVictorDesc'), null, false, [
+      { label: t('dilVictorOpt1', { bribe }), cls: 'bad', onClick: () => {
+        cash += bribe; cashEl.textContent = cash; agencyStats.totalEarned += bribe;
+        agencyToxicity = Math.min(100, agencyToxicity + 15);
+        for (const ag of agents) ag.morale = Math.max(10, (ag.morale ?? 80) - 10);
+        changeRating(-0.5); saveGame(); showToast(t('toastDilVictor1', { bribe }));
+      }},
+      { label: t('dilVictorOpt2'), cls: 'buy-btn', onClick: () => {
+        changeRating(0.2);
+        if (inbox.length < 5 && !cityBossDefeated) { inbox.unshift(generateEmail(rating >= 4.0 && cityIdx >= 1 ? 'vip' : 'normal')); selectedEmailId = inbox[0].id; updateMailCounter(); }
+        saveGame(); showToast(t('toastDilVictor2'));
+      }},
+      { label: t('dilVictorOpt3', { law }), cls: 'buy-btn', onClick: () => {
+        cash += law; cashEl.textContent = cash; agencyStats.totalEarned += law; changeRating(0.3);
+        saveGame(); showToast(t('toastDilVictor3', { law }));
+      }}
+    ]);
+  } else if (idx === 2) {
+    const pay = Math.round(360 * cMult);
+    const buttons = [];
+    if (ectoplasm >= 8) {
+      buttons.push({ label: t('dilMarketOpt1', { pay }), cls: 'warn', onClick: () => {
+        ectoplasm = Math.max(0, ectoplasm - 8); cash += pay; cashEl.textContent = cash; agencyStats.totalEarned += pay;
+        changeRating(-0.2); updateGadgetHud(); saveGame(); showToast(t('toastDilMarket1', { pay }));
+      }});
+    }
+    if (ectoplasm >= 4) {
+      buttons.push({ label: t('dilMarketOpt2'), cls: 'buy-btn', onClick: () => {
+        ectoplasm = Math.max(0, ectoplasm - 4); changeRating(0.3);
+        const gk = ['freeze', 'lure', 'cryo'][Math.floor(Math.random() * 3)];
+        gadgets[gk] = Math.min(3, (gadgets[gk] || 0) + 1);
+        updateGadgetHud(); saveGame(); showToast(t('toastDilMarket2'));
+      }});
+    }
+    buttons.push({ label: t('dilMarketOpt3'), cls: '', onClick: () => { changeRating(0.1); saveGame(); showToast(t('toastDilMarket3')); } });
+    showEventModal(t('dilMarketTitle'), t('dilMarketDesc'), null, false, buttons);
+  } else {
+    const pay = Math.round(190 * cMult);
+    showEventModal(t('dilBlogTitle'), t('dilBlogDesc'), null, false, [
+      { label: t('dilBlogOpt1'), cls: 'buy-btn', onClick: () => {
+        changeRating(0.2); coziness = Math.max(0, coziness - 8);
+        if (isAdsDeptUnlocked()) { freshPhotos++; updatePhotoMagUI(); }
+        for (let k = 0; k < 2; k++) if (inbox.length < 5 && !cityBossDefeated) inbox.push(generateEmail());
+        if (!selectedEmailId && inbox.length > 0) selectedEmailId = inbox[0].id;
+        updateMailCounter(); saveGame(); showToast(t('toastDilBlog1'));
+      }},
+      { label: t('dilBlogOpt2', { pay }), cls: 'buy-btn', onClick: () => {
+        cash += pay; cashEl.textContent = cash; agencyStats.totalEarned += pay;
+        if (inbox.length < 5 && !cityBossDefeated) inbox.push(generateEmail());
+        updateMailCounter(); saveGame(); showToast(t('toastDilBlog2', { pay }));
+      }},
+      { label: t('dilBlogOpt3'), cls: '' }
+    ]);
+  }
+}
+
+function buildOfficeHqLayout() {
+  const obs = [
+    { x: 12, y: 12, w: OFFICE_W - 24, h: 74 },
+    { ...OFFICE_DESK },
+    { ...CONSOLE_SPOT },
+    { ...TERRA_SPOT }
+  ];
+  if (ownedDecor.sofa) obs.push({ ...SOFA_SPOT });
+  if (ownedDecor.coffee) obs.push({ ...COFFEE_SPOT });
+  if (ownedDecor.cooler) obs.push({ ...COOLER_SPOT });
+  if (ownedDecor.rack) obs.push({ ...RACK_SPOT });
+  if (ownedDecor.desks) for (const d of TEAM_DESKS) obs.push({ ...d });
+  return {
+    name: { ru: 'Твой офис (Штаб)', en: 'Your Office (HQ)', es: 'Tu Oficina (Sede)' },
+    theme: 'office_hq',
+    w: OFFICE_W,
+    h: OFFICE_H,
+    spawn: { x: Math.round(OFFICE_W / 2), y: Math.round(OFFICE_H * 0.56) },
+    walls: obs,
+    rooms: [{ name: { ru: 'ШТАБ', en: 'HQ', es: 'SEDE' }, x: 90, y: 155, w: OFFICE_W - 180, h: OFFICE_H - 270 }]
+  };
+}
+
+function triggerHqEmergencyPrompt() {
+  hqEmergencyJobsLeft = 4 + Math.floor(Math.random() * 3);
+  const kind = Math.random() < 0.55 ? 'slime' : 'intruder';
+  playSfx('hurt', 0.65);
+  showEventModal(
+    t('hqAlertTitle'),
+    kind === 'slime' ? t('hqAlertSlimeDesc') : t('hqAlertIntruderDesc'),
+    null,
+    true,
+    [{ label: t('hqAlertBtn'), cls: 'bad', onClick: () => startHqEmergency(kind) }]
+  );
+}
+
+function startHqEmergency(kind) {
+  const cMult = CITIES[Math.min(cityIdx, CITIES.length - 1)].mult;
+  LAYOUTS.office_hq = buildOfficeHqLayout();
+  startOrder({
+    id: -999,
+    isHqEmergency: true,
+    hqKind: kind,
+    isNight: false,
+    mode: 'HUNT',
+    layoutId: 'office_hq',
+    sender: loc(LAYOUTS.office_hq.name),
+    subject: t('hqAlertTitle'),
+    slimeCount: 0, polterCount: 0, stalkerCount: 0, mimicCount: 0, breakerCount: 0,
+    hasRift: false, hasResident: false, hasRival: false,
+    baseBonus: Math.round(220 * cMult),
+    ratingGain: 0.2
+  });
+}
+
+const ARCADE_GOALS = { TANKS: 200, TETRIS: 200, MATCH3: 150, SNAKE: 80, CATCHER: 120, SLICER: 120 };
+const GADGET_DEFS = [
+  { key: 'freeze', icon: '❄️', cost: 8, titleKey: 'gadgetFreezeTitle', descKey: 'gadgetFreezeDesc' },
+  { key: 'lure', icon: '🧲', cost: 6, titleKey: 'gadgetLureTitle', descKey: 'gadgetLureDesc' },
+  { key: 'cryo', icon: '🧊', cost: 10, titleKey: 'gadgetCryoTitle', descKey: 'gadgetCryoDesc' }
+];
+const CURSED_ARTIFACTS_DEF = [
+  {
+    id: 'mirror', icon: '🪞', sellBase: 650, curseRuns: 50,
+    name: { ru: 'Зеркало Бездны', en: 'Abyssal Mirror', es: 'Espejo del Abismo' },
+    buffDesc: { ru: '+30% к оплате всех заказов навсегда', en: '+30% payout on all orders permanently', es: '+30% de pago en todos los encargos para siempre' },
+    curseDesc: { ru: '-2 ❤️ к макс. здоровью на 50 личных заказов (мин. 1 ❤️)', en: '-2 ❤️ max health for 50 personal runs (min 1 ❤️)', es: '-2 ❤️ salud máx. durante 50 encargos personales (mín. 1 ❤️)' }
+  },
+  {
+    id: 'hourglass', icon: '⏳', sellBase: 550, curseRuns: 35,
+    name: { ru: 'Часы Рока', en: 'Hourglass of Doom', es: 'Reloj del Destino' },
+    buffDesc: { ru: '+35% к урону бластера навсегда', en: '+35% blaster damage permanently', es: '+35% de daño del bláster para siempre' },
+    curseDesc: { ru: 'Таймер писем -35% + вспышки тьмы на выездах (35 личных заказов)', en: 'Email timers -35% + random darkness flickers on hunts (35 personal runs)', es: 'Tiempo de correos -35% + apagones breves en misiones (35 encargos)' }
+  },
+  {
+    id: 'casket', icon: '📦', sellBase: 700, curseRuns: 40,
+    name: { ru: 'Шкатулка Жадности', en: 'Casket of Greed', es: 'Cofre de la Codicia' },
+    buffDesc: { ru: '+50% эктоплазмы и +$120 к каждому заказу навсегда', en: '+50% ectoplasm & +$120 flat bonus per job permanently', es: '+50% ectoplasma y +$120 extra por encargo para siempre' },
+    curseDesc: { ru: 'Штраф за провал x3 + пушка греется на 35% быстрее (40 личных заказов)', en: '3x failure fine + gun heats 35% faster (40 personal runs)', es: 'Multa x3 al fallar + el arma se calienta 35% más rápido (40 encargos)' }
+  },
+  {
+    id: 'candle', icon: '🕯️', sellBase: 600, curseRuns: 30,
+    name: { ru: 'Чёрная Свеча', en: 'Black Candle', es: 'Vela Negra' },
+    buffDesc: { ru: '+20% к скорости бега и +0.2 ★ за чистый выезд навсегда', en: '+20% move speed & +0.2 ★ extra for flawless runs permanently', es: '+20% velocidad y +0.2 ★ extra por misiones sin daño' },
+    curseDesc: { ru: '-1 ❤️ к макс. здоровью и враги бьют двойным уроном (30 личных заказов)', en: '-1 ❤️ max health & ALL enemies deal double damage (30 personal runs)', es: '-1 ❤️ salud máx. y TODOS los enemigos hacen daño doble (30 encargos)' }
+  }
+];
+
+function getCurseEffects() {
+  const fx = { payMult: 1, flatPayBonus: 0, dpsMult: 1, ectoMult: 1, speedMult: 1, flawlessRatingBonus: 0, hpPenalty: 0, mailExpireMult: 1, flickerCurse: false, failFineMult: 1, heatPenaltyMult: 1, doubleDmgCurse: false, activeCurseCount: 0, maxCurseLeft: 0 };
+  for (const art of cursedArtifacts) {
+    if (art.id === 'mirror') fx.payMult += 0.30;
+    else if (art.id === 'hourglass') fx.dpsMult += 0.35;
+    else if (art.id === 'casket') { fx.ectoMult += 0.50; fx.flatPayBonus += 120; }
+    else if (art.id === 'candle') { fx.speedMult += 0.20; fx.flawlessRatingBonus += 0.2; }
+    if (art.curseLeft > 0) {
+      fx.activeCurseCount++;
+      fx.maxCurseLeft = Math.max(fx.maxCurseLeft, art.curseLeft);
+      if (art.id === 'mirror') fx.hpPenalty += 2;
+      else if (art.id === 'hourglass') { fx.mailExpireMult *= 0.65; fx.flickerCurse = true; }
+      else if (art.id === 'casket') { fx.failFineMult *= 3; fx.heatPenaltyMult *= 1.35; }
+      else if (art.id === 'candle') { fx.hpPenalty += 1; fx.doubleDmgCurse = true; }
+    }
+  }
+  return fx;
+}
+
+function addEctoplasm(baseAmt, px = null, py = null) {
+  const fx = getCurseEffects();
+  const gain = Math.max(1, Math.round(baseAmt * fx.ectoMult));
+  ectoplasm += gain;
+  if (ectoValEl) ectoValEl.textContent = ectoplasm;
+  if (px !== null && py !== null) floatingTexts.push({ x: px, y: py - 34, text: t('floatEcto', { n: gain }), color: '#67e8f9', life: 1.15 });
+}
+
+function updateGadgetHud() {
+  if (ectoValEl) ectoValEl.textContent = ectoplasm;
+  if (slimeCoolBadge) {
+    slimeCoolBadge.style.display = slimeCoolBuff ? 'inline-block' : 'none';
+    slimeCoolBadge.textContent = t('slimeCoolBadge');
+  }
+  const fx = getCurseEffects();
+  if (curseBadge) {
+    if (fx.activeCurseCount > 0) {
+      curseBadge.style.display = 'inline-block';
+      curseBadge.textContent = t('curseBadgeText', { n: fx.maxCurseLeft });
+      curseBadge.title = t('curseBadgeTip');
+    } else {
+      curseBadge.style.display = 'none';
+    }
+  }
+  if (breakCommBadge) {
+    if ((onBreak || breakElapsed >= 600) && (state === 'OFFICE_WALK' || state === 'LAPTOP')) {
+      const m = Math.floor(breakElapsed / 60), s = String(Math.floor(breakElapsed % 60)).padStart(2, '0');
+      const severe = breakElapsed >= 600;
+      breakCommBadge.style.display = 'inline-block';
+      breakCommBadge.classList.toggle('severe', severe);
+      breakCommBadge.textContent = severe ? t('breakCommSevere', { time: `${m}:${s}` }) : t('breakCommShort', { time: `${m}:${s}` });
+    } else {
+      breakCommBadge.style.display = 'none';
+    }
+  }
+  if (gadgetsHud) {
+    const show = state === 'PLAYING' && currentOrder && !currentOrder.isTutorial && !currentOrder.isEmf;
+    gadgetsHud.style.display = show ? 'flex' : 'none';
+    if (show) {
+      gFreezeBtn.textContent = `[1] ❄️${gadgets.freeze}`;
+      gFreezeBtn.disabled = gadgets.freeze <= 0;
+      gLureBtn.textContent = `[2] 🧲${gadgets.lure}`;
+      gLureBtn.disabled = gadgets.lure <= 0 || !!activeLure;
+      gLureBtn.classList.toggle('active', !!activeLure);
+      gCryoBtn.textContent = cryoTimer > 0 ? `[3] 🧊${Math.ceil(cryoTimer)}${t('sec')}` : `[3] 🧊${gadgets.cryo}`;
+      gCryoBtn.disabled = gadgets.cryo <= 0 && cryoTimer <= 0;
+      gCryoBtn.classList.toggle('active', cryoTimer > 0);
+    }
+  }
+}
+
+function useGadget(key) {
+  if (state !== 'PLAYING' || !currentOrder || currentOrder.isTutorial) return;
+  if ((gadgets[key] || 0) <= 0) { showToast(t('toastNoGadget')); return; }
+  if (key === 'lure' && activeLure) return;
+  if (key === 'cryo' && cryoTimer > 0) return;
+  gadgets[key]--;
+  if (key === 'freeze') {
+    for (const g of ghosts) {
+      if (g.hidden) continue;
+      g.freezeTimer = g.type === 'cityboss' ? 2.8 : 4.5;
+      spawnParticles(g.x, g.y, '#38bdf8', 14);
+      floatingTexts.push({ x: g.x, y: g.y - 26, text: t('floatFrozen'), color: '#7dd3fc', life: 1.1 });
+    }
+    playSfx('match3', 0.75);
+    shake = Math.max(shake, 6);
+    showToast(t('toastGadgetUsedFreeze'));
+  } else if (key === 'lure') {
+    const wx = Math.max(48, Math.min(ROOM_W - 48, player.x + (mouse.x - W / 2)));
+    const wy = Math.max(48, Math.min(ROOM_H - 48, player.y + (mouse.y - H / 2)));
+    activeLure = { x: wx, y: wy, timer: 6.0 };
+    spawnParticles(wx, wy, '#c084fc', 18);
+    playSfx('note', 0.7);
+    showToast(t('toastGadgetUsedLure'));
+  } else if (key === 'cryo') {
+    cryoTimer = 12.0;
+    player.heat = 0;
+    player.overheated = false;
+    spawnParticles(player.x, player.y, '#67e8f9', 18);
+    playSfx('waterPlant', 0.75);
+    showToast(t('toastGadgetUsedCryo'));
+  }
+  updateGadgetHud();
+  saveGame();
+}
+gFreezeBtn.addEventListener('click', () => useGadget('freeze'));
+gLureBtn.addEventListener('click', () => useGadget('lure'));
+gCryoBtn.addEventListener('click', () => useGadget('cryo'));
+
+function checkArcadeRecord(gameKey, score) {
+  const goal = ARCADE_GOALS[gameKey] || 150;
+  if (!arcadeRecordDone && score >= goal) {
+    arcadeRecordDone = true;
+    arcadeResetJobs = 3;
+    coziness += 10;
+    agencyToxicity = Math.max(0, agencyToxicity - 10);
+    for (const ag of agents) {
+      if (ag.absent) continue;
+      ag.morale = Math.min(100, (ag.morale ?? 80) + 30);
+      ag.resignReason = null;
+      ag.quitCd = Math.max(ag.quitCd ?? 120, 180);
+    }
+    updateHrTabLabel();
+    saveGame();
+    playSfx('win', 0.7);
+    showToast(t('toastArcadeRecord'));
+  }
+}
+
+function tickPersonalRunCompleted(order) {
+  breakElapsed = 0;
+  if (arcadeResetJobs > 0) {
+    arcadeResetJobs--;
+    if (arcadeResetJobs <= 0) arcadeRecordDone = false;
+  }
+  inspectorJobsLeft--;
+  if (!order.isHqEmergency) { dilemmaJobsLeft--; hqEmergencyJobsLeft--; }
+  for (const art of cursedArtifacts) {
+    if (art.curseLeft > 0) {
+      art.curseLeft--;
+      if (art.curseLeft === 0) {
+        const def = CURSED_ARTIFACTS_DEF.find(x => x.id === art.id);
+        if (def) showToast(t('toastCurseLifted', { name: loc(def.name) }));
+      }
+    }
+  }
+  const unowned = CURSED_ARTIFACTS_DEF.filter(d => !cursedArtifacts.some(a => a.id === d.id));
+  if (unowned.length > 0 && !pendingCursedDrop) {
+    const chance = order.isCityBoss ? 1.0 : (order.isVip ? 0.55 : ((order.isEmergency || order.isHorde) && cursedArtifacts.length === 0 ? 0.28 : 0));
+    if (Math.random() < chance) {
+      pendingCursedDrop = unowned[Math.floor(Math.random() * unowned.length)].id;
+    }
+  }
+}
+
+function showEventModal(title, descHtml, detailHtml, detailBad, buttons) {
+  keys = {}; mouse.down = false;
+  eventTitleEl.textContent = title;
+  eventDescEl.innerHTML = descHtml;
+  if (detailHtml) {
+    eventDetailEl.style.display = 'block';
+    eventDetailEl.className = 'review-box' + (detailBad ? ' bad' : '');
+    eventDetailEl.innerHTML = detailHtml;
+  } else {
+    eventDetailEl.style.display = 'none';
+  }
+  eventActionsEl.innerHTML = '';
+  for (const b of buttons) {
+    const btn = document.createElement('button');
+    btn.className = 'gba-btn resign-opt-btn ' + (b.cls || '');
+    btn.innerHTML = b.label;
+    btn.onclick = () => { eventModal.style.display = 'none'; if (b.onClick) b.onClick(); };
+    eventActionsEl.appendChild(btn);
+  }
+  eventModal.style.display = 'flex';
+}
+
+function openCursedDropModal(artId) {
+  const def = CURSED_ARTIFACTS_DEF.find(x => x.id === artId);
+  if (!def) return;
+  const sellPrice = Math.round(def.sellBase * CITIES[Math.min(cityIdx, CITIES.length - 1)].mult);
+  const detail = `<strong>${t('cursedBuffLbl')}</strong> ${loc(def.buffDesc)}<br><strong style="color:#991b1b;">${t('cursedSideLbl')}</strong> ${loc(def.curseDesc)}`;
+  showEventModal(
+    t('cursedDropTitle'),
+    t('cursedDropDesc', { icon: def.icon, name: loc(def.name) }),
+    detail,
+    true,
+    [
+      {
+        label: t('cursedKeepBtn', { runs: def.curseRuns }),
+        cls: 'warn',
+        onClick: () => {
+          cursedArtifacts.push({ id: def.id, curseLeft: def.curseRuns, maxCurse: def.curseRuns });
+          updateGadgetHud(); saveGame();
+          showToast(t('toastCursedKept', { name: loc(def.name), runs: def.curseRuns }));
+        }
+      },
+      {
+        label: t('cursedSellBtn', { price: sellPrice }),
+        cls: 'buy-btn',
+        onClick: () => {
+          cash += sellPrice; cashEl.textContent = cash; agencyStats.totalEarned += sellPrice; saveGame();
+          showToast(t('toastCursedSold', { name: loc(def.name), price: sellPrice }));
+        }
+      }
+    ]
+  );
+}
+
+function triggerInspectorVisit() {
+  inspectorJobsLeft = 3 + Math.floor(Math.random() * 2);
+  const cMult = CITIES[Math.min(cityIdx, CITIES.length - 1)].mult;
+  const reasons = [];
+  if (catPuddles.length > 0) reasons.push(t('inspReasonPuddle', { n: catPuddles.length }));
+  if (brokenPlantIdx !== -1) reasons.push(t('inspReasonPlant'));
+  if (ownedDecor.plants && plantsNeedWater) reasons.push(t('inspReasonDry'));
+
+  if (reasons.length > 0) {
+    const fine = Math.min(cash, Math.round((100 + catPuddles.length * 40 + (brokenPlantIdx !== -1 ? 50 : 0)) * cMult));
+    cash -= fine; cashEl.textContent = cash;
+    changeRating(-0.2);
+    playSfx('fail', 0.6);
+    showEventModal(t('inspTitle'), t('inspBadDesc'), t('inspBadDetail', { reasons: reasons.join(', '), fine }), true, [{ label: t('eventOkBtn'), cls: 'bad' }]);
+  } else if (coziness >= 25) {
+    const grant = Math.round((120 + Math.min(180, coziness)) * cMult);
+    cash += grant; cashEl.textContent = cash; agencyStats.totalEarned += grant;
+    changeRating(0.2);
+    playSfx('win', 0.65);
+    showEventModal(t('inspTitle'), t('inspOkDesc'), t('inspOkDetail', { grant }), false, [{ label: t('eventOkBtn'), cls: 'buy-btn' }]);
+  } else {
+    const grant = 40;
+    cash += grant; cashEl.textContent = cash; agencyStats.totalEarned += grant;
+    showEventModal(t('inspTitle'), t('inspLowDesc'), t('inspLowDetail', { grant }), false, [{ label: t('eventOkBtn'), cls: 'buy-btn' }]);
+  }
+  saveGame();
+}
+
 breakBtn.addEventListener('click', () => {
   if (state !== 'OFFICE_WALK' && state !== 'LAPTOP' && state !== 'ACTIVITY') return;
   onBreak = !onBreak; breakBtn.classList.toggle('active', onBreak);
   breakBtn.textContent = onBreak ? t('onBreakBtn') : t('breakBtn');
+  updateGadgetHud();
   showToast(onBreak ? t('toastBreakOn') : t('toastBreakOff'));
 });
 
@@ -2252,8 +3249,9 @@ function updateTerrarium(dt) {
     for (let i = terra.treats.length-1; i >= 0; i--) {
       if (Math.hypot(s.x-terra.treats[i].x, s.y-terra.treats[i].y) < s.r+14) {
         terra.treats.splice(i, 1); s.happy = 2.0; s.vy = -280; terra.hearts.push({ x: s.x, y: s.y-24, life: 1.1 });
-        terra.fedCount++; actScoreEl.textContent = t('fedCount', { n: terra.fedCount });
+        terra.fedCount++; actScoreEl.textContent = t('fedCount', { n: terra.fedCount }) + (!slimeCoolBuff ? ' / 5' : ' ✓');
         if (terra.fedCount <= 5) { coziness += 1; saveGame(); }
+        if (terra.fedCount === 5 && !slimeCoolBuff) { slimeCoolBuff = true; updateGadgetHud(); saveGame(); playSfx('win', 0.65); showToast(t('toastSlimeCoolBuff')); }
       }
     }
   }
@@ -2313,7 +3311,7 @@ function updateTanks(dt) {
     if (bIdx !== -1) { tanks.bricks.splice(bIdx,1); tanks.bullets.splice(i,1); continue; }
     if (b.fromPlayer) {
       const eIdx = tanks.enemies.findIndex(e => Math.hypot(e.x-b.x, e.y-b.y) < 18);
-      if (eIdx !== -1) { tanks.enemies.splice(eIdx,1); tanks.bullets.splice(i,1); tanks.score+=100; actScoreEl.textContent=t('scoreHp',{s:tanks.score,hp:'❤️'.repeat(p.hp)}); continue; }
+      if (eIdx !== -1) { tanks.enemies.splice(eIdx,1); tanks.bullets.splice(i,1); tanks.score+=100; checkArcadeRecord('TANKS', tanks.score); actScoreEl.textContent=t('scoreHp',{s:tanks.score,hp:'❤️'.repeat(p.hp)}) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.TANKS}) : ''); continue; }
     } else if (Math.hypot(p.x-b.x, p.y-b.y) < 18) {
       tanks.bullets.splice(i,1); p.hp--; actScoreEl.textContent=t('scoreHp',{s:tanks.score,hp:'❤️'.repeat(Math.max(0,p.hp))});
       if (p.hp <= 0) { tanks.gameOver = true; actHintEl.textContent = t('gameOverEsc'); }
@@ -2359,7 +3357,7 @@ function tetMerge() {
   const p = tet.cur;
   for (let y=0;y<p.m.length;y++) for (let x=0;x<p.m[y].length;x++) if (p.m[y][x] && p.y+y>=0) tet.grid[p.y+y][p.x+x] = p.c;
   for (let y=19;y>=0;y--) {
-    if (tet.grid[y].every(Boolean)) { tet.grid.splice(y,1); tet.grid.unshift(Array(10).fill(null)); tet.score+=100; actScoreEl.textContent=t('scoreLabel',{s:tet.score}); y++; }
+    if (tet.grid[y].every(Boolean)) { tet.grid.splice(y,1); tet.grid.unshift(Array(10).fill(null)); tet.score+=100; checkArcadeRecord('TETRIS', tet.score); actScoreEl.textContent=t('scoreLabel',{s:tet.score}) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.TETRIS}) : ''); y++; }
   }
   spawnTetPiece();
 }
@@ -2468,7 +3466,8 @@ function updateMatch3(dt) {
         }
       }
       match3.score += cnt * 10;
-      actScoreEl.textContent = t('scoreLabel', { s: match3.score });
+      checkArcadeRecord('MATCH3', match3.score);
+      actScoreEl.textContent = t('scoreLabel', { s: match3.score }) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.MATCH3}) : '');
       match3.hit = null;
       // Сдвигаем верхние кристаллы вниз и задаём смещение offsetY для плавного скатывания
       for (let c = 0; c < 8; c++) {
@@ -2583,7 +3582,7 @@ function updateSnake(dt) {
   }
   snake.body.unshift(nh);
   if (nh.x === snake.food.x && nh.y === snake.food.y) {
-    playSfx('snakeEat', 0.65); snake.score += 10; actScoreEl.textContent = t('scoreLabel', { s: snake.score }); spawnSnakeFood();
+    playSfx('snakeEat', 0.65); snake.score += 10; checkArcadeRecord('SNAKE', snake.score); actScoreEl.textContent = t('scoreLabel', { s: snake.score }) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.SNAKE}) : ''); spawnSnakeFood();
   } else snake.body.pop();
 }
 function drawSnake() {
@@ -2628,8 +3627,8 @@ function updateCatcher(dt) {
         playSfx('cookieBad', 0.7);
         catcher.hp--;
         if (catcher.hp <= 0) { catcher.gameOver = true; actHintEl.textContent = t('gameOverEsc'); }
-      } else { playSfx('cookieGood', 0.65); catcher.score += 10; }
-      actScoreEl.textContent = t('scoreHp', { s: catcher.score, hp: '❤️'.repeat(Math.max(0, catcher.hp)) });
+      } else { playSfx('cookieGood', 0.65); catcher.score += 10; checkArcadeRecord('CATCHER', catcher.score); }
+      actScoreEl.textContent = t('scoreHp', { s: catcher.score, hp: '❤️'.repeat(Math.max(0, catcher.hp)) }) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.CATCHER}) : '');
       continue;
     }
     if (it.y > AH + 25) catcher.items.splice(i, 1);
@@ -2670,7 +3669,7 @@ function handleSlicerMove(mx, my) {
         slicer.gameOver = true; actHintEl.textContent = t('gameOverMine'); return;
       }
       playSfx('slicerGood', 0.65);
-      slicer.score += 10; actScoreEl.textContent = t('scoreHp', { s: slicer.score, hp: '❤️'.repeat(slicer.hp) });
+      slicer.score += 10; checkArcadeRecord('SLICER', slicer.score); actScoreEl.textContent = t('scoreHp', { s: slicer.score, hp: '❤️'.repeat(slicer.hp) }) + (!arcadeRecordDone ? ' | ' + t('arcadeGoalLabel',{goal:ARCADE_GOALS.SLICER}) : '');
       for (let k = 0; k < 10; k++) { const a = Math.random() * 6.28, s = 80 + Math.random() * 140; slicer.sparks.push({ x: o.x, y: o.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, col: o.col, life: 0.35 }); }
     }
   }
@@ -2926,6 +3925,7 @@ function updateStatusHintsHUD() {
   } else {
     catStatusBadge.style.display = 'none';
   }
+  updateGadgetHud();
 }
 
 // --- 10 ГОРОДОВ ---
@@ -3101,7 +4101,7 @@ tabMailBtn.onclick = () => switchTab('mail'); tabAdsBtn.onclick = () => switchTa
 tabDecorBtn.onclick = () => switchTab('decor'); tabHrBtn.onclick = () => switchTab('hr'); tabBookBtn.onclick = () => switchTab('book'); tabStatsBtn.onclick = () => switchTab('stats');
 function openLaptop(tab='mail') {
   state='LAPTOP'; keys={}; mouse.down=false; laserMode=false; laptopScreen.style.display='flex'; switchTab(tab); }
-function closeLaptop() { state='OFFICE_WALK'; laptopScreen.style.display='none'; updateControlsHint(); }
+function closeLaptop() { state='OFFICE_WALK'; keys={}; mouse.down=false; laptopScreen.style.display='none'; updateControlsHint(); try { window.focus(); } catch (_) {} }
 openLaptopBtn.onclick = () => { if (state==='OFFICE_WALK') openLaptop('mail'); else if (state==='LAPTOP') closeLaptop(); };
 closeLaptopBtn.onclick = closeLaptop;
 
@@ -3187,7 +4187,7 @@ const DECOR_ITEMS = [
 
 let ownedDecor = {}, coziness = 0, coffeeBuff = false, catScratchDebuff = false;
 let brokenPlantIdx = -1, plantsNeedWater = false, plantWaterTimer = 40;
-let catPuddles = [], catPuddleCd = 75, puddleCozyTimer = 0;
+let catPuddles = [], catPuddleCd = 38, puddleCozyTimer = 0;
 
 const officeCat = { x:390, y:310, vx:40, vy:15, facing:1, state:'WALK', timer:3, tailPhase:0, walkPhase:0, zzzTimer:0, dustTimer:0, petCd:0, meowCd:18 };
 function isOfficeComplete() { return DECOR_ITEMS.every(i => ownedDecor[i.id]); }
@@ -3251,6 +4251,36 @@ function renderDecor() {
     const iconsHtml = officeTrophies.map(tr => `<span title="${loc(tr.label)}" style="font-size:20px;margin-right:6px;">${tr.icon}</span>`).join('');
     trCard.innerHTML = `<div><div class="shop-card-top"><div class="shop-title">${t('trophyShelfTitle', { cnt: officeTrophies.length })}</div></div><div style="margin-top:6px;">${iconsHtml}</div></div>`;
     decorGridEl.appendChild(trCard);
+  }
+  for (let i = 0; i < cursedArtifacts.length; i++) {
+    const art = cursedArtifacts[i];
+    const def = CURSED_ARTIFACTS_DEF.find(x => x.id === art.id);
+    if (!def) continue;
+    const cleaned = art.curseLeft <= 0;
+    const sellPrice = Math.round(def.sellBase * CITIES[Math.min(cityIdx, CITIES.length - 1)].mult);
+    const card = document.createElement('div');
+    card.className = 'shop-card cursed-card' + (cleaned ? ' cleansed' : '');
+    card.innerHTML = `<div>
+      <div class="shop-card-top">
+        <div class="shop-title">${def.icon} ${loc(def.name)}</div>
+        <div class="shop-lvl" style="background:${cleaned ? '#15803d' : '#7e22ce'};color:#fff;">${cleaned ? t('cursedCleanTag') : t('cursedLeftTag', { left: art.curseLeft, max: art.maxCurse })}</div>
+      </div>
+      <div class="shop-desc" style="margin-top:5px;">✨ ${loc(def.buffDesc)}</div>
+      ${!cleaned ? `<div class="shop-desc" style="margin-top:3px;color:#991b1b;font-weight:800;">☠️ ${loc(def.curseDesc)}</div>` : ''}
+    </div>
+    <button class="gba-btn ${cleaned ? 'buy-btn' : 'close-btn'}" ${!cleaned && cash < 1000 ? 'disabled' : ''}>${cleaned ? t('cursedSellCleanBtn', { price: sellPrice }) : t('cursedExorciseBtn')}</button>`;
+    card.querySelector('button').onclick = () => {
+      if (cleaned) {
+        cash += sellPrice; cashEl.textContent = cash;
+      } else {
+        if (cash < 1000) return;
+        cash -= 1000; cashEl.textContent = cash;
+      }
+      cursedArtifacts.splice(i, 1);
+      updateGadgetHud(); renderDecor(); saveGame();
+      showToast(t('toastCursedRemoved', { name: loc(def.name) }));
+    };
+    decorGridEl.appendChild(card);
   }
 }
 
@@ -3815,6 +4845,22 @@ function renderShop() {
   bc.innerHTML = `<div><div class="shop-card-top"><div class="shop-title">${t('bulbTitle')}</div><div class="shop-lvl">${t('bulbHave',{n:spareBulbs})}</div></div><div class="shop-desc" style="margin-top:4px;">${t('bulbDesc')}</div></div><button class="gba-btn buy-btn" ${cash<40?'disabled':''}>${t('buyPrice',{price:40})}</button>`;
   bc.querySelector('.buy-btn').onclick = () => { if (cash>=40) { cash-=40; spareBulbs++; cashEl.textContent=cash; bulbsEl.textContent=spareBulbs; renderShop(); saveGame(); } };
   shopGridEl.appendChild(bc);
+  for (const gd of GADGET_DEFS) {
+    const ownedCnt = gadgets[gd.key] || 0;
+    const isFull = ownedCnt >= 3;
+    const canCraft = !isFull && ectoplasm >= gd.cost;
+    const gc = document.createElement('div'); gc.className = 'shop-card'; gc.style.background = '#ecfeff';
+    gc.innerHTML = `<div><div class="shop-card-top"><div class="shop-title">${t(gd.titleKey)}</div><div class="shop-lvl" style="background:#0891b2;color:#fff;">${t('gadgetHaveTag', { n: ownedCnt })}</div></div><div class="shop-desc" style="margin-top:4px;">${t(gd.descKey)}</div></div><button class="gba-btn buy-btn" ${!canCraft ? 'disabled' : ''}>${isFull ? t('gadgetFullBtn') : t('gadgetCraftBtn', { cost: gd.cost })}</button>`;
+    if (!isFull) gc.querySelector('.buy-btn').onclick = () => {
+      if (ectoplasm >= gd.cost && (gadgets[gd.key] || 0) < 3) {
+        ectoplasm -= gd.cost;
+        gadgets[gd.key] = (gadgets[gd.key] || 0) + 1;
+        updateGadgetHud(); renderShop(); saveGame();
+        showToast(t('toastGadgetCrafted', { name: t(gd.titleKey) }));
+      }
+    };
+    shopGridEl.appendChild(gc);
+  }
   for (const def of UPGRADES_DEF) {
     const ci = upgrades[def.key], mi = def.levels.length-1, isM = ci>=mi, nl = !isM?def.levels[ci+1]:null, can = !isM&&cash>=nl.price;
     const c = document.createElement('div'); c.className='shop-card';
@@ -3853,7 +4899,7 @@ let playerName='', tutorialDone=false, cash=260, completedOrders=0, shake=0, sta
 let currentOrder=null, currentLayout=LAYOUTS.studio, ROOM_W=OFFICE_W, ROOM_H=OFFICE_H;
 
 function saveGame() {
-  try { gameStorage.setItem('haunt_control_v4', JSON.stringify({ playerName, tutorialDone, cash, rating, completedOrders, cityIdx, cityNotes, cityBossDefeated, officeOwned, rentTimer, salaryTimer, agencyToxicity, extraDesks, freshPhotos, magazineTimer, spareBulbs, coziness, brokenPlantIdx, catPuddles, discoveredGhosts, agencyStats, clientReviews, upgrades, activeSuit, activeOfficeTheme, officeTrophies, ownedDecor, agents: agents.map(a=>({...a,busy:false,timer:0,order:null})) })); } catch(e){}
+  try { gameStorage.setItem('haunt_control_v4', JSON.stringify({ playerName, tutorialDone, cash, rating, completedOrders, cityIdx, cityNotes, cityBossDefeated, officeOwned, rentTimer, salaryTimer, agencyToxicity, extraDesks, freshPhotos, magazineTimer, spareBulbs, coziness, brokenPlantIdx, catPuddles, ectoplasm, gadgets, slimeCoolBuff, arcadeRecordDone, arcadeResetJobs, breakElapsed, inspectorJobsLeft, dilemmaJobsLeft, hqEmergencyJobsLeft, lastDilemmaIdx, cursedArtifacts, discoveredGhosts, agencyStats, clientReviews, upgrades, activeSuit, activeOfficeTheme, officeTrophies, ownedDecor, agents: agents.map(a=>({...a,busy:false,timer:0,order:null})) })); } catch(e){}
 }
 function loadGame() {
   try {
@@ -3872,6 +4918,17 @@ function loadGame() {
     extraDesks = d.extraDesks ?? 0;
     freshPhotos = d.freshPhotos ?? 0;
     magazineTimer = d.magazineTimer ?? (cityIdx >= 2 ? 120 : 0);
+    ectoplasm = d.ectoplasm ?? 0;
+    if (d.gadgets) gadgets = { freeze: d.gadgets.freeze || 0, lure: d.gadgets.lure || 0, cryo: d.gadgets.cryo || 0 };
+    slimeCoolBuff = !!d.slimeCoolBuff;
+    arcadeRecordDone = !!d.arcadeRecordDone;
+    arcadeResetJobs = d.arcadeResetJobs ?? 0;
+    breakElapsed = d.breakElapsed ?? 0;
+    inspectorJobsLeft = d.inspectorJobsLeft ?? 3;
+    dilemmaJobsLeft = d.dilemmaJobsLeft ?? 2;
+    hqEmergencyJobsLeft = d.hqEmergencyJobsLeft ?? 4;
+    lastDilemmaIdx = d.lastDilemmaIdx ?? -1;
+    if (Array.isArray(d.cursedArtifacts)) cursedArtifacts = d.cursedArtifacts;
     syncOfficeLayout();
   } catch(e){}
 }
@@ -3907,7 +4964,23 @@ function fullResetGame() {
   plantsNeedWater = false;
   plantWaterTimer = 40;
   catPuddles = [];
-  catPuddleCd = 75;
+  catPuddleCd = 38;
+  ectoplasm = 0;
+  gadgets = { freeze: 0, lure: 0, cryo: 0 };
+  slimeCoolBuff = false;
+  arcadeRecordDone = false;
+  arcadeResetJobs = 0;
+  breakElapsed = 0;
+  inspectorJobsLeft = 3;
+  dilemmaJobsLeft = 2;
+  hqEmergencyJobsLeft = 4;
+  lastDilemmaIdx = -1;
+  stealthTraps = [];
+  stealthTrapCharge = 3;
+  cursedArtifacts = [];
+  pendingCursedDrop = null;
+  activeLure = null;
+  cryoTimer = 0;
   puddleCozyTimer = 0;
   discoveredGhosts = {};
   Object.assign(agencyStats, { ghostsCaught:0, flawlessRuns:0, residentsSaved:0, catPets:0, bossesDefeated:0, totalEarned:0, vipDone:0, maxCityIdx:0 });
@@ -3938,6 +5011,7 @@ function fullResetGame() {
   relocateModal.style.display = 'none';
   resignModal.style.display = 'none';
   renameModal.style.display = 'none';
+  eventModal.style.display = 'none';
   activityModal.style.display = 'none';
   adBadge.style.display = 'none';
   coffeeBadge.style.display = 'none';
@@ -4141,7 +5215,27 @@ const EMAIL_TEMPLATES = [
     sender:{ru:'Срочный вызов: Квартал №7',en:'Urgent Call: District 7',es:'Aviso Urgente: Distrito 7'}, email:'alert7@city.loc',
     subject:{ru:'Толпа зомби с дубинами и призраки!',en:'Crowd of club-wielding zombies & ghosts!',es:'¡Multitud de zombis con garrotes y fantasmas!'},
     body:{ru:'В парке собралась целая орда зомби с подручным оружием, а за ними тянутся призраки. Не дайте духам вселиться в них!',en:'A whole horde of zombies carrying makeshift weapons gathered in the park with ghosts trailing them. Stop the spirits from possessing them!',es:'¡Una horda de zombis armados tomó el parque junto a varios fantasmas! ¡Evita que los espíritus los posean!'},
-    slimes:[1,2], polters:[0,1], stalkers:[0,1], mimics:[1,1], breakers:[0,0], zombies:[4,6], hasRift:false, hasResident:true, hasRival:false, baseBonus:240, expireSec:60 }
+    slimes:[1,2], polters:[0,1], stalkers:[0,1], mimics:[1,1], breakers:[0,0], zombies:[4,6], hasRift:false, hasResident:true, hasRival:false, baseBonus:240, expireSec:60 },
+  { id:'tpl_emf_house', tier:'normal', isEmf:true, emfCount:3, minCity:0, maxCity:9, mode:'HUNT', layoutId:'studio',
+    sender:{ru:'Антиквар Аркадий (EMF)',en:'Antiquarian Arthur (EMF)',es:'Anticuario Arturo (EMF)'}, email:'antique@city.loc',
+    subject:{ru:'Поиск проклятых предметов («горячо-холодно»)',en:'Cursed Object Search (Hot / Cold EMF)',es:'Búsqueda de objetos malditos (EMF)'},
+    body:{ru:'В доме нет видимых духов, но 3 предмета мебели жутко фонят! Используй EMF-датчик, найди их по сигналу и запечатай на [E], уворачиваясь от проклятий дома.',en:'No visible ghosts here, but 3 pieces of furniture are radiating dark energy! Follow your EMF meter, seal them with [E], and dodge cursed objects.',es:'No hay fantasmas visibles, ¡pero 3 muebles irradian energía maldita! Sigue tu detector EMF, séllalos con [E] y esquiva objetos.'},
+    slimes:[0,0], polters:[0,0], stalkers:[0,0], mimics:[0,0], breakers:[0,0], hasRift:false, hasResident:false, hasRival:false, baseBonus:210, expireSec:65 },
+  { id:'tpl_emf_apts', tier:'normal', isEmf:true, emfCount:4, minCity:0, maxCity:9, mode:'HUNT', layoutId:'apartments',
+    sender:{ru:'Склад реликвий (EMF)',en:'Relic Vault (EMF)',es:'Depósito de Reliquias (EMF)'}, email:'relics@mail.loc',
+    subject:{ru:'4 проклятых вещи на этаже — нужен EMF-датчик',en:'4 cursed relics across the floor — EMF needed',es:'4 reliquias malditas — se requiere EMF'},
+    body:{ru:'Квартиры 101–104 фонят проклятиями! Вычисли 4 заражённых предмета по писку EMF-датчика и запечатай их.',en:'Apartments 101–104 are pulsing with curses! Track down 4 haunted objects with your EMF meter and seal them.',es:'¡Los pisos 101–104 irradian maldiciones! Rastrea 4 objetos con tu EMF y séllalos.'},
+    slimes:[0,0], polters:[0,0], stalkers:[0,0], mimics:[0,0], breakers:[0,0], hasRift:false, hasResident:false, hasRival:false, baseBonus:310, expireSec:65 },
+  { id:'tpl_stealth_museum', tier:'normal', isStealth:true, minCity:0, maxCity:9, mode:'HUNT', layoutId:'museum',
+    sender:{ru:'Куратор музея (Стелс)',en:'Museum Curator (Stealth)',es:'Curador del Museo (Sigilo)'}, email:'quiet@museum.gov',
+    subject:{ru:'Тихий заказ: без бластера! Хрупкий антиквариат',en:'Quiet Contract: No Blaster! Fragile antiques',es:'Encargo silencioso: ¡Sin bláster! Antigüedades'},
+    body:{ru:'Стрелять из пушки строго запрещено — разнесёте витрины! Подкрадывайся вне красных конусов обзора и ставь тихие ловушки на ЛКМ или [E].',en:'Proton beams are strictly banned — you will shatter the exhibits! Sneak past red vision cones and catch ghosts with Silent Traps (LMB / [E]).',es:'¡Prohibido disparar rayos o romperán las vitrinas! Evita los conos rojos y atrapa fantasmas con trampas silenciosas (Clic / [E]).'},
+    slimes:[2,3], polters:[1,1], stalkers:[0,0], mimics:[0,0], breakers:[0,0], hasRift:false, hasResident:false, hasRival:false, baseBonus:260, expireSec:65 },
+  { id:'tpl_stealth_hotel', tier:'normal', isStealth:true, minCity:1, maxCity:9, mode:'HUNT', layoutId:'hotel',
+    sender:{ru:'Отель «Гранд» (Стелс)',en:'Grand Hotel (Stealth)',es:'Hotel Grand (Sigilo)'}, email:'concierge@grand.loc',
+    subject:{ru:'Тихая охота в люксах — гости спят!',en:'Silent sweep in the suites — guests asleep!',es:'Caza silenciosa en las suites — ¡huéspedes durmiendo!'},
+    body:{ru:'Никакого шума от бластера! Расставь тихие ловушки на пути призраков и не попадайся им на глаза.',en:'Zero blaster noise! Place Silent Traps in the ghosts\x27 patrol paths and stay out of sight.',es:'¡Cero ruido de bláster! Coloca trampas silenciosas en su ruta y mantente oculto.'},
+    slimes:[2,3], polters:[1,1], stalkers:[0,0], mimics:[1,1], breakers:[0,0], hasRift:false, hasResident:false, hasRival:false, baseBonus:300, expireSec:65 }
 ];
 
 function getMailText(m, field) {
@@ -4208,11 +5302,14 @@ function generateEmail(forceTier=null) {
   if (!pool.length) pool = EMAIL_TEMPLATES.filter(t=>t.tier==='normal');
   const tpl = pool[Math.floor(Math.random()*pool.length)], isNight = tpl.mode==='CHASE'?true:Math.random()<0.55;
   const cMult = CITIES[Math.min(cityIdx,CITIES.length-1)].mult*(isNight?1.2:1.0)*(drought?0.55:1.0);
-  return { id:emailIdCounter++, tplId:tpl.id, tier:tpl.tier, isDirty:!!tpl.isDirty, isVip:!!tpl.isVip, isHorde:!!tpl.isHorde, canEscape:!!tpl.canEscape, isEmergency:!!tpl.isEmergency, isCityBoss:false, isNight, mode:tpl.mode||'HUNT', layoutId:tpl.layoutId, sender:loc(tpl.sender), email:tpl.email, subject:loc(tpl.subject), body:loc(tpl.body), slimeCount:randInt(tpl.slimes[0],tpl.slimes[1]), polterCount:randInt(tpl.polters[0],tpl.polters[1]), stalkerCount:randInt(tpl.stalkers[0],tpl.stalkers[1]), mimicCount:randInt(tpl.mimics[0],tpl.mimics[1]), breakerCount:randInt(tpl.breakers[0],tpl.breakers[1]), zombieCount:tpl.zombies?randInt(tpl.zombies[0],tpl.zombies[1]):0, hasRift:!!tpl.hasRift, hasResident:!!tpl.hasResident, hasRival:!!tpl.hasRival&&completedOrders>=1, baseBonus:Math.round(tpl.baseBonus*cMult), expiresIn:tpl.expireSec||60, ratingGain:tpl.isVip?0.5:(tpl.isEmergency?0.6:(tpl.isHorde?0.45:(tpl.isDirty?0.4:0.3))) };
+  return { id:emailIdCounter++, tplId:tpl.id, tier:tpl.tier, isDirty:!!tpl.isDirty, isVip:!!tpl.isVip, isHorde:!!tpl.isHorde, isEmf:!!tpl.isEmf, emfCount:tpl.emfCount||0, isStealth:!!tpl.isStealth, canEscape:!!tpl.canEscape, isEmergency:!!tpl.isEmergency, isCityBoss:false, isNight, mode:tpl.mode||'HUNT', layoutId:tpl.layoutId, sender:loc(tpl.sender), email:tpl.email, subject:loc(tpl.subject), body:loc(tpl.body), slimeCount:randInt(tpl.slimes[0],tpl.slimes[1]), polterCount:randInt(tpl.polters[0],tpl.polters[1]), stalkerCount:randInt(tpl.stalkers[0],tpl.stalkers[1]), mimicCount:randInt(tpl.mimics[0],tpl.mimics[1]), breakerCount:randInt(tpl.breakers[0],tpl.breakers[1]), zombieCount:tpl.zombies?randInt(tpl.zombies[0],tpl.zombies[1]):0, hasRift:!!tpl.hasRift, hasResident:!!tpl.hasResident, hasRival:!!tpl.hasRival&&completedOrders>=1, baseBonus:Math.round(tpl.baseBonus*cMult), expiresIn:Math.max(25, Math.round((tpl.expireSec||60)*getCurseEffects().mailExpireMult)), ratingGain:tpl.isVip?0.5:(tpl.isEmergency?0.6:(tpl.isHorde?0.45:(tpl.isDirty?0.4:0.3))) };
 }
 function getOrderTotal(o) {
-  if (o.mode==='CHASE'||o.isCityBoss||o.isFallen) return Math.round(o.baseBonus*getStat('car').mult);
-  return Math.round((o.baseBonus+o.slimeCount*(o.isDirty?35:80)+o.polterCount*180+o.stalkerCount*240+o.mimicCount*200+o.breakerCount*170+(o.zombieCount||0)*140)*getStat('car').mult);
+  const fx = getCurseEffects();
+  let base;
+  if (o.mode==='CHASE'||o.isCityBoss||o.isFallen||o.isEmf) base = (o.baseBonus + (o.isEmf ? (o.emfCount||3)*70 : 0))*getStat('car').mult;
+  else base = (o.baseBonus+o.slimeCount*(o.isDirty?35:80)+o.polterCount*180+o.stalkerCount*240+o.mimicCount*200+o.breakerCount*170+(o.zombieCount||0)*140)*getStat('car').mult;
+  return Math.round(base * fx.payMult + fx.flatPayBonus);
 }
 function updateMailCounter() { btnMailCnt.textContent=inbox.length; inboxCountEl.textContent=inbox.length; doneValEl.textContent=completedOrders; }
 function updateInboxTimersOnly() {
@@ -4229,8 +5326,8 @@ function renderInbox() {
     const el = document.createElement('div');
     el.className = 'email-item'+(mail.isFallen?' fallen':(mail.isCityBoss?' cityboss':(mail.isVip?' vip':(mail.isEmergency?' emergency':''))))+(mail.isDirty?' dirty':'')+(mail.id===selectedEmailId?' active':'');
     const pay=getOrderTotal(mail), secs=Math.ceil(mail.expiresIn);
-    const badge = mail.isFallen?`<span class="badge fallen-badge">${t('badgeZombie')}</span>`:(mail.isCityBoss?`<span class="badge boss-badge">${t('badgeBoss')}</span>`:(mail.isVip?`<span class="badge vip-badge">${t('badgeVip')}</span>`:(mail.isEmergency?`<span class="badge em-badge">${t('badgeEm')}</span>`:(mail.isHorde?`<span class="badge horde-badge">${t('badgeHorde')}</span>`:(mail.isDirty?`<span class="badge dirty-badge">${t('badgeDirty')}</span>`:'')))));
-    const metaCnt = mail.mode==='CHASE'?t('tagChase'):(mail.isFallen?t('tagZombie'):(mail.isCityBoss?t('tagFinal'):`${mail.zombieCount>0?`🧟${mail.zombieCount} `:''}👻${(mail.slimeCount||0)+(mail.polterCount||0)+(mail.stalkerCount||0)+(mail.mimicCount||0)+(mail.breakerCount||0)}`));
+    const badge = mail.isFallen?`<span class="badge fallen-badge">${t('badgeZombie')}</span>`:(mail.isCityBoss?`<span class="badge boss-badge">${t('badgeBoss')}</span>`:(mail.isVip?`<span class="badge vip-badge">${t('badgeVip')}</span>`:(mail.isEmergency?`<span class="badge em-badge">${t('badgeEm')}</span>`:(mail.isEmf?`<span class="badge emf-badge">${t('badgeEmf')}</span>`:(mail.isStealth?`<span class="badge stealth-badge">${t('badgeStealth')}</span>`:(mail.isHorde?`<span class="badge horde-badge">${t('badgeHorde')}</span>`:(mail.isDirty?`<span class="badge dirty-badge">${t('badgeDirty')}</span>`:'')))))));
+    const metaCnt = mail.mode==='CHASE'?t('tagChase'):(mail.isFallen?t('tagZombie'):(mail.isCityBoss?t('tagFinal'):(mail.isEmf?t('tagEmf',{n:mail.emfCount||3}):(mail.isStealth?t('tagStealth'):`${mail.zombieCount>0?`🧟${mail.zombieCount} `:''}👻${(mail.slimeCount||0)+(mail.polterCount||0)+(mail.stalkerCount||0)+(mail.mimicCount||0)+(mail.breakerCount||0)}`))));
     el.innerHTML = `<div class="email-top"><span class="email-sender">${badge}${getMailText(mail,'sender')}</span><span class="email-pay">$${pay}</span></div><div class="email-subj">${mail.isNight?'🌙':'☀️'} ${getMailText(mail,'subject')}</div><div class="email-meta"><span id="mail-timer-${mail.id}" class="timer-tag ${secs<=15?'urgent':''}">${(mail.isCityBoss||mail.isFallen)?t('noTimer'):`${onBreak?'☕':'⏱'} ${secs}${t('sec')}`}</span><span>${metaCnt}</span></div>`;
     el.onclick = () => { selectedEmailId=mail.id; renderInbox(); };
     emailItemsEl.appendChild(el);
@@ -4255,6 +5352,8 @@ function renderInbox() {
       ${m.isVip?`<div class="warning-box" style="background:#fefce8;border-color:#ca8a04;color:#713f12;">${t('vipWarning')}</div>`:''}
       ${m.isHorde?`<div class="warning-box" style="background:#f0fdf4;border-color:#15803d;color:#14532d;">${t('hordeWarning')}</div>`:''}
       ${m.canEscape?`<div class="warning-box" style="background:#eff6ff;border-color:#2563eb;color:#1e3a8a;">${t('escapeWarning')}</div>`:''}
+      ${m.isEmf?`<div class="warning-box" style="background:#ecfeff;border-color:#0891b2;color:#155e75;">${t('emfWarning',{n:m.emfCount||3})}</div>`:''}
+      ${m.isStealth?`<div class="warning-box" style="background:#eef2ff;border-color:#4f46e5;color:#312e81;">${t('stealthWarning')}</div>`:''}
       <div class="order-specs">
         <div class="spec-box"><span class="spec-label">${t('specLoc')}</span><span class="spec-val">${isC?t('highwayLoc'):loc(LAYOUTS[m.layoutId].name)}</span></div>
         <div class="spec-box"><span class="spec-label">${t('specTime')}</span><span class="spec-val">${m.isNight?t('nightLabel'):t('dayLabel')}</span></div>
@@ -4263,7 +5362,7 @@ function renderInbox() {
       </div>
     </div>
     <div class="action-row">
-      <button class="gba-btn accept-btn ${m.isCityBoss?'boss-btn':(m.isEmergency?'emergency-btn':'')}" id="accept-order-btn">${m.isFallen?t('btnCalmColleague'):(m.isCityBoss?t('btnBossFight'):(isC?t('btnIntercept'):t('btnGoSelf')))}</button>
+      <button class="gba-btn accept-btn ${m.isCityBoss?'boss-btn':(m.isEmergency?'emergency-btn':'')}" id="accept-order-btn">${m.isFallen?t('btnCalmColleague'):(m.isCityBoss?t('btnBossFight'):(isC?t('btnIntercept'):(m.isEmf?t('btnEmfStart'):(m.isStealth?t('btnStealthStart'):t('btnGoSelf')))))}</button>
       ${canAg?`<button class="gba-btn agent-btn" id="send-agent-btn">${t('btnSendAgent',{name:idleAg.name})}</button>`:''}
     </div>`;
   $('accept-order-btn').onclick = () => { if (isC) startChase(m); else startOrder(m); };
@@ -4326,7 +5425,9 @@ function startBulbReplace() {
   else showToast(t('toastNoBulbs'));
 }
 function handleHuntInteract() {
+  if (currentOrder && currentOrder.isEmf) { trySealCursedFurniture(); return; }
   if (resident&&!resident.rescued&&!resident.following&&Math.hypot(player.x-resident.x,player.y-resident.y)<75) { resident.following=true; showToast(t('toastResidentFollow',{name:resident.name})); return; }
+  if (currentOrder && currentOrder.isStealth) { placeStealthTrap(); return; }
   if (player.bulbBroken&&spareBulbs===0&&player.bulbReplaceTimer<=0) {
     for (const f of furniture) {
       if (f.searched) continue;
@@ -4344,7 +5445,7 @@ function startChase(order) {
   currentOrder=order; state='CHASE'; keys={}; mouse.down=false; onBreak=false; breakBtn.classList.remove('active'); breakBtn.textContent=t('breakBtn');
   laptopScreen.style.display='none'; overlay.style.display='none'; openLaptopBtn.style.display='none'; breakBtn.style.display='none'; relocateBtn.style.display='none';
   hpHud.style.display='block'; ghostsHud.style.display='none'; heatHud.style.display='flex';
-  const cs = getStat('car'); player.maxHp=cs.carHp; player.hp=Math.max(1,player.maxHp-(catScratchDebuff?1:0));
+  const cs = getStat('car'), cfx = getCurseEffects(); player.maxHp=Math.max(1, cs.carHp - cfx.hpPenalty); player.hp=Math.max(1,player.maxHp-(catScratchDebuff?1:0)); activeLure=null; cryoTimer=0;
   catScratchDebuff=false; scratchBadge.style.display='none'; player.invuln=0; player.heat=0; player.overheated=false; updateHpUI();
   const cMult = CITIES[Math.min(cityIdx, CITIES.length-1)].mult;
   const bossMaxHp = Math.round(820 * Math.min(2.6, 1 + (cMult - 1) * 0.35));
@@ -4403,9 +5504,30 @@ function enterOffice() {
   updateControlsHint();
   syncOfficeLayout(); ensureCityBossMail(false); updateMailCounter(); updateCityUI(); updateHrTabLabel(); updateRelocateUI(); updatePhotoMagUI(); setMusicScene('office'); saveGame();
 }
-function getSafeGhostPos(room,r) {
-  for (let i=0;i<25;i++) { const gx=room.x+30+Math.random()*Math.max(10,room.w-60), gy=room.y+45+Math.random()*Math.max(10,room.h-75); if (!walls.some(w=>circleRectCollide(gx,gy,r+10,w.x,w.y,w.w,w.h))) return {x:gx,y:gy}; }
-  return { x:currentLayout.spawn.x+120, y:currentLayout.spawn.y };
+function getSafeGhostPos(room, r, avoidFurniture = true) {
+  const tryRoom = (rm, attempts) => {
+    const padX = Math.min(34, Math.max(14, rm.w * 0.2));
+    const padTop = 44, padBot = 28;
+    const spanX = Math.max(8, rm.w - padX * 2);
+    const spanY = Math.max(8, rm.h - padTop - padBot);
+    for (let i = 0; i < attempts; i++) {
+      const gx = rm.x + padX + Math.random() * spanX;
+      const gy = rm.y + padTop + Math.random() * spanY;
+      if (walls.some(w => circleRectCollide(gx, gy, r + 10, w.x, w.y, w.w, w.h))) continue;
+      if (avoidFurniture && furniture.some(f => circleRectCollide(gx, gy, r + 14, f.x, f.y, f.w, f.h))) continue;
+      return { x: gx, y: gy };
+    }
+    return null;
+  };
+  const p = tryRoom(room, 60);
+  if (p) return p;
+  if (currentLayout && currentLayout.rooms) {
+    for (const rm of currentLayout.rooms) {
+      const alt = tryRoom(rm, 30);
+      if (alt) return alt;
+    }
+  }
+  return { x: currentLayout.spawn.x + 110, y: currentLayout.spawn.y };
 }
 function spawnZombie(x,y,name,color='#60a5fa',meta=null) {
   discoverGhost('zombie');
@@ -4433,11 +5555,13 @@ function startOrder(order) {
   currentOrder=order; currentLayout=LAYOUTS[order.layoutId]; ROOM_W=currentLayout.w; ROOM_H=currentLayout.h; walls=currentLayout.walls;
   state='PLAYING'; keys={}; mouse.down=false; onBreak=false; breakBtn.classList.remove('active'); breakBtn.textContent=t('breakBtn');
   laptopScreen.style.display='none'; overlay.style.display='none'; openLaptopBtn.style.display='none'; breakBtn.style.display='none'; relocateBtn.style.display='none';
-  hpHud.style.display='block'; ghostsHud.style.display='block'; heatHud.style.display='flex';
+  hpHud.style.display='block'; ghostsHud.style.display='block'; heatHud.style.display=(order.isEmf||order.isStealth)?'none':'flex';
   updateControlsHint();
 
-  player.x=currentLayout.spawn.x; player.y=currentLayout.spawn.y; player.angle=0; player.maxHp=getStat('armor').maxHp;
+  const cfx = order.isTutorial ? { hpPenalty: 0 } : getCurseEffects();
+  player.x=currentLayout.spawn.x; player.y=currentLayout.spawn.y; player.angle=0; player.maxHp=Math.max(1, getStat('armor').maxHp - cfx.hpPenalty);
   player.hp = order.isTutorial ? 99 : Math.max(1, player.maxHp-(catScratchDebuff?1:0));
+  activeLure = null; cryoTimer = 0; curseFlickerCd = 8 + Math.random() * 5; curseFlickerTimer = 0;
   if (!order.isTutorial) { catScratchDebuff=false; scratchBadge.style.display='none'; }
   player.invuln=0; player.dashTimer=0; player.dashCd=0; player.knockVx=0; player.knockVy=0; player.heat=0; player.overheated=false; player.targetGhost=null;
   player.bulbBroken=false; player.bulbReplaceTimer=0; player.oxygen=100; player.suffocateCd=0; fireSpreadTimer=7.5; updateHpUI();
@@ -4450,17 +5574,21 @@ function startOrder(order) {
 
   const rooms=currentLayout.rooms, isD=currentLayout.theme==='dumpster';
   const pals=[{fill:'#e6a15c',lip:'#b87635',out:'#5c3a21'},{fill:'#6c9bd2',lip:'#4a75a8',out:'#274263'},{fill:'#b583d1',lip:'#8a5ba6',out:'#4a2c5c'},{fill:'#64b8a6',lip:'#428f7f',out:'#1f4d43'}];
-  for (const room of rooms) {
-    const st=room.y+40, sh=Math.max(40,room.h-46);
-    for (let k=0;k<3;k++) for (let a=0;a<16;a++) {
-      const fw=isD?58:42+Math.random()*44, fh=isD?40:38+Math.random()*36, fx=room.x+12+Math.random()*Math.max(10,room.w-fw-24), fy=st+Math.random()*Math.max(10,sh-fh-12);
-      if (!furniture.some(f=>rectsOverlap({x:fx,y:fy,w:fw,h:fh},f,62))&&!walls.some(w=>rectsOverlap({x:fx,y:fy,w:fw,h:fh},w,46))) {
-        furniture.push({x:fx,y:fy,w:fw,h:fh,pal:isD?{fill:'#7ba651',lip:'#567835',out:'#2d4219'}:pals[k%4],searched:false,targetedBy:null}); break;
+  if (!order.isHqEmergency) {
+    for (const room of rooms) {
+      const st=room.y+40, sh=Math.max(40,room.h-46);
+      for (let k=0;k<3;k++) for (let a=0;a<16;a++) {
+        const fw=isD?58:42+Math.random()*44, fh=isD?40:38+Math.random()*36, fx=room.x+12+Math.random()*Math.max(10,room.w-fw-24), fy=st+Math.random()*Math.max(10,sh-fh-12);
+        if (!furniture.some(f=>rectsOverlap({x:fx,y:fy,w:fw,h:fh},f,62))&&!walls.some(w=>rectsOverlap({x:fx,y:fy,w:fw,h:fh},w,46))) {
+          furniture.push({x:fx,y:fy,w:fw,h:fh,pal:isD?{fill:'#7ba651',lip:'#567835',out:'#2d4219'}:pals[k%4],searched:false,targetedBy:null,roomIdx:rooms.indexOf(room)}); break;
+        }
       }
+      if (currentLayout.hasFire) for (let f=0;f<2;f++) fireZones.push({x:room.x+60+Math.random()*Math.max(20,room.w-120),y:st+40+Math.random()*Math.max(20,sh-80),r:28+Math.random()*10,phase:Math.random()*6});
+      if (isD) slimes.push({x:room.x+room.w/2,y:st+sh/2,r:34,life:999});
     }
-    if (currentLayout.hasFire) for (let f=0;f<2;f++) fireZones.push({x:room.x+60+Math.random()*Math.max(20,room.w-120),y:st+40+Math.random()*Math.max(20,sh-80),r:28+Math.random()*10,phase:Math.random()*6});
-    if (isD) slimes.push({x:room.x+room.w/2,y:st+sh/2,r:34,life:999});
   }
+  emfLevel = 1; emfBeepCd = 0.6; emfThrowCd = 3.8; emfWarnFurn = null; emfWarnTimer = 0;
+  stealthTraps = []; stealthTrapCharge = 3; stealthTrapRegen = 0;
   if (!order.isTutorial&&!order.isCityBoss&&!order.isFallen&&cityNotes<NOTES_NEEDED) { const p=getSafeGhostPos(rooms[Math.floor(Math.random()*rooms.length)],16); levelNote={x:p.x,y:p.y,bob:0}; }
   if (order.hasRift) { const p=getSafeGhostPos(rooms[rooms.length-1],26); rift={x:p.x,y:p.y,hp:140,maxHp:140,spawnCd:8.5,phase:0}; }
   if (order.hasResident) { const rPool = RESIDENT_NAMES[lang] || RESIDENT_NAMES.ru; const rIdx = Math.floor(Math.random()*rPool.length); const p=getSafeGhostPos(rooms[Math.floor(Math.random()*rooms.length)],16); resident={x:p.x,y:p.y,nameIdx:rIdx,name:rPool[rIdx],following:false,rescued:false,wobble:0,fireTimer:32}; }
@@ -4501,15 +5629,86 @@ function startOrder(order) {
       escapeBudget = Math.min(desired, Math.max(1, nonZombieCount));
     }
   }
-  ghostsEl.textContent = ghosts.length;
-  setMusicScene(order.isCityBoss ? 'boss' : ((order.isEmergency || order.isFallen || order.isHorde || currentLayout.hasFire) ? 'emergency' : 'hunt'));
+  if (order.isHqEmergency) {
+    const cMult = CITIES[Math.min(cityIdx, CITIES.length - 1)].mult;
+    if (order.hqKind === 'slime') {
+      const tx = Math.max(140, TERRA_SPOT.x - 56), ty = Math.min(OFFICE_H - 120, TERRA_SPOT.y + 10);
+      ghosts.push({ type:'slime', isMegaSlime:true, x:tx, y:ty, vx:-70, vy:-50, r:30, hp:250, maxHp:250, reward:Math.round(160*cMult), slimeTimer:1.4, tongueCd:1.9, tongueAnim:0, lit:true, wobble:0 });
+      ghosts.push({ type:'slime', x:tx - 60, y:ty - 35, vx:-90, vy:60, r:15, hp:75, maxHp:75, reward:Math.round(60*cMult), slimeTimer:2.2, tongueCd:2.5, tongueAnim:0, lit:true, wobble:2 });
+      ghosts.push({ type:'slime', x:tx - 45, y:ty + 40, vx:80, vy:-70, r:15, hp:75, maxHp:75, reward:Math.round(60*cMult), slimeTimer:2.2, tongueCd:2.5, tongueAnim:0, lit:true, wobble:4 });
+    } else {
+      const rx1 = 210, ry1 = 190, rx2 = OFFICE_W - 210, ry2 = 210;
+      ghosts.push({ type:'polter', x:rx1, y:ry1, vx:60, vy:50, r:22, hp:155, maxHp:155, reward:Math.round(140*cMult), attackCd:2.2, chargeTimer:0, targetFurniture:null, lit:true, wobble:0 });
+      ghosts.push({ type:'breaker', x:rx2, y:ry2, vx:-70, vy:50, r:15, hp:95, maxHp:95, reward:Math.round(110*cMult), cd:2.8, lit:true, wobble:2 });
+      ghosts.push({ type:'slime', x:OFFICE_W / 2, y:185, vx:65, vy:40, r:19, hp:105, maxHp:105, reward:Math.round(90*cMult), slimeTimer:1.8, tongueCd:2.2, tongueAnim:0, lit:true, wobble:4 });
+    }
+  }
+  if (order.isEmf) {
+    const need = order.emfCount || 3;
+    while (furniture.length < need) {
+      const rm = rooms[furniture.length % rooms.length];
+      const p = getSafeGhostPos(rm, 26, false);
+      furniture.push({ x: p.x - 24, y: p.y - 20, w: 48, h: 40, pal: pals[furniture.length % 4], searched: false, targetedBy: null, roomIdx: furniture.length % rooms.length });
+    }
+    const pool = [...furniture].sort(() => Math.random() - 0.5);
+    const chosen = [];
+    const usedRooms = new Set();
+    for (const f of pool) {
+      if (chosen.length >= need) break;
+      if (!usedRooms.has(f.roomIdx)) { chosen.push(f); usedRooms.add(f.roomIdx); }
+    }
+    for (const f of pool) {
+      if (chosen.length >= need) break;
+      if (!chosen.includes(f)) chosen.push(f);
+    }
+    for (const f of chosen) { f.cursed = true; f.sealed = false; f.cursePulse = Math.random() * 6; }
+    ghosts = [];
+    ghostsEl.textContent = chosen.length;
+  } else {
+    if (order.isStealth) {
+      for (const g of ghosts) {
+        g.disguised = false;
+        g.patrolAngle = Math.random() * 6.28;
+        g.patrolTimer = 1.6 + Math.random() * 2.0;
+        g.alertTimer = 0;
+        g.lit = true;
+      }
+    }
+    ghostsEl.textContent = ghosts.length;
+  }
+  setMusicScene(order.isCityBoss ? 'boss' : ((order.isEmergency || order.isFallen || order.isHorde || order.isHqEmergency || currentLayout.hasFire) ? 'emergency' : 'hunt'));
 }
 backBtn.onclick = () => {
   coffeeBuff = false;
   coffeeBadge.style.display = 'none';
+  slimeCoolBuff = false;
+  activeLure = null;
+  cryoTimer = 0;
   const outcome = lastRunOutcome;
   lastRunOutcome = null;
   enterOffice();
+  if (ownedDecor.cat && catPuddles.length < 4 && outcome && !outcome.isTutorial) {
+    catPuddleCd -= 20;
+    if (catPuddleCd <= 0) {
+      catPuddleCd = 38 + Math.random() * 28;
+      const px = 175 + Math.random() * Math.max(80, OFFICE_W - 350);
+      const py = 175 + Math.random() * Math.max(80, OFFICE_H - 310);
+      catPuddles.push({ x: px, y: py, r: 17 + Math.random() * 6 });
+      saveGame();
+      showToast(t('toastPeePuddle'));
+    }
+  }
+  if (pendingCursedDrop) {
+    const dropId = pendingCursedDrop;
+    pendingCursedDrop = null;
+    setTimeout(() => { if (state === 'OFFICE_WALK') openCursedDropModal(dropId); }, 250);
+  } else if (outcome && !outcome.isTutorial && !outcome.isHq && hqEmergencyJobsLeft <= 0) {
+    setTimeout(() => { if (state === 'OFFICE_WALK' && eventModal.style.display !== 'flex') triggerHqEmergencyPrompt(); }, 350);
+  } else if (outcome && !outcome.isTutorial && !outcome.isHq && inspectorJobsLeft <= 0) {
+    setTimeout(() => { if (state === 'OFFICE_WALK' && eventModal.style.display !== 'flex') triggerInspectorVisit(); }, 350);
+  } else if (outcome && !outcome.isTutorial && !outcome.isHq && dilemmaJobsLeft <= 0) {
+    setTimeout(() => { if (state === 'OFFICE_WALK' && eventModal.style.display !== 'flex') triggerMoralDilemma(); }, 350);
+  }
   if (outcome && !outcome.isTutorial && agents.length > 0) {
     const present = agents.filter(a => !a.busy && !a.absent);
     if (present.length > 0) {
@@ -4549,17 +5748,20 @@ function spawnParticles(x,y,col,cnt=8){ for(let i=0;i<cnt;i++){const a=Math.rand
 function damagePlayer(amt,px=player.x,py=player.y){
   if(player.invuln>0||(state==='PLAYING'&&player.dashTimer>0))return;
   if(currentOrder&&currentOrder.isTutorial){ player.invuln=0.8; shake=5; floatingTexts.push({x:px,y:py-24,text:t('floatTutShield'),color:'#7dd3fc',life:0.8}); return; }
-  const finalAmt = (state === 'PLAYING' && currentOrder && currentOrder.isVip) ? amt * 2 : amt;
+  const cfx = getCurseEffects();
+  const isDouble = (state === 'PLAYING' && currentOrder && currentOrder.isVip) || cfx.doubleDmgCurse;
+  const finalAmt = isDouble ? amt * 2 : amt;
   player.hp-=finalAmt; player.invuln=1.2; shake=10; updateHpUI(); playSfx('hurt', 0.7); spawnParticles(px,py,'#e55039',18); floatingTexts.push({x:px,y:py-24,text:`-${finalAmt} ❤️`,color:'#ff6b6b',life:1.0});
   if(player.hp<=0){
-    state='FAIL'; huntEvent.type=null; updateBeamSound(false); playSfx('fail', 0.75); const fine=Math.min(cash,50); cash-=fine; cashEl.textContent=cash;
-    if(currentOrder&&currentOrder.isEmergency&&!currentOrder.isCityBoss&&!currentOrder.isFallen){ inbox=inbox.filter(m=>m.id!==currentOrder.id); changeRating(-0.8); overlayTitle.textContent=t('failEmTitle'); overlayText.textContent=t('failEmText',{fine}); }
+    state='FAIL'; huntEvent.type=null; activeLure=null; cryoTimer=0; updateBeamSound(false); playSfx('fail', 0.75); const fine=Math.min(cash, Math.round(50 * cfx.failFineMult)); cash-=fine; cashEl.textContent=cash;
+    if(currentOrder&&currentOrder.isHqEmergency){ coziness=Math.max(0,coziness-10); overlayTitle.textContent=t('failHqTitle'); overlayText.textContent=t('failHqText',{fine}); }
+    else if(currentOrder&&currentOrder.isEmergency&&!currentOrder.isCityBoss&&!currentOrder.isFallen){ inbox=inbox.filter(m=>m.id!==currentOrder.id); changeRating(-0.8); overlayTitle.textContent=t('failEmTitle'); overlayText.textContent=t('failEmText',{fine}); }
     else { changeRating(-0.3); overlayTitle.textContent=t('failNormTitle'); overlayText.textContent=t('failNormText',{fine}); }
     const rv = generateClientReview(currentOrder, false, true);
     overlayReviewEl.className = 'review-box bad';
     overlayReviewEl.innerHTML = `<strong>${t('reviewFailHeader', { stars: rv.stars })}</strong> ${rv.text}`;
     overlayReviewEl.style.display = 'block';
-    lastRunOutcome = { failed: true, isTutorial: !!(currentOrder && currentOrder.isTutorial) };
+    lastRunOutcome = { failed: true, isTutorial: !!(currentOrder && currentOrder.isTutorial), isHq: !!(currentOrder && currentOrder.isHqEmergency) };
     saveGame();
     overlay.style.display='flex';
   }
@@ -4635,7 +5837,7 @@ function updateChase(dt){
         playSfx('ghostCatch', 0.75);
         spawnParticles(tg.x, tg.y, tg.type==='polter'?'#c084fc':(tg.type==='stalker'?'#f43f5e':'#4ade80'), 24);
         cash += tg.reward; cashEl.textContent = cash;
-        agencyStats.ghostsCaught++; agencyStats.totalEarned += tg.reward;
+        agencyStats.ghostsCaught++; agencyStats.totalEarned += tg.reward; addEctoplasm(3, tg.x, tg.y);
         floatingTexts.push({ x:tg.x, y:tg.y-16, text:`+$${tg.reward}`, color:'#78e08f', life:1.2 });
         chase.targets.splice(i, 1);
         if (chase.lockedTarget === tg) chase.lockedTarget = null;
@@ -4750,9 +5952,11 @@ function updateChase(dt){
 
   if (chase.isEscapeChase && chase.targets.length === 0 && state === 'CHASE') {
     state='CLEAR'; updateBeamSound(false); playSfx('win', 0.75);
-    const bonus = Math.round(currentOrder.baseBonus * getStat('car').mult);
+    const cfxE = getCurseEffects();
+    const bonus = Math.round(currentOrder.baseBonus * getStat('car').mult * cfxE.payMult + cfxE.flatPayBonus);
     cash += bonus; agencyStats.totalEarned += bonus; completedOrders++;
     changeRating(currentOrder.ratingGain); cashEl.textContent = cash;
+    tickPersonalRunCompleted(currentOrder);
     inbox = inbox.filter(m => m.id !== currentOrder.id);
     const flawless = player.hp >= runStartHp;
     if (flawless) agencyStats.flawlessRuns++;
@@ -4766,7 +5970,7 @@ function updateChase(dt){
     escapedGhosts = [];
     saveGame(); overlay.style.display = 'flex';
   } else if (!chase.isEscapeChase && chase.boss.hp <= 0 && state === 'CHASE') {
-    state='CLEAR'; updateBeamSound(false); playSfx('win', 0.75); const r=getOrderTotal(currentOrder); cash+=r; agencyStats.totalEarned+=r; agencyStats.ghostsCaught++; completedOrders++; changeRating(currentOrder.ratingGain); cashEl.textContent=cash; inbox=inbox.filter(m=>m.id!==currentOrder.id); const rv=generateClientReview(currentOrder,true); overlayReviewEl.className='review-box'+(rv.bad?' bad':''); overlayReviewEl.innerHTML=`<strong>${t('reviewHeader',{stars:rv.stars})}</strong> ${rv.text}`; overlayReviewEl.style.display='block'; overlayTitle.textContent=t('clearChaseTitle'); overlayText.textContent=t('clearChaseText',{r,g:currentOrder.ratingGain}); saveGame(); overlay.style.display='flex';
+    state='CLEAR'; updateBeamSound(false); playSfx('win', 0.75); const r=getOrderTotal(currentOrder); cash+=r; agencyStats.totalEarned+=r; agencyStats.ghostsCaught++; addEctoplasm(5); completedOrders++; changeRating(currentOrder.ratingGain); tickPersonalRunCompleted(currentOrder); cashEl.textContent=cash; inbox=inbox.filter(m=>m.id!==currentOrder.id); const rv=generateClientReview(currentOrder,true); overlayReviewEl.className='review-box'+(rv.bad?' bad':''); overlayReviewEl.innerHTML=`<strong>${t('reviewHeader',{stars:rv.stars})}</strong> ${rv.text}`; overlayReviewEl.style.display='block'; overlayTitle.textContent=t('clearChaseTitle'); overlayText.textContent=t('clearChaseText',{r,g:currentOrder.ratingGain}); saveGame(); overlay.style.display='flex';
   }
 }
 
@@ -4810,9 +6014,21 @@ function update(dt) {
       if (ag.timer <= 0) {
         ag.busy = false; const orig = ag.order; ag.order = null;
         if (Math.random() < ag.success) {
-          const pay = getOrderTotal(orig); cash += pay; completedOrders++; changeRating(orig.ratingGain); cashEl.textContent = cash;
+          const rawPay = getOrderTotal(orig);
+          let pay = rawPay, breakMode = 0;
+          if (breakElapsed >= 600) {
+            pay = Math.min(rawPay, 10 + Math.floor(Math.random() * 91));
+            breakMode = 2;
+          } else if (onBreak) {
+            pay = Math.max(10, Math.round(rawPay * 0.60));
+            breakMode = 1;
+          }
+          cash += pay; agencyStats.totalEarned += pay; completedOrders++; changeRating(orig.ratingGain); cashEl.textContent = cash;
           ag.trips = (ag.trips || 0) + 1;
-          if (ag.trips >= 3) { ag.restTimer = 25; showToast(t('toastAgentDoneRest',{name:ag.name,pay})); }
+          if (ag.trips >= 3) ag.restTimer = 25;
+          if (breakMode === 2) showToast(t('toastAgentBreakSevere', { name: ag.name, pay }));
+          else if (breakMode === 1) showToast(t('toastAgentBreakComm', { name: ag.name, pay }));
+          else if (ag.trips >= 3) showToast(t('toastAgentDoneRest',{name:ag.name,pay}));
           else showToast(t('toastAgentDone',{name:ag.name,pay}));
         } else {
           changeRating(-0.2);
@@ -4833,6 +6049,20 @@ function update(dt) {
 
   // Таймеры писем (на паузе во время перерыва!)
   if (state === 'OFFICE_WALK' || state === 'LAPTOP' || state === 'ACTIVITY') {
+    if (onBreak) breakElapsed += dt;
+    if (ownedDecor.cat && !onBreak && catPuddles.length < 4 && !laserMode) {
+      catPuddleCd -= dt;
+      if (catPuddleCd <= 0) {
+        catPuddleCd = 38 + Math.random() * 28;
+        officeCat.state = 'PEE'; officeCat.timer = 2.2; officeCat.vx = 0; officeCat.vy = 0;
+        const px = Math.max(160, Math.min(OFFICE_W - 140, officeCat.x));
+        const py = Math.max(165, Math.min(OFFICE_H - 120, officeCat.y + 9));
+        catPuddles.push({ x: px, y: py, r: 17 + Math.random() * 6 });
+        if (state === 'OFFICE_WALK') spawnParticles(px, py, '#facc15', 12);
+        saveGame();
+        showToast(t('toastPeePuddle'));
+      }
+    }
     if (ownedDecor.plants && brokenPlantIdx === -1 && !plantsNeedWater) {
       plantWaterTimer -= dt;
       if (plantWaterTimer <= 0) { plantsNeedWater = true; showToast(t('toastPlantsDry')); }
@@ -4912,7 +6142,7 @@ function update(dt) {
     }
     if (state === 'LAPTOP') {
       uiRefreshAcc += dt;
-      if (uiRefreshAcc >= 1.0) { uiRefreshAcc = 0; if (currentTab==='mail') updateInboxTimersOnly(); if (currentTab==='hr') renderHR(); if (currentTab==='ads') renderAds(); }
+      if (uiRefreshAcc >= 1.0 && !uiPointerDown) { uiRefreshAcc = 0; if (currentTab==='mail') updateInboxTimersOnly(); if (currentTab==='hr') renderHR(); if (currentTab==='ads') renderAds(); }
     }
     updateRelocateUI(); updatePhotoMagUI();
   }
@@ -5014,20 +6244,7 @@ function update(dt) {
             floatingTexts.push({ x: officeCat.x, y: officeCat.y - 22, text: t('floatMeow'), color: '#fde68a', life: 1.0 });
           }
         }
-        if (officeCat.state !== 'SLEEP' && officeCat.state !== 'ZOOMIES' && catPuddles.length < 4) {
-          catPuddleCd -= dt;
-          if (catPuddleCd <= 0) {
-            catPuddleCd = 42 + Math.random() * 30;
-            officeCat.state = 'PEE';
-            officeCat.timer = 2.2;
-            officeCat.vx = 0;
-            officeCat.vy = 0;
-            catPuddles.push({ x: officeCat.x, y: officeCat.y + 9, r: 17 + Math.random() * 6 });
-            spawnParticles(officeCat.x, officeCat.y + 9, '#facc15', 12);
-            saveGame();
-            showToast(t('toastPeePuddle'));
-          }
-        }
+
       }
     }
     const dxD=mouse.x-W/2, dyD=mouse.y-H/2; if(Math.hypot(dxD,dyD)>4)player.angle=Math.atan2(dyD,dxD);
@@ -5075,7 +6292,7 @@ function update(dt) {
 
   const repB = player.bulbReplaceTimer > 0;
   if (repB) { player.bulbReplaceTimer-=dt; if(player.bulbReplaceTimer<=0){player.bulbReplaceTimer=0;player.bulbBroken=false;spawnParticles(player.x,player.y,'#f6b93b',18);showToast(t('toastBulbReplaced'));} }
-  if (levelNote) { levelNote.bob+=dt*5; if(Math.hypot(player.x-levelNote.x,player.y-levelNote.y)<34){ playSfx('note', 0.75); cityNotes=Math.min(NOTES_NEEDED,cityNotes+1); updateCityUI(); spawnParticles(levelNote.x,levelNote.y,'#f6b93b',20); floatingTexts.push({x:levelNote.x,y:levelNote.y-16,text:t('floatNote',{cur:cityNotes,tot:NOTES_NEEDED}),color:'#fde68a',life:1.4}); levelNote=null; ensureCityBossMail(true); } }
+  if (levelNote) { levelNote.bob+=dt*5; if(Math.hypot(player.x-levelNote.x,player.y-levelNote.y)<42){ playSfx('note', 0.75); cityNotes=Math.min(NOTES_NEEDED,cityNotes+1); updateCityUI(); spawnParticles(levelNote.x,levelNote.y,'#f6b93b',20); floatingTexts.push({x:levelNote.x,y:levelNote.y-16,text:t('floatNote',{cur:cityNotes,tot:NOTES_NEEDED}),color:'#fde68a',life:1.4}); levelNote=null; ensureCityBossMail(true); } }
 
   if (resident&&!resident.rescued) {
     resident.wobble+=dt*8;
@@ -5095,19 +6312,80 @@ function update(dt) {
   let dx = fw*c - st*s, dy = fw*s + st*c;
   let dl=Math.hypot(dx,dy); if(dl>0){dx/=dl;dy/=dl;}
   if(keys['Space']&&player.dashCd<=0&&player.dashTimer<=0){playSfx('dash', 0.65);player.dashTimer=0.16;player.dashCd=1.05;player.dashVx=dl>0?dx*650:c*650;player.dashVy=dl>0?dy*650:s*650;spawnParticles(player.x,player.y,'#f6b93b',10);}
+  const cfx = (currentOrder && currentOrder.isTutorial) ? { dpsMult:1, speedMult:1, heatPenaltyMult:1, flickerCurse:false } : getCurseEffects();
+  if (cryoTimer > 0) { cryoTimer = Math.max(0, cryoTimer - dt); player.heat = 0; player.overheated = false; }
+  if (activeLure) { activeLure.timer -= dt; if (activeLure.timer <= 0) activeLure = null; }
+  if (cfx.flickerCurse) {
+    if (curseFlickerTimer > 0) curseFlickerTimer = Math.max(0, curseFlickerTimer - dt);
+    else { curseFlickerCd -= dt; if (curseFlickerCd <= 0) { curseFlickerTimer = 2.6; curseFlickerCd = 7 + Math.random() * 5; } }
+  } else { curseFlickerTimer = 0; }
   let mvx=0,mvy=0;
   if(player.dashTimer>0){player.dashTimer-=dt;mvx=player.dashVx;mvy=player.dashVy;dashTrails.push({x:player.x,y:player.y,life:0.2});}
-  else if(dl>0){const sp=bootsStat.speed*(coffeeBuff?1.15:1)*(inS?bootsStat.slimeFactor:1)*(repB?0.78:(player.targetGhost?0.72:1));mvx=dx*sp;mvy=dy*sp;}
+  else if(dl>0){const sp=bootsStat.speed*(coffeeBuff?1.15:1)*cfx.speedMult*(inS?bootsStat.slimeFactor:1)*(repB?0.78:(player.targetGhost?0.72:1));mvx=dx*sp;mvy=dy*sp;}
   mvx+=player.knockVx; mvy+=player.knockVy; player.knockVx*=Math.pow(0.05,dt); player.knockVy*=Math.pow(0.05,dt);
   if(mvx){const nx=player.x+mvx*dt;if(!blockedForPlayer(nx,player.y))player.x=nx;} if(mvy){const ny=player.y+mvy*dt;if(!blockedForPlayer(player.x,ny))player.y=ny;}
 
+  const isEmfMode = !!(currentOrder && currentOrder.isEmf);
+  const isStealthMode = !!(currentOrder && currentOrder.isStealth);
   const isSurge = huntEvent.type === 'surge';
-  const effectiveDps = packStat.dps * (isSurge ? 1.45 : 1.0);
-  const effectiveHeatRate = packStat.heatRate * (isSurge ? 1.4 : 1.0);
-  const firing = mouse.down&&!player.overheated&&player.dashTimer<=0&&!repB;
+  const effectiveDps = packStat.dps * (isSurge ? 1.45 : 1.0) * cfx.dpsMult;
+  const effectiveHeatRate = cryoTimer > 0 ? 0 : packStat.heatRate * (isSurge ? 1.4 : 1.0) * cfx.heatPenaltyMult * (slimeCoolBuff ? 0.80 : 1.0);
+  const coolRate = 48 * (slimeCoolBuff ? 1.70 : 1.0);
+  const firing = !isEmfMode && !isStealthMode && mouse.down && !player.overheated && player.dashTimer<=0 && !repB;
+
+  if (isEmfMode) {
+    let minD = 9999, unsealed = 0;
+    for (const f of furniture) {
+      if (f.cursed && !f.sealed) {
+        unsealed++;
+        f.cursePulse = (f.cursePulse || 0) + dt * 5;
+        const d = Math.hypot(player.x - (f.x + f.w / 2), player.y - (f.y + f.h / 2));
+        if (d < minD) minD = d;
+      }
+    }
+    emfLevel = minD < 95 ? 5 : (minD < 185 ? 4 : (minD < 295 ? 3 : (minD < 430 ? 2 : 1)));
+    emfBeepCd -= dt;
+    if (unsealed > 0 && emfBeepCd <= 0) {
+      const intervals = [1.25, 0.82, 0.50, 0.28, 0.14];
+      emfBeepCd = intervals[emfLevel - 1];
+      playEmfBeep(emfLevel);
+    }
+    if (emfWarnFurn) {
+      emfWarnTimer -= dt;
+      if (emfWarnTimer <= 0) {
+        const wf = emfWarnFurn; emfWarnFurn = null;
+        const fx = wf.x + wf.w / 2, fy = wf.y + wf.h / 2;
+        const ang = Math.atan2(player.y - fy, player.x - fx);
+        projectiles.push({ x: fx, y: fy, w: 26, h: 22, color: '#a855f7', vx: Math.cos(ang) * 355, vy: Math.sin(ang) * 355, rot: 0, vrot: 8 });
+        spawnParticles(fx, fy, '#c084fc', 10);
+      }
+    } else if (unsealed > 0) {
+      emfThrowCd -= dt;
+      if (emfThrowCd <= 0) {
+        const sealedCnt = (currentOrder.emfCount || 3) - unsealed;
+        emfThrowCd = Math.max(2.1, 3.8 - sealedCnt * 0.45);
+        const nearFurn = furniture.filter(f => Math.hypot((f.x + f.w / 2) - player.x, (f.y + f.h / 2) - player.y) < 460 && hasLineOfSight(f.x + f.w / 2, f.y + f.h / 2, player.x, player.y));
+        if (nearFurn.length > 0) {
+          emfWarnFurn = nearFurn[Math.floor(Math.random() * nearFurn.length)];
+          emfWarnTimer = 0.85;
+        }
+      }
+    }
+  }
+
+  if (isStealthMode) {
+    if (stealthTrapCharge < 3) {
+      stealthTrapRegen += dt;
+      if (stealthTrapRegen >= 2.2) { stealthTrapRegen = 0; stealthTrapCharge++; }
+    }
+    for (const tr of stealthTraps) {
+      tr.pulse += dt * 6;
+      if (tr.armed > 0) tr.armed = Math.max(0, tr.armed - dt);
+    }
+  }
   updateBeamSound(firing);
-  if(firing){player.heat=Math.min(100,player.heat+effectiveHeatRate*dt);if(player.heat>=100){player.overheated=true;player.targetGhost=null;}} else {player.heat=Math.max(0,player.heat-48*dt);if(player.overheated&&player.heat<=25)player.overheated=false;player.targetGhost=null;}
-  if(firing&&rift){ const rx=rift.x-player.x,ry=rift.y-player.y,d=Math.hypot(rx,ry); let df=Math.atan2(ry,rx)-player.angle; while(df>Math.PI)df-=6.28; while(df<-Math.PI)df+=6.28; if(d<packStat.range&&Math.abs(df)<0.4&&hasLineOfSight(player.x,player.y,rift.x,rift.y)){rift.hp-=effectiveDps*dt;if(rift.hp<=0){playSfx('ghostCatch', 0.7);spawnParticles(rift.x,rift.y,'#b583d1',26);cash+=100;cashEl.textContent=cash;agencyStats.totalEarned+=100;floatingTexts.push({x:rift.x,y:rift.y,text:t('floatRiftClosed'),color:'#e9d5ff',life:1.3});rift=null;}} }
+  if(firing){player.heat=Math.min(100,player.heat+effectiveHeatRate*dt);if(player.heat>=100){player.overheated=true;player.targetGhost=null;}} else {player.heat=Math.max(0,player.heat-coolRate*dt);if(player.overheated&&player.heat<=25)player.overheated=false;player.targetGhost=null;}
+  if(firing&&rift){ const rx=rift.x-player.x,ry=rift.y-player.y,d=Math.hypot(rx,ry); let df=Math.atan2(ry,rx)-player.angle; while(df>Math.PI)df-=6.28; while(df<-Math.PI)df+=6.28; if(d<packStat.range&&Math.abs(df)<0.4&&hasLineOfSight(player.x,player.y,rift.x,rift.y)){rift.hp-=effectiveDps*dt;if(rift.hp<=0){playSfx('ghostCatch', 0.7);spawnParticles(rift.x,rift.y,'#b583d1',26);cash+=100;cashEl.textContent=cash;agencyStats.totalEarned+=100;addEctoplasm(5,rift.x,rift.y);floatingTexts.push({x:rift.x,y:rift.y,text:t('floatRiftClosed'),color:'#e9d5ff',life:1.3});rift=null;}} }
   if(firing){
     if(player.targetGhost){ const g=player.targetGhost; if(!ghosts.includes(g)||g.hidden||Math.hypot(g.x-player.x,g.y-player.y)>packStat.range*1.25||!hasLineOfSight(player.x,player.y,g.x,g.y))player.targetGhost=null; }
     if(!player.targetGhost){
@@ -5141,6 +6419,105 @@ function update(dt) {
   }
   for(let i=ghosts.length-1;i>=0;i--){
     const g=ghosts[i]; g.wobble+=dt*6; const gx=g.x-player.x,gy=g.y-player.y,dist=Math.hypot(gx,gy)||1;
+    if (g.freezeTimer > 0) {
+      g.freezeTimer = Math.max(0, g.freezeTimer - dt);
+      g.lit = true;
+      if (player.targetGhost === g) {
+        shake = Math.max(shake, 3);
+        g.hp -= effectiveDps * dt;
+        if (g.hp <= 0) {
+          playSfx('ghostCatch', 0.75);
+          cash += g.reward; cashEl.textContent = cash; agencyStats.ghostsCaught++; agencyStats.totalEarned += g.reward;
+          addEctoplasm(g.type === 'cityboss' ? 10 : (g.type === 'slime' || g.type === 'breaker' ? 2 : 3), g.x, g.y);
+          spawnParticles(g.x, g.y, '#7dd3fc', 22);
+          ghosts.splice(i, 1); player.targetGhost = null; ghostsEl.textContent = ghosts.length;
+        }
+      }
+      continue;
+    }
+    if (activeLure && !g.hidden && !g.escaping && player.targetGhost !== g) {
+      const ldx = activeLure.x - g.x, ldy = activeLure.y - g.y, ld = Math.hypot(ldx, ldy) || 1;
+      if (ld > 22) {
+        const pull = g.type === 'cityboss' ? 85 : 170;
+        const nx = g.x + (ldx / ld) * pull * dt, ny = g.y + (ldy / ld) * pull * dt;
+        if (nx > 32 && nx < ROOM_W - 32 && !walls.some(w => circleRectCollide(nx, g.y, g.r, w.x, w.y, w.w, w.h))) g.x = nx;
+        if (ny > 32 && ny < ROOM_H - 32 && !walls.some(w => circleRectCollide(g.x, ny, g.r, w.x, w.y, w.w, w.h))) g.y = ny;
+      }
+    }
+    if (isStealthMode) {
+      g.lit = true;
+      // Check Silent Trap capture & attraction
+      let trapped = false;
+      for (let ti = stealthTraps.length - 1; ti >= 0; ti--) {
+        const tr = stealthTraps[ti];
+        if (tr.armed > 0) continue;
+        const td = Math.hypot(tr.x - g.x, tr.y - g.y);
+        if (td < 38) {
+          stealthTraps.splice(ti, 1);
+          playSfx('ghostCatch', 0.75);
+          cash += g.reward; cashEl.textContent = cash;
+          agencyStats.ghostsCaught++; agencyStats.totalEarned += g.reward;
+          addEctoplasm(3, g.x, g.y);
+          spawnParticles(tr.x, tr.y, '#38bdf8', 24);
+          floatingTexts.push({ x: tr.x, y: tr.y - 20, text: t('floatTrapCatch', { r: g.reward }), color: '#7dd3fc', life: 1.2 });
+          ghosts.splice(i, 1); ghostsEl.textContent = ghosts.length;
+          trapped = true; break;
+        }
+      }
+      if (trapped) continue;
+
+      // Vision cone detection
+      const angToP = Math.atan2(player.y - g.y, player.x - g.x);
+      let dAng = angToP - (g.patrolAngle || 0);
+      while (dAng > Math.PI) dAng -= 6.28; while (dAng < -Math.PI) dAng += 6.28;
+      const seesPlayer = (dist < 160 && Math.abs(dAng) < 0.46 && hasLineOfSight(g.x, g.y, player.x, player.y)) || dist < g.r + player.r + 6;
+      if (seesPlayer) {
+        if ((g.alertTimer || 0) <= 0) {
+          floatingTexts.push({ x: g.x, y: g.y - 26, text: t('floatSpotted'), color: '#f87171', life: 0.9 });
+          playSfx('hurt', 0.4);
+        }
+        g.alertTimer = 1.5;
+        g.patrolAngle = angToP;
+      } else if ((g.alertTimer || 0) > 0) {
+        g.alertTimer -= dt;
+      }
+
+      if ((g.alertTimer || 0) > 0) {
+        g.vx = Math.cos(angToP) * 185;
+        g.vy = Math.sin(angToP) * 185;
+        if (dist < g.r + player.r + 4) { damagePlayer(1, player.x, player.y); g.alertTimer = 0; }
+      } else {
+        // Gentle attraction toward nearest armed trap within 135px
+        let lureTrap = null, bestTd = 135;
+        for (const tr of stealthTraps) {
+          if (tr.armed > 0) continue;
+          const td = Math.hypot(tr.x - g.x, tr.y - g.y);
+          if (td < bestTd && hasLineOfSight(g.x, g.y, tr.x, tr.y)) { lureTrap = tr; bestTd = td; }
+        }
+        if (lureTrap) {
+          g.patrolAngle = Math.atan2(lureTrap.y - g.y, lureTrap.x - g.x);
+          g.vx = Math.cos(g.patrolAngle) * 112;
+          g.vy = Math.sin(g.patrolAngle) * 112;
+        } else {
+          g.patrolTimer = (g.patrolTimer || 1.5) - dt;
+          if (g.patrolTimer <= 0) {
+            g.patrolTimer = 1.6 + Math.random() * 2.2;
+            g.patrolAngle = (g.patrolAngle || 0) + (Math.random() - 0.5) * 2.4;
+          }
+          g.vx = Math.cos(g.patrolAngle) * 68;
+          g.vy = Math.sin(g.patrolAngle) * 68;
+        }
+      }
+      const ngx = g.x + g.vx * dt;
+      if (ngx < 32 || ngx > ROOM_W - 32 || walls.some(w => circleRectCollide(ngx, g.y, g.r, w.x, w.y, w.w, w.h)) || furniture.some(f => circleRectCollide(ngx, g.y, g.r, f.x, f.y, f.w, f.h))) {
+        g.patrolAngle = Math.PI - (g.patrolAngle || 0);
+      } else g.x = ngx;
+      const ngy = g.y + g.vy * dt;
+      if (ngy < 32 || ngy > ROOM_H - 32 || walls.some(w => circleRectCollide(g.x, ngy, g.r, w.x, w.y, w.w, w.h)) || furniture.some(f => circleRectCollide(g.x, ngy, g.r, f.x, f.y, f.w, f.h))) {
+        g.patrolAngle = -(g.patrolAngle || 0);
+      } else g.y = ngy;
+      continue;
+    }
     if (g.escaping) {
       g.lit = true;
       g.escapeTimer = (g.escapeTimer || 6.5) - dt;
@@ -5148,7 +6525,7 @@ function update(dt) {
         shake = Math.max(shake, 3);
         g.hp -= effectiveDps * dt;
         if (g.hp <= 0) {
-          playSfx('ghostCatch', 0.75); cash += g.reward; cashEl.textContent = cash; agencyStats.ghostsCaught++; agencyStats.totalEarned += g.reward;
+          playSfx('ghostCatch', 0.75); cash += g.reward; cashEl.textContent = cash; agencyStats.ghostsCaught++; agencyStats.totalEarned += g.reward; addEctoplasm(2, g.x, g.y);
           spawnParticles(g.x, g.y, '#7dd3fc', 20); ghosts.splice(i, 1); player.targetGhost = null; ghostsEl.textContent = ghosts.length; continue;
         }
       }
@@ -5219,7 +6596,7 @@ function update(dt) {
             ghostsEl.textContent = ghosts.length;
             continue;
           }
-          playSfx('ghostCatch', 0.7); cash+=g.reward; cashEl.textContent=cash; agencyStats.ghostsCaught++; agencyStats.totalEarned+=g.reward;
+          playSfx('ghostCatch', 0.7); cash+=g.reward; cashEl.textContent=cash; agencyStats.ghostsCaught++; agencyStats.totalEarned+=g.reward; addEctoplasm(3, g.x, g.y);
           spawnParticles(g.x,g.y,g.possessed?'#a855f7':'#991b1b',28);
           floatingTexts.push({x:g.x,y:g.y,text:t('floatZombieCleared',{r:g.reward}),color:'#78e08f',life:1.3});
           ghosts.splice(i,1); player.targetGhost=null; ghostsEl.textContent=ghosts.length; continue;
@@ -5255,7 +6632,7 @@ function update(dt) {
     }
     if(g.type==='breaker'){
       g.lit=isInFlashlight(g.x,g.y)||player.targetGhost===g; if(g.lit)discoverGhost('breaker');
-      if(player.targetGhost===g){g.hp-=effectiveDps*dt;shake=Math.max(shake,3);if(g.hp<=0){playSfx('ghostCatch', 0.7);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
+      if(player.targetGhost===g){g.hp-=effectiveDps*dt;shake=Math.max(shake,3);if(g.hp<=0){playSfx('ghostCatch', 0.7);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;addEctoplasm(2,g.x,g.y);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
       else{g.cd-=dt;if(!player.bulbBroken&&g.cd<=0){g.vx=(-gx/dist)*210;g.vy=(-gy/dist)*210;if(dist<g.r+player.r+12){player.bulbBroken=true;g.cd=6;shake=8;playSfx('bulbBreak', 0.75);showToast(spareBulbs>0?t('toastBulbBrokenR'):t('toastBulbBrokenE'));}}else{g.vx+=(gx/dist)*160*dt;g.vy+=(gy/dist)*160*dt;}}
       const s=Math.hypot(g.vx,g.vy);if(s>210){g.vx=g.vx/s*210;g.vy=g.vy/s*210;} g.x=Math.max(32,Math.min(ROOM_W-32,g.x+g.vx*dt)); g.y=Math.max(32,Math.min(ROOM_H-32,g.y+g.vy*dt)); continue;
     }
@@ -5286,14 +6663,14 @@ function update(dt) {
           spawnParticles(g.x, g.y, '#fde047', 12);
           floatingTexts.push({x:g.x,y:g.y-24,text:t('floatBreakFree'),color:'#fde047',life:0.85});
         }
-        if(g.hp<=0){playSfx('ghostCatch', 0.75);hitstopTimer=0.045;shake=Math.max(shake,7);spawnParticles(g.x,g.y,'#f59e0b',22);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}
+        if(g.hp<=0){playSfx('ghostCatch', 0.75);hitstopTimer=0.045;shake=Math.max(shake,7);spawnParticles(g.x,g.y,'#f59e0b',22);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;addEctoplasm(3,g.x,g.y);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}
       }
       else if(g.disguised){if(!g.lit&&dist<340){g.vx=(-gx/dist)*68;g.vy=(-gy/dist)*68;}else{g.vx*=0.8;g.vy*=0.8;}g.atkCd-=dt;if(dist<44&&g.atkCd<=0){damagePlayer(1);g.atkCd=1.6;discoverGhost('mimic');}}
       else{g.vx+=(gx/dist)*420*dt;g.vy+=(gy/dist)*420*dt;}
       const ms=g.disguised?72:265,s=Math.hypot(g.vx,g.vy);if(s>ms){g.vx=g.vx/s*ms;g.vy=g.vy/s*ms;} g.x=Math.max(36,Math.min(ROOM_W-36,g.x+g.vx*dt)); g.y=Math.max(36,Math.min(ROOM_H-36,g.y+g.vy*dt)); continue;
     }
     if(g.type==='cityboss'){
-      g.lit=true; if(player.targetGhost===g){shake=Math.max(shake,3.5);g.hp-=effectiveDps*dt;if(g.hp<=0){playSfx('ghostCatch', 0.8);hitstopTimer=0.11;shake=Math.max(shake,14);agencyStats.ghostsCaught++;spawnParticles(g.x,g.y,'#f6b93b',45);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
+      g.lit=true; if(player.targetGhost===g){shake=Math.max(shake,3.5);g.hp-=effectiveDps*dt;if(g.hp<=0){playSfx('ghostCatch', 0.8);hitstopTimer=0.11;shake=Math.max(shake,14);agencyStats.ghostsCaught++;addEctoplasm(10,g.x,g.y);spawnParticles(g.x,g.y,'#f6b93b',45);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
       if (!g.phase2 && cityIdx >= 1 && g.hp > 0 && g.hp <= g.maxHp * 0.30) {
         g.phase2 = true;
         shake = Math.max(shake, 11);
@@ -5317,7 +6694,7 @@ function update(dt) {
     }
     if(g.type==='stalker'){
       if(g.hidden){g.ambushCd-=dt;if(g.ambushCd<=0){const sp=findAmbushSpot();g.x=sp.x;g.y=sp.y;g.hidden=false;g.visibleTimer=1;discoverGhost('stalker');shake=Math.max(shake,4);}continue;}
-      g.lit=true; if(player.targetGhost===g){g.visibleTimer=1;g.hp-=effectiveDps*dt;if(g.hp<=0){playSfx('ghostCatch', 0.7);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
+      g.lit=true; if(player.targetGhost===g){g.visibleTimer=1;g.hp-=effectiveDps*dt;if(g.hp<=0){playSfx('ghostCatch', 0.7);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;addEctoplasm(3,g.x,g.y);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}}
       else{g.visibleTimer-=dt;g.vx=(-gx/dist)*220;g.vy=(-gy/dist)*220;if(dist<g.r+player.r){damagePlayer(1);g.hidden=true;g.ambushCd=4.5;continue;}if(g.visibleTimer<=0){g.hidden=true;g.ambushCd=4;continue;}}
       g.x=Math.max(32,Math.min(ROOM_W-32,g.x+g.vx*dt)); g.y=Math.max(32,Math.min(ROOM_H-32,g.y+g.vy*dt)); continue;
     }
@@ -5338,7 +6715,7 @@ function update(dt) {
         spawnParticles(g.x, g.y, '#facc15', 10);
         floatingTexts.push({x:g.x,y:g.y-24,text:t('floatBreakFree'),color:'#fde047',life:0.8});
       }
-      if(g.hp<=0){playSfx('ghostCatch', 0.75);hitstopTimer=0.04;shake=Math.max(shake,6.5);spawnParticles(g.x,g.y,g.type==='polter'?'#c084fc':'#4ade80',20);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}
+      if(g.hp<=0){playSfx('ghostCatch', 0.75);hitstopTimer=0.04;shake=Math.max(shake,6.5);spawnParticles(g.x,g.y,g.type==='polter'?'#c084fc':'#4ade80',20);cash+=g.reward;cashEl.textContent=cash;agencyStats.ghostsCaught++;agencyStats.totalEarned+=g.reward;addEctoplasm(g.type==='polter'?3:2,g.x,g.y);ghosts.splice(i,1);player.targetGhost=null;ghostsEl.textContent=ghosts.length;continue;}
     }
     else if(g.type==='slime'){ if(g.tongueAnim>0)g.tongueAnim-=dt; if(completedOrders>=2){g.tongueCd-=dt;if(g.tongueCd<=0&&dist<115&&hasLineOfSight(g.x,g.y,player.x,player.y)){g.tongueCd=2.8;g.tongueAnim=0.25;damagePlayer(1);}} if(g.lit){g.vx+=(gx/dist)*300*dt;g.vy+=(gy/dist)*300*dt;g.slimeTimer-=dt;if(g.slimeTimer<=0){slimes.push({x:g.x,y:g.y,r:22,life:9});g.slimeTimer=1.8;}} else if(!repB){g.vx+=(Math.random()-0.5)*140*dt;g.vy+=(Math.random()-0.5)*140*dt;} }
     else if(g.type==='polter'){ if(g.targetFurniture){g.vx*=0.9;g.vy*=0.9;g.chargeTimer-=dt;if(!furniture.includes(g.targetFurniture))g.targetFurniture=null;else if(g.chargeTimer<=0){const f=g.targetFurniture,fx=f.x+f.w/2,fy=f.y+f.h/2,a=Math.atan2(player.y-fy,player.x-fx);projectiles.push({x:fx,y:fy,w:f.w*0.85,h:f.h*0.85,color:f.pal.fill,vx:Math.cos(a)*430,vy:Math.sin(a)*430,rot:0,vrot:7});furniture=furniture.filter(x=>x!==f);g.targetFurniture=null;g.attackCd=3.2;}} else{if(!repB){g.vx+=(Math.random()-0.5)*160*dt;g.vy+=(Math.random()-0.5)*160*dt;}g.attackCd-=dt;if(g.attackCd<=0&&dist<440&&hasLineOfSight(g.x,g.y,player.x,player.y)&&furniture.length>0){let bf=null,bd=300;for(const f of furniture){if(f.targetedBy)continue;const d=Math.hypot(f.x+f.w/2-g.x,f.y+f.h/2-g.y);if(d<bd){bf=f;bd=d;}}if(bf){bf.targetedBy=g;g.targetFurniture=bf;g.chargeTimer=1.05;}else g.attackCd=1;}} }
@@ -5363,8 +6740,9 @@ function update(dt) {
     return;
   }
 
-  if (ghosts.length===0&&!rift&&currentOrder&&state==='PLAYING') {
-    huntEvent.type=null; updateBeamSound(false); playSfx('win', 0.75); const bonus=Math.round(currentOrder.baseBonus*getStat('car').mult); cash+=bonus; cashEl.textContent=cash; agencyStats.totalEarned+=bonus;
+  const emfCleared = currentOrder && currentOrder.isEmf && furniture.every(f => !f.cursed || f.sealed);
+  if (currentOrder && state==='PLAYING' && (currentOrder.isEmf ? emfCleared : (ghosts.length===0 && !rift))) {
+    huntEvent.type=null; updateBeamSound(false); playSfx('win', 0.75); const cfxW=currentOrder.isTutorial?{payMult:1,flatPayBonus:0,flawlessRatingBonus:0}:getCurseEffects(); const bonus=Math.round(currentOrder.baseBonus*getStat('car').mult*cfxW.payMult+cfxW.flatPayBonus); cash+=bonus; cashEl.textContent=cash; agencyStats.totalEarned+=bonus;
     if (currentOrder.isTutorial) {
       tutorialDone=true; lastRunOutcome=null; currentOrder=null;
       saveGame();
@@ -5377,15 +6755,23 @@ function update(dt) {
       const flawless = player.hp >= runStartHp;
       if (flawless) agencyStats.flawlessRuns++;
       if (currentOrder.isVip) agencyStats.vipDone++;
-      completedOrders++; changeRating(currentOrder.ratingGain); inbox=inbox.filter(m=>m.id!==currentOrder.id);
+      completedOrders++;
+      changeRating(currentOrder.ratingGain + (flawless ? cfxW.flawlessRatingBonus : 0));
+      inbox=inbox.filter(m=>m.id!==currentOrder.id);
+      tickPersonalRunCompleted(currentOrder);
       const rv = generateClientReview(currentOrder, flawless);
       overlayReviewEl.className = 'review-box' + (rv.bad ? ' bad' : '');
       overlayReviewEl.innerHTML = `<strong>${t('reviewHeader', { stars: rv.stars })}</strong> ${rv.text}`;
       overlayReviewEl.style.display = 'block';
-      lastRunOutcome = { failed: false, isTutorial: false, isBoss: !!currentOrder.isCityBoss, flawless, hurt: player.hp < runStartHp };
+      lastRunOutcome = { failed: false, isTutorial: false, isBoss: !!currentOrder.isCityBoss, isHq: !!currentOrder.isHqEmergency, flawless, hurt: player.hp < runStartHp };
       if (currentOrder.isVip) awardOfficeTrophy('💎', { ru:'VIP-кристалл', en:'VIP Crystal', es:'Cristal VIP' });
       if (currentLayout.hasFire) awardOfficeTrophy('🚒', { ru:'Пожарная машина', en:'Fire Truck', es:'Camión de bomberos' });
-      if (currentOrder.isCityBoss) {
+      if (currentOrder.isHqEmergency) {
+        addEctoplasm(6);
+        awardOfficeTrophy('🛡️', { ru:'Щит защитника штаба', en:'HQ Defender Shield', es:'Escudo defensor de sede' });
+        overlayTitle.textContent = t('clearHqTitle');
+        overlayText.textContent = t('clearHqText', { bonus });
+      } else if (currentOrder.isCityBoss) {
         agencyStats.bossesDefeated++;
         const cObj = CITIES[Math.min(cityIdx, CITIES.length - 1)];
         const oc = loc(cObj.name);
@@ -5395,6 +6781,12 @@ function update(dt) {
         overlayText.textContent = cityIdx < CITIES.length - 1
           ? t('clearBossNext',{city:oc,bonus})
           : t('clearBossAll',{city:oc,bonus});
+      } else if (currentOrder.isEmf) {
+        overlayTitle.textContent = t('clearEmfTitle');
+        overlayText.textContent = t('clearEmfText', { bonus, g: currentOrder.ratingGain });
+      } else if (currentOrder.isStealth) {
+        overlayTitle.textContent = t('clearStealthTitle');
+        overlayText.textContent = t('clearStealthText', { bonus, g: currentOrder.ratingGain });
       }
       else { overlayTitle.textContent=t('clearNormTitle'); overlayText.textContent=t('clearNormText',{bonus,g:currentOrder.ratingGain}); }
     }
@@ -6278,10 +7670,19 @@ function drawMinimap(){
   const mw=164, sc=mw/ROOM_W, mh=ROOM_H*sc, mx=W-mw-14, my=H-mh-14;
   ctx.save(); ctx.fillStyle='rgba(253,246,227,0.92)'; ctx.strokeStyle='#5c3a21'; ctx.lineWidth=3; ctx.beginPath(); ctx.roundRect(mx,my,mw,mh,6); ctx.fill(); ctx.stroke();
   ctx.fillStyle='#8c6239'; for(const w of walls)ctx.fillRect(mx+w.x*sc,my+w.y*sc,Math.max(2,w.w*sc),Math.max(2,w.h*sc));
-  if(levelNote){ctx.fillStyle='#d97706';ctx.fillRect(mx+levelNote.x*sc-2.5,my+levelNote.y*sc-2.5,5,5);}
+  if(levelNote){
+    const lx=mx+levelNote.x*sc, ly=my+levelNote.y*sc, pulse=4.5+Math.sin(performance.now()*0.009)*1.1;
+    ctx.fillStyle='#facc15'; ctx.strokeStyle='#78350f'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(lx,ly-pulse); ctx.lineTo(lx+pulse,ly); ctx.lineTo(lx,ly+pulse); ctx.lineTo(lx-pulse,ly); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
   if(rift){ctx.fillStyle='#9333ea';ctx.fillRect(mx+rift.x*sc-3,my+rift.y*sc-3,6,6);}
   for(const g of ghosts){ if(g.type==='stalker'||(g.type==='mimic'&&g.disguised))continue; ctx.fillStyle=(g.type==='cityboss'||g.type==='zombie')?'#e55039':'#15803d'; ctx.beginPath(); ctx.arc(mx+g.x*sc,my+g.y*sc,3.8,0,6.28); ctx.fill(); }
-  ctx.fillStyle='#f6b93b'; ctx.beginPath(); ctx.arc(mx+player.x*sc,my+player.y*sc,4.2,0,6.28); ctx.fill(); ctx.restore();
+  const px=mx+player.x*sc, py=my+player.y*sc;
+  ctx.fillStyle='#0284c7'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.arc(px,py,4.4,0,6.28); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.8;
+  ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+Math.cos(player.angle)*6.5,py+Math.sin(player.angle)*6.5); ctx.stroke();
+  ctx.restore();
 }
 
 function draw() {
@@ -6304,7 +7705,32 @@ function draw() {
   ctx.fillStyle='#252040'; ctx.fillRect(0,0,W,H);
   const cx=player.x-W/2, cy=player.y-H/2, sx=shake>0?(Math.random()-0.5)*shake:0, sy=shake>0?(Math.random()-0.5)*shake:0;
   ctx.save(); ctx.translate(-cx+sx,-cy+sy);
-  ctx.fillStyle=PATTERNS[th]||PATTERNS.normal; ctx.fillRect(0,0,ROOM_W,ROOM_H);
+  if (th === 'office_hq') {
+    const oTheme = getOfficeThemeDef();
+    ctx.fillStyle = getOfficeFloorPattern(); ctx.fillRect(0, 0, OFFICE_W, OFFICE_H);
+    if (oTheme.tint) { ctx.fillStyle = oTheme.tint; ctx.fillRect(0, 0, OFFICE_W, OFFICE_H); }
+    ctx.fillStyle = oTheme.wallIn; ctx.fillRect(12, 12, OFFICE_W - 24, 74);
+    ctx.fillStyle = oTheme.wallOut; ctx.fillRect(12, 80, OFFICE_W - 24, 7);
+    if (ownedDecor.rug) {
+      ctx.fillStyle = '#b83730'; ctx.strokeStyle = '#e5bc66'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(235, 195, 350, 185, 5); ctx.fill(); ctx.stroke();
+    }
+    if (ownedDecor.neon) drawGbaText('⚡ HAUNT CONTROL ⚡', OFFICE_W / 2, 46, '#fde68a', 16);
+    drawGbaBlock(OFFICE_DESK.x, OFFICE_DESK.y, OFFICE_DESK.w, OFFICE_DESK.h, '#c48d56', '#946336', '#4a2e16');
+    drawGbaBlock(CONSOLE_SPOT.x, CONSOLE_SPOT.y, CONSOLE_SPOT.w, CONSOLE_SPOT.h, '#d6d3c4', '#9e9b8c', '#3b3730');
+    drawGbaBlock(TERRA_SPOT.x, TERRA_SPOT.y, TERRA_SPOT.w, TERRA_SPOT.h, '#4cb888', '#2c7a5b', '#1b4735');
+    if (currentOrder && currentOrder.hqKind === 'slime') {
+      ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(TERRA_SPOT.x + 12, TERRA_SPOT.y + 8); ctx.lineTo(TERRA_SPOT.x + 34, TERRA_SPOT.y + 28); ctx.lineTo(TERRA_SPOT.x + 52, TERRA_SPOT.y + 16); ctx.stroke();
+    }
+    if (ownedDecor.sofa) drawGbaBlock(SOFA_SPOT.x, SOFA_SPOT.y, SOFA_SPOT.w, SOFA_SPOT.h, '#5f8ec4', '#3f6a9c', '#1e3552');
+    if (ownedDecor.coffee) drawGbaBlock(COFFEE_SPOT.x, COFFEE_SPOT.y, COFFEE_SPOT.w, COFFEE_SPOT.h, '#b8824e', '#8c5d33', '#4a2e16');
+    if (ownedDecor.cooler) drawGbaBlock(COOLER_SPOT.x, COOLER_SPOT.y, COOLER_SPOT.w, COOLER_SPOT.h, '#f1f5f9', '#cbd5e1', '#334155');
+    if (ownedDecor.rack) drawGbaBlock(RACK_SPOT.x, RACK_SPOT.y, RACK_SPOT.w, RACK_SPOT.h, '#8c96a3', '#5c6673', '#27303b');
+    if (ownedDecor.desks) for (const d of TEAM_DESKS) drawGbaBlock(d.x, d.y, d.w, d.h, '#bf8954', '#916134', '#4a2e16');
+  } else {
+    ctx.fillStyle=PATTERNS[th]||PATTERNS.normal; ctx.fillRect(0,0,ROOM_W,ROOM_H);
+  }
   if (th === 'metro') {
     // Жёлтая ограничительная линия платформы и рельсы под вагонами
     ctx.fillStyle = '#facc15'; ctx.fillRect(18, 412, ROOM_W - 36, 9);
@@ -6341,7 +7767,7 @@ function draw() {
   // Чёткая рамка локации и стены в стиле героя (контур #0f172a)
   ctx.strokeStyle='#0f172a'; ctx.lineWidth=34; ctx.strokeRect(0,0,ROOM_W,ROOM_H);
   ctx.strokeStyle='#5c3a21'; ctx.lineWidth=24; ctx.strokeRect(0,0,ROOM_W,ROOM_H);
-  const nat=th==='forest'||th==='park'; const wTop=nat?'#4ade80':(th==='metro'?'#3b82f6':(th==='graveyard'?'#64748b':(th==='bridge'?'#d97706':'#cbd5e1'))); const wBot=nat?'#16a34a':(th==='metro'?'#1d4ed8':(th==='graveyard'?'#334155':(th==='bridge'?'#92400e':'#64748b'))); for(const w of walls)drawGbaBlock(w.x,w.y,w.w,w.h,wTop,wBot,'#0f172a');
+  if (th !== 'office_hq') { const nat=th==='forest'||th==='park'; const wTop=nat?'#4ade80':(th==='metro'?'#3b82f6':(th==='graveyard'?'#64748b':(th==='bridge'?'#d97706':'#cbd5e1'))); const wBot=nat?'#16a34a':(th==='metro'?'#1d4ed8':(th==='graveyard'?'#334155':(th==='bridge'?'#92400e':'#64748b'))); for(const w of walls)drawGbaBlock(w.x,w.y,w.w,w.h,wTop,wBot,'#0f172a'); }
   for(const b of bloodTrails){ctx.fillStyle=`rgba(185,28,28,${Math.min(0.75,b.life/b.maxLife)})`;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.28);ctx.fill();}
   // Экто-разлом с чётким тёмным контуром, вихрем и светящимся ядром
   if(rift){
@@ -6356,7 +7782,6 @@ function draw() {
     ctx.fillStyle='#e879f9'; ctx.fillRect(-23.5,-27.5,47*(rift.hp/rift.maxHp),4);
     ctx.restore();
   }
-  if(levelNote){const ny=levelNote.y+Math.sin(levelNote.bob)*4;ctx.fillStyle='#fef3c7';ctx.strokeStyle='#0f172a';ctx.lineWidth=2.4;ctx.beginPath();ctx.roundRect(levelNote.x-10,ny-12,20,24,3);ctx.fill();ctx.stroke();}
   for(const fz of fireZones){
     const flk = Math.sin(fz.phase) * 3;
     ctx.fillStyle='#ea580c';ctx.strokeStyle='#0f172a';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(fz.x,fz.y,fz.r+flk*0.4,0,6.28);ctx.fill();ctx.stroke();
@@ -6367,12 +7792,102 @@ function draw() {
     ctx.fillStyle='rgba(74,222,128,0.55)';ctx.strokeStyle='#0f172a';ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();ctx.stroke();
   }
-  for(const f of furniture)drawHuntFurniture(f);
+  for(const f of furniture){
+    drawHuntFurniture(f);
+    if (emfWarnFurn === f) {
+      ctx.save();
+      ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 3.5;
+      ctx.strokeRect(f.x - 3, f.y - 3, f.w + 6, f.h + 6);
+      ctx.restore();
+    }
+    if (f.cursed && !f.sealed) {
+      const fx = f.x + f.w / 2, fy = f.y + f.h / 2;
+      const dToP = Math.hypot(player.x - fx, player.y - fy);
+      if (dToP < 155) {
+        const aGlow = Math.min(0.85, (155 - dToP) / 110);
+        ctx.save();
+        ctx.strokeStyle = `rgba(232, 121, 249, ${aGlow})`; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.roundRect(f.x - 3, f.y - 3, f.w + 6, f.h + 6, 8); ctx.stroke();
+        ctx.restore();
+      }
+      if (dToP < 98) drawGbaText(t('emfPromptSeal'), fx, f.y - 10, '#f0abfc', 11.5);
+    } else if (f.cursed && f.sealed) {
+      drawGbaText('✓', f.x + f.w / 2, f.y + f.h / 2 + 5, '#4ade80', 16);
+    }
+  }
+  if (currentOrder && currentOrder.isStealth) {
+    for (const tr of stealthTraps) {
+      const rP = 16 + Math.sin(tr.pulse) * 4;
+      ctx.save(); ctx.translate(tr.x, tr.y);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.18)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, rP + 16, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.roundRect(-12, -9, 24, 18, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, 4, 0, 6.28); ctx.fill();
+      ctx.restore();
+    }
+    for (const g of ghosts) {
+      if (g.hidden) continue;
+      const coneLen = 155, coneHalf = 0.46, pa = g.patrolAngle || 0;
+      ctx.save();
+      ctx.fillStyle = (g.alertTimer || 0) > 0 ? 'rgba(239, 68, 68, 0.34)' : 'rgba(251, 146, 60, 0.22)';
+      ctx.strokeStyle = (g.alertTimer || 0) > 0 ? 'rgba(248, 113, 113, 0.8)' : 'rgba(251, 191, 36, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(g.x, g.y);
+      for (let s = 0; s <= 12; s++) {
+        const ang = pa - coneHalf + (coneHalf * 2 * s) / 12;
+        const dx = Math.cos(ang), dy = Math.sin(ang);
+        let d = coneLen;
+        for (const w of walls) { const hit = rayRectDist(g.x, g.y, dx, dy, d, w.x, w.y, w.w, w.h); if (hit < d) d = hit; }
+        ctx.lineTo(g.x + dx * d, g.y + dy * d);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  if(levelNote){
+    const ny=levelNote.y+Math.sin(levelNote.bob)*4;
+    ctx.save();
+    ctx.fillStyle='rgba(250,204,21,0.32)'; ctx.beginPath(); ctx.arc(levelNote.x,ny,18+Math.sin(levelNote.bob)*2.5,0,6.28); ctx.fill();
+    ctx.fillStyle='#fef3c7'; ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.roundRect(levelNote.x-10,ny-12,20,24,3); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#92400e'; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(levelNote.x-6,ny-5); ctx.lineTo(levelNote.x+6,ny-5); ctx.moveTo(levelNote.x-6,ny); ctx.lineTo(levelNote.x+6,ny); ctx.moveTo(levelNote.x-6,ny+5); ctx.lineTo(levelNote.x+3,ny+5); ctx.stroke();
+    ctx.restore();
+  }
   for(const p of projectiles){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.strokeStyle='#3e2723';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(-p.w/2,-p.h/2,p.w,p.h,4);ctx.fill();ctx.stroke();ctx.restore();}
   if(resident&&!resident.rescued){drawHumanNpc(resident.x,resident.y,'#3b82f6','#dbeafe','#451a03',currentLayout.hasFire?`${resident.name} (${Math.ceil(resident.fireTimer)}${t('sec')})`:resident.name,'#e0f2fe');if(!resident.following&&Math.hypot(player.x-resident.x,player.y-resident.y)<85)drawGbaText(t('promptSave'),resident.x,resident.y+28,'#dcfce7',12.5);}
   if(rival){if(rival.target&&Math.hypot(rival.target.x-rival.x,rival.target.y-rival.y)<160){ctx.strokeStyle='#fb923c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(rival.x,rival.y);ctx.lineTo(rival.target.x,rival.target.y);ctx.stroke();}drawHumanNpc(rival.x,rival.y,'#ea580c','#fef08a','#18181b',rival.name,'#fed7aa');}
-  for(const g of ghosts)if(!g.dormant&&!g.hidden)drawGbaGhost(g);
-  if(mouse.down&&!player.overheated&&player.dashTimer<=0&&player.bulbReplaceTimer<=0){
+  if (activeLure) {
+    const lp = 18 + Math.sin(performance.now() * 0.015) * 6;
+    ctx.save(); ctx.translate(activeLure.x, activeLure.y);
+    ctx.fillStyle = 'rgba(192, 132, 252, 0.25)'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, lp + 12, 0, 6.28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#a855f7'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.arc(0, 0, 12, 0, 6.28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f5d0fe'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, 6.28); ctx.fill();
+    ctx.restore();
+    drawGbaText(`🧲 ${Math.ceil(activeLure.timer)}${t('sec')}`, activeLure.x, activeLure.y - 20, '#f5d0fe', 11.5);
+  }
+  for(const g of ghosts)if(!g.dormant&&!g.hidden){
+    drawGbaGhost(g);
+    if (g.freezeTimer > 0) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.35)';
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r + 6, 0, 6.28); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  if (currentOrder && currentOrder.isEmf) {
+    const emfCols = ['#22c55e', '#eab308', '#f97316', '#ef4444', '#e879f9'];
+    const ec = emfCols[Math.max(0, Math.min(4, emfLevel - 1))];
+    const er = 24 + emfLevel * 5 + Math.sin(performance.now() * (0.005 + emfLevel * 0.003)) * 5;
+    ctx.save(); ctx.strokeStyle = ec; ctx.lineWidth = 2.6; ctx.globalAlpha = 0.72;
+    ctx.beginPath(); ctx.arc(player.x, player.y, er, 0, 6.28); ctx.stroke();
+    ctx.restore();
+  }
+  if(mouse.down&&!player.overheated&&player.dashTimer<=0&&player.bulbReplaceTimer<=0&&!(currentOrder&&(currentOrder.isEmf||currentOrder.isStealth))){
     const cosA=Math.cos(player.angle), sinA=Math.sin(player.angle);
     const x1=player.x+cosA*27-sinA*8.5, y1=player.y+sinA*27+cosA*8.5;
     let x2, y2;
@@ -6390,7 +7905,7 @@ function draw() {
   for(const p of particles){ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size/2,0,6.28);ctx.fill();}
   ctx.restore();
 
-  const isBlackout = huntEvent.type === 'blackout';
+  const isBlackout = huntEvent.type === 'blackout' || curseFlickerTimer > 0;
   if(isBlackout || !(currentOrder&&!currentOrder.isNight&&!player.bulbBroken)){
     lctx.globalCompositeOperation='source-over'; lctx.fillStyle=player.bulbBroken?'rgba(18,12,36,0.94)':'rgba(26,20,54,0.82)'; lctx.fillRect(0,0,W,H);
     lctx.globalCompositeOperation='destination-out';
@@ -6403,6 +7918,36 @@ function draw() {
       lctx.closePath(); lctx.fill();
     }
     ctx.drawImage(lightCanvas,0,0,W,H);
+  }
+  if (currentOrder && currentOrder.isEmf) {
+    const cols = ['#22c55e', '#eab308', '#f97316', '#ef4444', '#e879f9'];
+    ctx.save();
+    ctx.fillStyle = 'rgba(20, 16, 36, 0.88)'; ctx.strokeStyle = cols[emfLevel - 1]; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(16, 14, 186, 44, 8); ctx.fill(); ctx.stroke();
+    drawGbaText(t('emfHudLabel', { lvl: emfLevel }), 109, 31, cols[emfLevel - 1], 12);
+    for (let k = 0; k < 5; k++) {
+      const lit = k < emfLevel;
+      ctx.fillStyle = lit ? cols[k] : '#334155';
+      ctx.beginPath(); ctx.roundRect(26 + k * 34, 38, 28, 12, 3); ctx.fill();
+    }
+    ctx.restore();
+  }
+  if (currentOrder && currentOrder.isStealth) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(20, 16, 36, 0.88)'; ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(16, 14, 150, 34, 8); ctx.fill(); ctx.stroke();
+    drawGbaText(t('stealthHudLabel', { cur: stealthTrapCharge }), 91, 36, '#c7d2fe', 13);
+    ctx.restore();
+  }
+  if (currentOrder && currentOrder.isHqEmergency) {
+    const hqTxt = currentOrder.hqKind === 'slime' ? t('hqBannerSlime') : t('hqBannerIntruder');
+    ctx.save();
+    ctx.font = '900 12.5px "Trebuchet MS",sans-serif';
+    const tw = Math.min(W - 180, ctx.measureText(hqTxt).width + 26);
+    ctx.fillStyle = 'rgba(127, 29, 29, 0.9)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect((W - tw) / 2, 12, tw, 28, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.fillText(hqTxt, W / 2, 30.5);
+    ctx.restore();
   }
   if(currentOrder&&currentOrder.isTutorial){
     const txt = t('tutBanner');
@@ -6474,7 +8019,15 @@ for (const item of allAudioToLoad) {
   a.addEventListener('error', onDone, { once: true });
   a.src = item.src;
   a.load();
-  if (item.type === 'sfx') sfxCache[item.key] = a;
+  if (item.type === 'sfx') {
+    sfxCache[item.key] = a;
+    prefetchSfxBuffer(item.key, item.src);
+    if (item.key === 'beam1' || item.key === 'beam2' || item.key === 'beam3') {
+      const ba = new Audio(item.src);
+      ba.loop = true; ba.volume = 0.45; ba.preload = 'auto'; ba.load();
+      beamHtmlPool[item.key] = ba;
+    }
+  }
 }
 // Страховка, чтобы полоса загрузки никогда не зависла (макс. 1.5 сек)
 setTimeout(finishPreload, 1500);
@@ -6482,6 +8035,7 @@ setTimeout(finishPreload, 1500);
 function startGameFromTitle() {
   if (state !== 'TITLE') return;
   musicState.unlocked = true;
+  ensureWebAudio();
   startScreen.classList.add('hiding');
   setTimeout(() => { startScreen.style.display = 'none'; }, 360);
   if (!tutorialDone) {
@@ -6500,7 +8054,7 @@ function updateControlsHint() {
     controlsHint.innerHTML = chase.isEscapeChase ? t('ctrlEscapeChase') : t('ctrlChase');
   } else if ((state === 'PLAYING' || state === 'CLEAR' || state === 'FAIL') && currentOrder) {
     const ph = isAdsDeptUnlocked() ? t('ctrlPhoto') : '';
-    controlsHint.innerHTML = currentOrder.isTutorial ? t('ctrlTut') : (currentLayout.hasFire ? t('ctrlFire', { photo: ph }) : t('ctrlHunt', { photo: ph }));
+    controlsHint.innerHTML = currentOrder.isTutorial ? t('ctrlTut') : (currentOrder.isEmf ? t('ctrlEmf') : (currentOrder.isStealth ? t('ctrlStealth') : (currentLayout.hasFire ? t('ctrlFire', { photo: ph }) : t('ctrlHunt', { photo: ph }))));
   } else {
     controlsHint.innerHTML = t('ctrlOffice');
   }
@@ -6514,8 +8068,10 @@ function applyStaticTranslations() {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
   $('bulbs-hud').title = t('bulbsTip');
+  if (ectoHud) ectoHud.title = t('ectoTip');
   photosHud.title = t('photosTip');
   muteBtn.title = t('muteTip');
+  if (fsBtn) fsBtn.title = t('fsTip');
   adBadge.textContent = t('adBadge');
   scratchBadge.textContent = t('scratchBadge');
   dashBadge.textContent = t('dashReady');
