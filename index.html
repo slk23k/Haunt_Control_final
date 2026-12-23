@@ -252,7 +252,6 @@
   .controls { margin-top: 10px; font-size: 11.5px; font-weight: 800; color: #3e2723; background: #fdf6e3; padding: 5px 14px; border: 2.5px solid #5c3a21; border-radius: 8px; box-shadow: 0 3px 0 #3b2313; }
   .controls span { color: #c0392b; }
 </style>
-<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 </head>
 <body>
 <div id="yt-stage">
@@ -314,13 +313,12 @@
   </div>
 
   <div id="intro-modal">
-    <div class="intro-card gba-box">
-      <h2 id="intro-title">⚡ ДОБРО ПОЖАЛОВАТЬ В HAUNT CONTROL!</h2>
-      <p id="intro-desc">Ты открываешь собственное агентство по отлову призраков. Как тебя зовут, охотник?</p>
-      <input type="text" id="player-name-input" class="name-input" placeholder="Введи своё имя..." maxlength="16" value="Охотник">
-      <div class="tut-grid" id="intro-tut-grid"></div>
+    <div class="intro-card gba-box" style="width:470px;">
+      <h2 id="intro-title">✓ ОБУЧЕНИЕ ПРОЙДЕНО!</h2>
+      <p id="intro-desc">Отличный выезд! Как тебя зовут, охотник? Назови себя, чтобы открыть агентство и взять первый заказ.</p>
+      <input type="text" id="player-name-input" class="name-input" placeholder="Введи своё имя..." maxlength="16" value="">
       <p id="intro-note" style="font-size:12.5px; color:#1b5e20;"></p>
-      <button id="start-tutorial-btn" class="gba-btn" style="padding:11px; font-size:14px;">НАЧАТЬ ТЕСТОВЫЙ ВЫЕЗД →</button>
+      <button id="start-tutorial-btn" class="gba-btn buy-btn" style="padding:11px; font-size:14px;">ОТКРЫТЬ ОФИС И НОУТБУК →</button>
     </div>
   </div>
 
@@ -445,138 +443,18 @@
 
 <script>
 
-// --- CRAZYGAMES SDK v3 (БЕЗ РЕКЛАМЫ) ---
-const cgSdk = {
-  ready: false,
-  inGameplay: false,
-  loadingStarted: false,
-  loadingStopped: false,
-  sdkMuted: false,
-  settingsListenerAdded: false,
-  applySdkMute(muted) {
-    this.sdkMuted = !!muted;
-    if (typeof syncAudioMute === 'function') syncAudioMute();
-  },
-  bindAudioSettings() {
-    if (this.settingsListenerAdded || !window.CrazyGames?.SDK?.game) return;
-    this.settingsListenerAdded = true;
-    try {
-      const s = window.CrazyGames.SDK.game.settings;
-      if (s && typeof s.muteAudio === 'boolean') {
-        this.applySdkMute(s.muteAudio);
-      }
-    } catch (_) {}
-    try {
-      if (typeof window.CrazyGames.SDK.game.addSettingsChangeListener === 'function') {
-        window.CrazyGames.SDK.game.addSettingsChangeListener((arg1, arg2) => {
-          if (arg1 && typeof arg1 === 'object' && 'muteAudio' in arg1) {
-            this.applySdkMute(arg1.muteAudio);
-          } else if (arg1 === 'muteAudio') {
-            this.applySdkMute(arg2);
-          }
-        });
-      }
-    } catch (_) {}
-  },
-  async init() {
-    if (this.ready || !window.CrazyGames || !window.CrazyGames.SDK) return;
-    try {
-      await window.CrazyGames.SDK.init();
-      this.ready = true;
-      this.bindAudioSettings();
-      if (this.loadingStarted && !this.loadingStopped) {
-        try { window.CrazyGames.SDK.game?.loadingStart?.(); } catch (_) {}
-      }
-    } catch (_) {}
-  },
-  loadingStart() {
-    if (this.loadingStarted) return;
-    this.loadingStarted = true;
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.game?.loadingStart) {
-        window.CrazyGames.SDK.game.loadingStart();
-      }
-    } catch (_) {}
-  },
-  loadingStop() {
-    if (this.loadingStopped) return;
-    this.loadingStopped = true;
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.game?.loadingStop) {
-        window.CrazyGames.SDK.game.loadingStop();
-      }
-    } catch (_) {}
-  },
-  gameplayStart() {
-    if (this.inGameplay) return;
-    this.inGameplay = true;
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.game?.gameplayStart) {
-        window.CrazyGames.SDK.game.gameplayStart();
-      }
-    } catch (_) {}
-  },
-  gameplayStop() {
-    if (!this.inGameplay) return;
-    this.inGameplay = false;
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.game?.gameplayStop) {
-        window.CrazyGames.SDK.game.gameplayStop();
-      }
-    } catch (_) {}
-  },
-  happyTime() {
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.game?.happytime) {
-        window.CrazyGames.SDK.game.happytime();
-      }
-    } catch (_) {}
-  },
+// --- ЛОКАЛЬНОЕ СОХРАНЕНИЕ (CLEAN BUILD) ---
+const gameStorage = {
   getItem(key) {
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.data?.getItem) {
-        const v = window.CrazyGames.SDK.data.getItem(key);
-        if (v !== null && v !== undefined) return v;
-      }
-    } catch (_) {}
     try { return localStorage.getItem(key); } catch (_) { return null; }
   },
   setItem(key, val) {
-    const strVal = String(val);
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.data?.setItem) {
-        window.CrazyGames.SDK.data.setItem(key, strVal);
-      }
-    } catch (_) {}
-    try { localStorage.setItem(key, strVal); } catch (_) {}
+    try { localStorage.setItem(key, String(val)); } catch (_) {}
   },
   removeItem(key) {
-    try {
-      if (this.ready && window.CrazyGames?.SDK?.data?.removeItem) {
-        window.CrazyGames.SDK.data.removeItem(key);
-      }
-    } catch (_) {}
     try { localStorage.removeItem(key); } catch (_) {}
-  },
-  syncCloudOnInit() {
-    try {
-      const savedLang = this.getItem('haunt_lang');
-      if (savedLang && typeof SUPPORTED_LANGS !== 'undefined' && SUPPORTED_LANGS.includes(savedLang) && typeof applyLanguage === 'function') {
-        applyLanguage(savedLang);
-      }
-      if (typeof state !== 'undefined' && state === 'TITLE' && typeof loadGame === 'function') {
-        loadGame();
-        if (typeof cashEl !== 'undefined') cashEl.textContent = cash;
-        if (typeof ratingEl !== 'undefined') ratingEl.textContent = rating.toFixed(1);
-        if (typeof updateCityUI === 'function') updateCityUI();
-        if (typeof startReady !== 'undefined' && startReady && typeof startGameBtn !== 'undefined') {
-          startGameBtn.textContent = (playerName && tutorialDone) ? t('continueBtn', { name: playerName }) : t('startBtn');
-        }
-      }
-    } catch (_) {}
   }
 };
-cgSdk.loadingStart();
 
 // --- АВТОМАСШТАБИРОВАНИЕ ПОД IFRAME И FULLSCREEN ---
 function fitStageToViewport() {
@@ -600,15 +478,10 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(fitStageToViewport, 150);
 });
 
-window.addEventListener('DOMContentLoaded', async () => {
-  await cgSdk.init();
-  if (cgSdk.ready) cgSdk.syncCloudOnInit();
-});
-
 
 // --- ЛОКАЛИЗАЦИЯ (RU / EN / ES) ---
 const SUPPORTED_LANGS = ['ru', 'en', 'es'];
-let lang = cgSdk.getItem('haunt_lang') || 'en';
+let lang = gameStorage.getItem('haunt_lang') || 'en';
 if (!SUPPORTED_LANGS.includes(lang)) lang = 'en';
 
 const I18N = {
@@ -635,13 +508,15 @@ const I18N = {
     startBtn: '▶ СТАРТ',
     continueBtn: '▶ ПРОДОЛЖИТЬ ({name})',
     startSub: 'Нажми «СТАРТ» — включится музыка и звуки',
-    introTitle: '⚡ ДОБРО ПОЖАЛОВАТЬ В HAUNT CONTROL!',
-    introDesc: 'Ты открываешь собственное агентство по отлову призраков. Как тебя зовут, охотник?',
+    introTitle: '✓ ОБУЧЕНИЕ ПРОЙДЕНО!',
+    introDesc: 'Отличный выезд! Как тебя зовут, охотник? Назови себя, чтобы открыть агентство и взять первый заказ.',
     namePlaceholder: 'Введи своё имя...',
     defaultHunter: 'Охотник',
-    introTut: '<div><span>WASD</span> — ходьба</div><div><span>ЛКМ</span> — луч-молния</div><div><span>Пробел</span> — рывок / огонь</div><div><span>E</span> — ноутбук, приставка, слизни, полив</div><div><span>F / L</span> — погладить кота / лазер</div><div><span>R</span> — сменить лампочку</div>',
-    introNote: 'Сейчас ты пройдёшь <strong>тестовый выезд с бесконечным здоровьем (∞ ❤️)</strong>!',
-    startTutorialBtn: 'НАЧАТЬ ТЕСТОВЫЙ ВЫЕЗД →',
+    introNote: 'Премия за обучение <strong>+${bonus}</strong> уже в кассе! В ноутбуке тебя ждут первые заявки.',
+    introNoteNoBonus: 'В ноутбуке тебя уже ждут первые заявки!',
+    startTutorialBtn: 'ОТКРЫТЬ ОФИС И НОУТБУК →',
+    tutBanner: '⚡ ОБУЧЕНИЕ: поймай всех призраков! WASD — ход | ЛКМ — луч | Пробел — рывок',
+    toastFirstLaptop: '💻 Добро пожаловать, {name}! Выбери свой первый заказ.',
     relocTitle: '🚚 ПЕРЕЕЗД: {name} ({pop})',
     relocSub: 'Выбери формат офиса. В новом городе офис станет просторнее, и ты сможешь докупить дополнительный стол для штата!',
     relocRentH3: '🔑 Аренда офиса',
@@ -862,7 +737,7 @@ const I18N = {
     ctrlOffice: '<span>WASD</span> — ход &nbsp;|&nbsp; <span>E</span> — ноутбук / приставка / террариум / полив &nbsp;|&nbsp; <span>F</span> — кот &nbsp;|&nbsp; <span>L</span> — лазер',
     ctrlChase: '<span>WASD</span> — рулить (фиолетовые машины одержимы!) &nbsp;|&nbsp; <span>Мышь + ЛКМ</span> — турель',
     ctrlPhoto: ' | <span>C / ПКМ</span> — фото 📸',
-    ctrlTut: '<span>ОБУЧЕНИЕ:</span> Зажми <span>ЛКМ</span> на призраке! Здоровье бесконечно.',
+    ctrlTut: '<span>ОБУЧЕНИЕ:</span> <span>WASD</span> — ход | <span>ЛКМ</span> — зажми луч на призраке | <span>Пробел</span> — рывок | Здоровье ∞ ❤️',
     ctrlFire: '<span>ПОЖАР:</span> Следи за O₂ (у ВЫХОДА) и спаси жильца!{photo}',
     ctrlHunt: '<span>WASD</span> — ход | <span>E</span> — жилец / обыск | <span>R</span> — лампа | <span>Пробел</span> — рывок | <span>ЛКМ</span> — молния{photo}',
     tutSender: 'Тренировочный полигон',
@@ -1036,7 +911,7 @@ const I18N = {
     renameTip: 'Сменить имя охотника',
     toastRenamed: '✏️ Имя изменено на «{name}»!',
     resetModalTitle: '⚠️ НАЧАТЬ ЗАНОВО?',
-    resetModalDesc: 'Весь прогресс, деньги, офис, команда и города будут сброшены. Ты начнёшь путь с нуля — прямо с ввода имени.',
+    resetModalDesc: 'Весь прогресс, деньги, офис, команда и города будут сброшены. Ты начнёшь путь с нуля — с обучения и выбора имени.',
     resetModalYes: 'СБРОСИТЬ ВСЁ'
   },
   en: {
@@ -1062,13 +937,15 @@ const I18N = {
     startBtn: '▶ START',
     continueBtn: '▶ CONTINUE ({name})',
     startSub: 'Click "START" to enable music and sound effects',
-    introTitle: '⚡ WELCOME TO HAUNT CONTROL!',
-    introDesc: 'You are launching your own ghost-hunting agency. What is your name, hunter?',
+    introTitle: '✓ TRAINING COMPLETE!',
+    introDesc: 'Great hunt! What is your name, hunter? Enter it to open your agency and take your first contract.',
     namePlaceholder: 'Enter your name...',
     defaultHunter: 'Hunter',
-    introTut: '<div><span>WASD</span> — move</div><div><span>LMB</span> — lightning beam</div><div><span>Space</span> — dash / fire</div><div><span>E</span> — laptop, console, slimes, water</div><div><span>F / L</span> — pet cat / laser</div><div><span>R</span> — replace bulb</div>',
-    introNote: 'First, you will complete a <strong>training mission with infinite health (∞ ❤️)</strong>!',
-    startTutorialBtn: 'START TRAINING MISSION →',
+    introNote: 'Training bonus <strong>+${bonus}</strong> added to your cash! Your first orders are waiting on the laptop.',
+    introNoteNoBonus: 'Your first orders are waiting on the laptop!',
+    startTutorialBtn: 'OPEN OFFICE & LAPTOP →',
+    tutBanner: '⚡ TRAINING: catch all ghosts! WASD — move | LMB — beam | Space — dash',
+    toastFirstLaptop: '💻 Welcome, {name}! Pick your first contract.',
     relocTitle: '🚚 RELOCATE: {name} ({pop})',
     relocSub: 'Choose your office plan. The new office is larger and lets you buy an extra desk for your team!',
     relocRentH3: '🔑 Rent Office',
@@ -1275,7 +1152,7 @@ const I18N = {
     ctrlOffice: '<span>WASD</span> — move &nbsp;|&nbsp; <span>E</span> — laptop / console / terrarium / water &nbsp;|&nbsp; <span>F</span> — cat &nbsp;|&nbsp; <span>L</span> — laser',
     ctrlChase: '<span>WASD</span> — steer (purple cars are possessed!) &nbsp;|&nbsp; <span>Mouse + LMB</span> — turret',
     ctrlPhoto: ' | <span>C / RMB</span> — photo 📸',
-    ctrlTut: '<span>TRAINING:</span> Hold <span>LMB</span> on a ghost! Infinite health.',
+    ctrlTut: '<span>TRAINING:</span> <span>WASD</span> — move | <span>LMB</span> — hold beam on ghost | <span>Space</span> — dash | Health ∞ ❤️',
     ctrlFire: '<span>FIRE:</span> Watch O₂ (refill at EXIT) & rescue the resident!{photo}',
     ctrlHunt: '<span>WASD</span> — move | <span>E</span> — resident / search | <span>R</span> — bulb | <span>Space</span> — dash | <span>LMB</span> — beam{photo}',
     tutSender: 'Training Grounds',
@@ -1448,7 +1325,7 @@ const I18N = {
     renameTip: 'Change hunter name',
     toastRenamed: '✏️ Name changed to "{name}"!',
     resetModalTitle: '⚠️ START OVER?',
-    resetModalDesc: 'All progress, cash, office decor, staff, and cities will be wiped. You will start fresh from entering your name.',
+    resetModalDesc: 'All progress, cash, office decor, staff, and cities will be wiped. You will start fresh from the training run and name entry.',
     resetModalYes: 'RESET EVERYTHING'
   },
   es: {
@@ -1474,13 +1351,15 @@ const I18N = {
     startBtn: '▶ JUGAR',
     continueBtn: '▶ CONTINUAR ({name})',
     startSub: 'Pulsa «JUGAR» para activar la música y los sonidos',
-    introTitle: '⚡ ¡BIENVENIDO A HAUNT CONTROL!',
-    introDesc: 'Acabas de abrir tu propia agencia cazafantasmas. ¿Cómo te llamas, cazador?',
+    introTitle: '✓ ¡PRUEBA SUPERADA!',
+    introDesc: '¡Buena cacería! ¿Cómo te llamas, cazador? Escribe tu nombre para abrir tu agencia y aceptar tu primer encargo.',
     namePlaceholder: 'Escribe tu nombre...',
     defaultHunter: 'Cazador',
-    introTut: '<div><span>WASD</span> — moverse</div><div><span>Clic izq.</span> — rayo</div><div><span>Espacio</span> — esquivar / fuego</div><div><span>E</span> — PC, consola, slimes, regar</div><div><span>F / L</span> — acariciar gato / láser</div><div><span>R</span> — cambiar bombilla</div>',
-    introNote: '¡Primero harás una <strong>misión de prueba con salud infinita (∞ ❤️)</strong>!',
-    startTutorialBtn: 'INICIAR PRUEBA →',
+    introNote: 'Bono de prueba <strong>+${bonus}</strong> en caja. ¡Tus primeros pedidos ya esperan en el portátil!',
+    introNoteNoBonus: '¡Tus primeros pedidos ya esperan en el portátil!',
+    startTutorialBtn: 'ABRIR OFICINA Y PORTÁTIL →',
+    tutBanner: '⚡ PRUEBA: ¡atrapa a los fantasmas! WASD — mover | Clic izq. — rayo | Espacio — esquivar',
+    toastFirstLaptop: '💻 ¡Bienvenido, {name}! Elige tu primer encargo.',
     relocTitle: '🚚 MUDANZA: {name} ({pop})',
     relocSub: 'Elige el tipo de oficina. ¡En la nueva ciudad es más grande y podrás comprar otra mesa para el equipo!',
     relocRentH3: '🔑 Alquilar oficina',
@@ -1687,7 +1566,7 @@ const I18N = {
     ctrlOffice: '<span>WASD</span> — mover &nbsp;|&nbsp; <span>E</span> — PC / consola / terrario / regar &nbsp;|&nbsp; <span>F</span> — gato &nbsp;|&nbsp; <span>L</span> — láser',
     ctrlChase: '<span>WASD</span> — conducir (¡los coches morados están poseídos!) &nbsp;|&nbsp; <span>Ratón + Clic izq.</span> — torreta',
     ctrlPhoto: ' | <span>C / Clic der.</span> — foto 📸',
-    ctrlTut: '<span>PRUEBA:</span> ¡Mantén <span>Clic izq.</span> sobre un fantasma! Salud infinita.',
+    ctrlTut: '<span>PRUEBA:</span> <span>WASD</span> — mover | <span>Clic izq.</span> — mantén rayo | <span>Espacio</span> — esquivar | Salud ∞ ❤️',
     ctrlFire: '<span>INCENDIO:</span> ¡Cuida el O₂ (en la SALIDA) y rescata al vecino!{photo}',
     ctrlHunt: '<span>WASD</span> — mover | <span>E</span> — vecino / buscar | <span>R</span> — bombilla | <span>Espacio</span> — esquivar | <span>Clic izq.</span> — rayo{photo}',
     tutSender: 'Campo de pruebas',
@@ -1860,7 +1739,7 @@ const I18N = {
     renameTip: 'Cambiar nombre del cazador',
     toastRenamed: '✏️ ¡Nombre cambiado a «{name}»!',
     resetModalTitle: '⚠️ ¿EMPEZAR DE CERO?',
-    resetModalDesc: 'Se borrará todo el progreso, dinero, oficina, equipo y ciudades. Empezarás desde cero, eligiendo tu nombre.',
+    resetModalDesc: 'Se borrará todo el progreso, dinero, oficina, equipo y ciudades. Empezarás desde cero con la prueba y eligiendo tu nombre.',
     resetModalYes: 'BORRAR TODO'
   }
 };
@@ -2078,7 +1957,7 @@ let keys = {};
 const mouse = { x: W/2 + 100, y: H/2, down: false };
 
 window.addEventListener('keydown', e => {
-  if (document.activeElement === playerNameInput || document.activeElement === renameInput) { if (e.code === 'Escape' && renameModal.style.display === 'flex') closeRenameModal(); if (e.code === 'Enter' && document.activeElement === renameInput) saveNewName(); return; }
+  if (document.activeElement === playerNameInput || document.activeElement === renameInput) { if (e.code === 'Escape' && renameModal.style.display === 'flex') closeRenameModal(); if (e.code === 'Enter' && document.activeElement === renameInput) saveNewName(); if (e.code === 'Enter' && document.activeElement === playerNameInput && introModal.style.display === 'flex') submitIntroName(); return; }
   if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
   keys[e.code] = true;
   if (state === 'TITLE') { if ((e.code === 'Enter' || e.code === 'Space') && startReady) startGameFromTitle(); return; }
@@ -2174,7 +2053,7 @@ function setMusicScene(name) {
   playNextInPlaylist(name);
 }
 function syncAudioMute(fromUserClick = false) {
-  musicState.muted = !!(musicState.userMuted || cgSdk.sdkMuted);
+  musicState.muted = !!musicState.userMuted;
   if (typeof muteBtn !== 'undefined' && muteBtn) {
     muteBtn.textContent = musicState.muted ? '🔇' : '🔊';
     muteBtn.classList.toggle('muted', musicState.muted);
@@ -2266,7 +2145,7 @@ function updateBeamSound(active) {
   if (beamAudio.paused) beamAudio.play().catch(() => {});
 }
 function playSfx(key, vol = 0.65) {
-  if (musicState.muted || cgSdk.sdkMuted || !SFX_FILES[key]) return;
+  if (musicState.muted || !SFX_FILES[key]) return;
   try {
     const base = sfxCache[key];
     const a = base ? base.cloneNode() : new Audio(SFX_FILES[key]);
@@ -2301,7 +2180,6 @@ let activityType = null;
 const actMouse = { x: AW / 2, y: AH / 2, down: false };
 
 function openActivity(type) {
-  cgSdk.gameplayStop();
   state = 'ACTIVITY'; activityType = type; keys = {}; mouse.down = false; actMouse.down = false; laserMode = false;
   activityModal.style.display = 'flex'; consoleMenu.style.display = type === 'CONSOLE_MENU' ? 'grid' : 'none'; actScoreEl.textContent = '';
   setMusicScene(type === 'TERRARIUM' ? 'terrarium' : 'arcade');
@@ -3085,6 +2963,9 @@ function syncOfficeLayout() {
     const startX = Math.max(135, Math.floor((OFFICE_W - ((colsInRow - 1) * gap + 115)) / 2));
     TEAM_DESKS.push({ x: startX + col * gap, y: OFFICE_H - 98 - row * 82, w: 115, h: 50 });
   }
+  if (typeof PLANT_SPOTS !== 'undefined') {
+    PLANT_SPOTS = [[56, 114], [OFFICE_W - 56, OFFICE_H - 56], [56, OFFICE_H - 56]];
+  }
   if (state === 'OFFICE_WALK') { ROOM_W = OFFICE_W; ROOM_H = OFFICE_H; }
 }
 function updateRelocateUI() {
@@ -3219,7 +3100,7 @@ function switchTab(tab) {
 tabMailBtn.onclick = () => switchTab('mail'); tabAdsBtn.onclick = () => switchTab('ads'); tabShopBtn.onclick = () => switchTab('shop');
 tabDecorBtn.onclick = () => switchTab('decor'); tabHrBtn.onclick = () => switchTab('hr'); tabBookBtn.onclick = () => switchTab('book'); tabStatsBtn.onclick = () => switchTab('stats');
 function openLaptop(tab='mail') {
-  cgSdk.gameplayStop(); state='LAPTOP'; keys={}; mouse.down=false; laserMode=false; laptopScreen.style.display='flex'; switchTab(tab); }
+  state='LAPTOP'; keys={}; mouse.down=false; laserMode=false; laptopScreen.style.display='flex'; switchTab(tab); }
 function closeLaptop() { state='OFFICE_WALK'; laptopScreen.style.display='none'; updateControlsHint(); }
 openLaptopBtn.onclick = () => { if (state==='OFFICE_WALK') openLaptop('mail'); else if (state==='LAPTOP') closeLaptop(); };
 closeLaptopBtn.onclick = closeLaptop;
@@ -3289,7 +3170,7 @@ let TEAM_DESKS = [
   { x:350, y:422, w:115, h:50 },
   { x:555, y:422, w:115, h:50 } // 3-й стол для 3-го коллеги!
 ];
-const PLANT_SPOTS = [[56, 56], [764, 464], [56, 464]];
+let PLANT_SPOTS = [[56, 114], [764, 464], [56, 464]];
 
 const DECOR_ITEMS = [
   { id:'rug', title:{ru:'🧶 Ковёр с узором',en:'🧶 Patterned Rug',es:'🧶 Alfombra decorada'}, desc:{ru:'Уютный ковёр с орнаментом.',en:'A cozy patterned rug for the office.',es:'Una alfombra acogedora con diseño.'}, price:90, cozy:15 },
@@ -3778,7 +3659,7 @@ const LAYOUTS = {
   apartments:{ name:{ru:'Многоквартирный этаж',en:'Apartment Floor',es:'Planta de pisos'}, theme:'normal', w:1360, h:820, spawn:{x:90,y:410}, walls:[{x:180,y:16,w:18,h:304},{x:180,y:500,w:18,h:304},{x:180,y:320,w:160,h:18},{x:455,y:320,w:415,h:18},{x:985,y:320,w:359,h:18},{x:180,y:482,w:220,h:18},{x:515,y:482,w:415,h:18},{x:1045,y:482,w:299,h:18},{x:750,y:16,w:18,h:304},{x:750,y:500,w:18,h:304}], rooms:[{name:{ru:'КВ. 101',en:'APT. 101',es:'PISO 101'},x:225,y:40,w:485,h:245},{name:{ru:'КВ. 102',en:'APT. 102',es:'PISO 102'},x:795,y:40,w:505,h:245},{name:{ru:'КВ. 103',en:'APT. 103',es:'PISO 103'},x:225,y:525,w:485,h:245},{name:{ru:'КВ. 104',en:'APT. 104',es:'PISO 104'},x:795,y:525,w:505,h:245}] },
   burning:{ name:{ru:'Горящее здание (🔥)',en:'Burning Building (🔥)',es:'Edificio en llamas (🔥)'}, theme:'burning', hasFire:true, w:1220, h:740, spawn:{x:95,y:370}, walls:[{x:310,y:16,w:18,h:250},{x:310,y:400,w:18,h:324},{x:328,y:360,w:240,h:18},{x:690,y:360,w:220,h:18}], rooms:[{name:{ru:'ОЧАГ 1',en:'HOTSPOT 1',es:'FOCO 1'},x:355,y:40,w:780,h:285},{name:{ru:'СКЛАД',en:'WAREHOUSE',es:'ALMACÉN'},x:355,y:405,w:780,h:290}] },
   museum:{ name:{ru:'Краеведческий музей (🏛️)',en:'City Museum (🏛️)',es:'Museo de Historia (🏛️)'}, theme:'mall', w:1320, h:760, spawn:{x:95,y:380}, walls:[{x:380,y:16,w:20,h:230},{x:380,y:490,w:20,h:254},{x:840,y:16,w:20,h:230},{x:840,y:490,w:20,h:254},{x:590,y:310,w:50,h:140}], rooms:[{name:{ru:'ЗАЛ ДРЕВНОСТИ',en:'ANTIQUITIES',es:'ANTIGÜEDADES'},x:175,y:40,w:180,h:660},{name:{ru:'ГАЛЕРЕЯ',en:'GALLERY',es:'GALERÍA'},x:430,y:40,w:380,h:660},{name:{ru:'ХРАНИЛИЩЕ',en:'VAULT',es:'BÓVEDA'},x:890,y:40,w:380,h:660}] },
-  hotel:{ name:{ru:'Старый отель «Гранд» (🏨)',en:'Old Grand Hotel (🏨)',es:'Antiguo Hotel Grand (🏨)'}, theme:'normal', w:1340, h:780, spawn:{x:95,y:390}, walls:[{x:250,y:16,w:18,h:270},{x:250,y:480,w:18,h:284},{x:268,y:286,w:340,h:18},{x:740,y:286,w:584,h:18},{x:268,y:462,w:340,h:18},{x:740,y:462,w:584,h:18},{x:780,y:16,w:18,h:270},{x:780,y:480,w:18,h:284}], rooms:[{name:{ru:'ХОЛЛ',en:'LOBBY',es:'VESTÍBULO'},x:165,y:40,w:70,h:680},{name:{ru:'ЛЮКС 201',en:'SUITE 201',es:'SUITE 201'},x:295,y:40,w:455,h:220},{name:{ru:'ЛЮКС 202',en:'SUITE 202',es:'SUITE 202'},x:825,y:40,w:465,h:220},{name:{ru:'РЕСТОРАН',en:'DINING HALL',es:'COMEDOR'},x:295,y:505,w:455,h:230},{name:{ru:'ЛЮКС 204',en:'SUITE 204',es:'SUITE 204'},x:825,y:505,w:465,h:230}] },
+  hotel:{ name:{ru:'Старый отель «Гранд» (🏨)',en:'Old Grand Hotel (🏨)',es:'Antiguo Hotel Grand (🏨)'}, theme:'normal', w:1340, h:780, spawn:{x:95,y:390}, walls:[{x:250,y:16,w:18,h:270},{x:250,y:480,w:18,h:284},{x:268,y:286,w:340,h:18},{x:740,y:286,w:240,h:18},{x:1110,y:286,w:214,h:18},{x:268,y:462,w:340,h:18},{x:740,y:462,w:240,h:18},{x:1110,y:462,w:214,h:18},{x:780,y:16,w:18,h:270},{x:780,y:480,w:18,h:284}], rooms:[{name:{ru:'ХОЛЛ',en:'LOBBY',es:'VESTÍBULO'},x:165,y:40,w:70,h:680},{name:{ru:'ЛЮКС 201',en:'SUITE 201',es:'SUITE 201'},x:295,y:40,w:455,h:220},{name:{ru:'ЛЮКС 202',en:'SUITE 202',es:'SUITE 202'},x:825,y:40,w:465,h:220},{name:{ru:'РЕСТОРАН',en:'DINING HALL',es:'COMEDOR'},x:295,y:505,w:455,h:230},{name:{ru:'ЛЮКС 204',en:'SUITE 204',es:'SUITE 204'},x:825,y:505,w:465,h:230}] },
   metro:{
     name:{ru:'Метро: станция и вагоны (🚇)',en:'Subway Station & Cars (🚇)',es:'Metro: estación y vagones (🚇)'},
     theme:'metro', w:1420, h:780, spawn:{x:95,y:210},
@@ -3972,11 +3853,11 @@ let playerName='', tutorialDone=false, cash=260, completedOrders=0, shake=0, sta
 let currentOrder=null, currentLayout=LAYOUTS.studio, ROOM_W=OFFICE_W, ROOM_H=OFFICE_H;
 
 function saveGame() {
-  try { cgSdk.setItem('haunt_control_v4', JSON.stringify({ playerName, tutorialDone, cash, rating, completedOrders, cityIdx, cityNotes, cityBossDefeated, officeOwned, rentTimer, salaryTimer, agencyToxicity, extraDesks, freshPhotos, magazineTimer, spareBulbs, coziness, brokenPlantIdx, catPuddles, discoveredGhosts, agencyStats, clientReviews, upgrades, activeSuit, activeOfficeTheme, officeTrophies, ownedDecor, agents: agents.map(a=>({...a,busy:false,timer:0,order:null})) })); } catch(e){}
+  try { gameStorage.setItem('haunt_control_v4', JSON.stringify({ playerName, tutorialDone, cash, rating, completedOrders, cityIdx, cityNotes, cityBossDefeated, officeOwned, rentTimer, salaryTimer, agencyToxicity, extraDesks, freshPhotos, magazineTimer, spareBulbs, coziness, brokenPlantIdx, catPuddles, discoveredGhosts, agencyStats, clientReviews, upgrades, activeSuit, activeOfficeTheme, officeTrophies, ownedDecor, agents: agents.map(a=>({...a,busy:false,timer:0,order:null})) })); } catch(e){}
 }
 function loadGame() {
   try {
-    const raw = cgSdk.getItem('haunt_control_v4'); if (!raw) return;
+    const raw = gameStorage.getItem('haunt_control_v4'); if (!raw) return;
     const d = JSON.parse(raw);
     playerName=d.playerName||''; tutorialDone=!!d.tutorialDone; cash=d.cash??cash; rating=d.rating??rating; completedOrders=d.completedOrders??0;
     cityIdx=d.cityIdx??0; cityNotes=d.cityNotes??0; spareBulbs=d.spareBulbs??1; coziness=d.coziness??0; brokenPlantIdx=d.brokenPlantIdx??-1;
@@ -3998,10 +3879,8 @@ const resetModal = $('reset-modal'), resetModalTitle = $('reset-modal-title'), r
   resetConfirmBtn = $('reset-confirm-btn'), resetCancelBtn = $('reset-cancel-btn');
 
 function fullResetGame() {
-  cgSdk.gameplayStop();
   updateBeamSound(false);
-  cgSdk.removeItem('haunt_control_v4');
-  try { localStorage.removeItem('haunt_control_v4'); } catch (_) {}
+  gameStorage.removeItem('haunt_control_v4');
 
   playerName = '';
   tutorialDone = false;
@@ -4089,14 +3968,10 @@ function fullResetGame() {
   updatePhotoMagUI();
   updateStatusHintsHUD();
 
-  // Immediately start fresh from name entry & tutorial
-  state = 'INTRO';
+  // Immediately start fresh from tutorial -> name entry -> office & laptop orders
+  lastTutorialBonus = 0;
   playerNameInput.value = '';
-  playerNameInput.placeholder = t('namePlaceholder');
-  introModal.style.display = 'flex';
-  updateControlsHint();
-  setMusicScene('office');
-  setTimeout(() => { playerNameInput.focus(); }, 30);
+  startTutorialOrder();
 }
 
 resetSaveBtn.onclick = () => {
@@ -4140,11 +4015,51 @@ brandNameEl.onclick = () => { if (state === 'OFFICE_WALK' || state === 'LAPTOP')
 renameSaveBtn.onclick = saveNewName;
 renameCancelBtn.onclick = closeRenameModal;
 
-startTutorialBtn.onclick = () => {
-  playerName = (playerNameInput.value || t('defaultHunter')).trim().slice(0, 16) || t('defaultHunter');
-  introModal.style.display = 'none'; updateCityUI(); saveGame();
+let lastTutorialBonus = 0;
+
+function startTutorialOrder() {
+  introModal.style.display = 'none';
   startOrder({ id:0, isTutorial:true, isNight:false, mode:'HUNT', layoutId:'studio', sender:t('tutSender'), subject:t('tutSubj'), slimeCount:2, polterCount:0, stalkerCount:0, mimicCount:1, breakerCount:0, hasRift:false, hasResident:false, hasRival:false, baseBonus:100, ratingGain:0 });
-};
+}
+
+function openNameEntryModal(bonus = 0) {
+  lastTutorialBonus = bonus;
+  updateBeamSound(false);
+  keys = {}; mouse.down = false;
+  state = 'INTRO';
+  ROOM_W = OFFICE_W; ROOM_H = OFFICE_H;
+  player.x = 410; player.y = 260; player.angle = -Math.PI / 2; player.targetGhost = null;
+  player.bulbBroken = false; player.bulbReplaceTimer = 0;
+  fireZones = []; projectiles = []; slimes = []; bloodTrails = []; dashTrails = [];
+  overlay.style.display = 'none';
+  laptopScreen.style.display = 'none';
+  hpHud.style.display = 'none'; ghostsHud.style.display = 'none'; heatHud.style.display = 'none';
+  openLaptopBtn.style.display = 'block'; breakBtn.style.display = 'block';
+  syncOfficeLayout();
+  updateMailCounter(); updateCityUI(); updateHrTabLabel(); updateRelocateUI(); updatePhotoMagUI(); updateStatusHintsHUD();
+  updateControlsHint();
+  setMusicScene('office');
+
+  $('intro-title').textContent = t('introTitle');
+  $('intro-desc').textContent = t('introDesc');
+  $('intro-note').innerHTML = bonus > 0 ? t('introNote', { bonus }) : t('introNoteNoBonus');
+  startTutorialBtn.textContent = t('startTutorialBtn');
+  playerNameInput.placeholder = t('namePlaceholder');
+  playerNameInput.value = playerName || '';
+  introModal.style.display = 'flex';
+  setTimeout(() => { playerNameInput.focus(); playerNameInput.select(); }, 30);
+}
+
+function submitIntroName() {
+  playerName = (playerNameInput.value || t('defaultHunter')).trim().slice(0, 16) || t('defaultHunter');
+  introModal.style.display = 'none';
+  playerNameInput.blur();
+  enterOffice();
+  drawOffice();
+  openLaptop('mail');
+  showToast(t('toastFirstLaptop', { name: playerName }));
+}
+startTutorialBtn.onclick = submitIntroName;
 
 const EMAIL_TEMPLATES = [
   { id:'tpl_dump', tier:'dirty', isDirty:true, minCity:0, maxCity:9, mode:'HUNT', layoutId:'dumpster',
@@ -4426,7 +4341,6 @@ function handleHuntInteract() {
 }
 
 function startChase(order) {
-  cgSdk.gameplayStart();
   currentOrder=order; state='CHASE'; keys={}; mouse.down=false; onBreak=false; breakBtn.classList.remove('active'); breakBtn.textContent=t('breakBtn');
   laptopScreen.style.display='none'; overlay.style.display='none'; openLaptopBtn.style.display='none'; breakBtn.style.display='none'; relocateBtn.style.display='none';
   hpHud.style.display='block'; ghostsHud.style.display='none'; heatHud.style.display='flex';
@@ -4441,7 +4355,6 @@ function startChase(order) {
   setMusicScene('chase');
 }
 function startEscapeChase(order, fledList) {
-  cgSdk.gameplayStart();
   currentOrder=order; state='CHASE'; huntEvent.type=null; keys={}; mouse.down=false;
   laptopScreen.style.display='none'; overlay.style.display='none'; openLaptopBtn.style.display='none'; breakBtn.style.display='none'; relocateBtn.style.display='none';
   hpHud.style.display='block'; ghostsHud.style.display='block'; heatHud.style.display='flex';
@@ -4484,7 +4397,6 @@ function updateHpUI() { if (currentOrder&&currentOrder.isTutorial) { hpHud.textC
 function rectsOverlap(a,b,pad=0){ return a.x-pad<b.x+b.w&&a.x+a.w+pad>b.x&&a.y-pad<b.y+b.h&&a.y+a.h+pad>b.y; }
 
 function enterOffice() {
-  cgSdk.gameplayStop();
   state='OFFICE_WALK'; ROOM_W=OFFICE_W; ROOM_H=OFFICE_H; player.x=410; player.y=260; player.angle=-Math.PI/2; player.targetGhost=null;
   player.bulbBroken=false; player.bulbReplaceTimer=0; fireZones=[]; projectiles=[]; slimes=[]; bloodTrails=[]; dashTrails=[]; overlay.style.display='none'; laptopScreen.style.display='none';
   hpHud.style.display='none'; ghostsHud.style.display='none'; heatHud.style.display='none'; openLaptopBtn.style.display='block'; breakBtn.style.display='block';
@@ -4518,7 +4430,6 @@ function spawnZombie(x,y,name,color='#60a5fa',meta=null) {
 }
 
 function startOrder(order) {
-  cgSdk.gameplayStart();
   currentOrder=order; currentLayout=LAYOUTS[order.layoutId]; ROOM_W=currentLayout.w; ROOM_H=currentLayout.h; walls=currentLayout.walls;
   state='PLAYING'; keys={}; mouse.down=false; onBreak=false; breakBtn.classList.remove('active'); breakBtn.textContent=t('breakBtn');
   laptopScreen.style.display='none'; overlay.style.display='none'; openLaptopBtn.style.display='none'; breakBtn.style.display='none'; relocateBtn.style.display='none';
@@ -4641,7 +4552,7 @@ function damagePlayer(amt,px=player.x,py=player.y){
   const finalAmt = (state === 'PLAYING' && currentOrder && currentOrder.isVip) ? amt * 2 : amt;
   player.hp-=finalAmt; player.invuln=1.2; shake=10; updateHpUI(); playSfx('hurt', 0.7); spawnParticles(px,py,'#e55039',18); floatingTexts.push({x:px,y:py-24,text:`-${finalAmt} ❤️`,color:'#ff6b6b',life:1.0});
   if(player.hp<=0){
-    state='FAIL'; cgSdk.gameplayStop(); huntEvent.type=null; updateBeamSound(false); playSfx('fail', 0.75); const fine=Math.min(cash,50); cash-=fine; cashEl.textContent=cash;
+    state='FAIL'; huntEvent.type=null; updateBeamSound(false); playSfx('fail', 0.75); const fine=Math.min(cash,50); cash-=fine; cashEl.textContent=cash;
     if(currentOrder&&currentOrder.isEmergency&&!currentOrder.isCityBoss&&!currentOrder.isFallen){ inbox=inbox.filter(m=>m.id!==currentOrder.id); changeRating(-0.8); overlayTitle.textContent=t('failEmTitle'); overlayText.textContent=t('failEmText',{fine}); }
     else { changeRating(-0.3); overlayTitle.textContent=t('failNormTitle'); overlayText.textContent=t('failNormText',{fine}); }
     const rv = generateClientReview(currentOrder, false, true);
@@ -4657,6 +4568,7 @@ function damagePlayer(amt,px=player.x,py=player.y){
 function blockedForPlayer(nx,ny){
   if(nx<player.r+16||nx>ROOM_W-player.r-16||ny<player.r+16||ny>ROOM_H-player.r-16)return true;
   if(state==='OFFICE_WALK'){
+    if(ny<86+player.r-4)return true;
     if(circleRectCollide(nx,ny,player.r,OFFICE_DESK.x,OFFICE_DESK.y,OFFICE_DESK.w,OFFICE_DESK.h))return true;
     if(circleRectCollide(nx,ny,player.r,CONSOLE_SPOT.x,CONSOLE_SPOT.y,CONSOLE_SPOT.w,CONSOLE_SPOT.h))return true;
     if(circleRectCollide(nx,ny,player.r,TERRA_SPOT.x,TERRA_SPOT.y,TERRA_SPOT.w,TERRA_SPOT.h))return true;
@@ -4837,7 +4749,7 @@ function updateChase(dt){
   shake=Math.max(0,shake-20*dt); heatFill.style.width=`${player.heat}%`; heatFill.style.background=player.overheated?'#e55039':(player.heat>75?'#f6b93b':'#38bdf8');
 
   if (chase.isEscapeChase && chase.targets.length === 0 && state === 'CHASE') {
-    state='CLEAR'; cgSdk.gameplayStop(); cgSdk.happyTime(); updateBeamSound(false); playSfx('win', 0.75);
+    state='CLEAR'; updateBeamSound(false); playSfx('win', 0.75);
     const bonus = Math.round(currentOrder.baseBonus * getStat('car').mult);
     cash += bonus; agencyStats.totalEarned += bonus; completedOrders++;
     changeRating(currentOrder.ratingGain); cashEl.textContent = cash;
@@ -4854,7 +4766,7 @@ function updateChase(dt){
     escapedGhosts = [];
     saveGame(); overlay.style.display = 'flex';
   } else if (!chase.isEscapeChase && chase.boss.hp <= 0 && state === 'CHASE') {
-    state='CLEAR'; cgSdk.gameplayStop(); cgSdk.happyTime(); updateBeamSound(false); playSfx('win', 0.75); const r=getOrderTotal(currentOrder); cash+=r; agencyStats.totalEarned+=r; agencyStats.ghostsCaught++; completedOrders++; changeRating(currentOrder.ratingGain); cashEl.textContent=cash; inbox=inbox.filter(m=>m.id!==currentOrder.id); const rv=generateClientReview(currentOrder,true); overlayReviewEl.className='review-box'+(rv.bad?' bad':''); overlayReviewEl.innerHTML=`<strong>${t('reviewHeader',{stars:rv.stars})}</strong> ${rv.text}`; overlayReviewEl.style.display='block'; overlayTitle.textContent=t('clearChaseTitle'); overlayText.textContent=t('clearChaseText',{r,g:currentOrder.ratingGain}); saveGame(); overlay.style.display='flex';
+    state='CLEAR'; updateBeamSound(false); playSfx('win', 0.75); const r=getOrderTotal(currentOrder); cash+=r; agencyStats.totalEarned+=r; agencyStats.ghostsCaught++; completedOrders++; changeRating(currentOrder.ratingGain); cashEl.textContent=cash; inbox=inbox.filter(m=>m.id!==currentOrder.id); const rv=generateClientReview(currentOrder,true); overlayReviewEl.className='review-box'+(rv.bad?' bad':''); overlayReviewEl.innerHTML=`<strong>${t('reviewHeader',{stars:rv.stars})}</strong> ${rv.text}`; overlayReviewEl.style.display='block'; overlayTitle.textContent=t('clearChaseTitle'); overlayText.textContent=t('clearChaseText',{r,g:currentOrder.ratingGain}); saveGame(); overlay.style.display='flex';
   }
 }
 
@@ -5452,8 +5364,15 @@ function update(dt) {
   }
 
   if (ghosts.length===0&&!rift&&currentOrder&&state==='PLAYING') {
-    state='CLEAR'; cgSdk.gameplayStop(); cgSdk.happyTime(); huntEvent.type=null; updateBeamSound(false); playSfx('win', 0.75); const bonus=Math.round(currentOrder.baseBonus*getStat('car').mult); cash+=bonus; cashEl.textContent=cash; agencyStats.totalEarned+=bonus;
-    if (currentOrder.isTutorial) { tutorialDone=true; lastRunOutcome={isTutorial:true}; overlayReviewEl.style.display='none'; overlayTitle.textContent=t('clearTutTitle'); overlayText.textContent=t('clearTutText',{name:playerName,bonus}); }
+    huntEvent.type=null; updateBeamSound(false); playSfx('win', 0.75); const bonus=Math.round(currentOrder.baseBonus*getStat('car').mult); cash+=bonus; cashEl.textContent=cash; agencyStats.totalEarned+=bonus;
+    if (currentOrder.isTutorial) {
+      tutorialDone=true; lastRunOutcome=null; currentOrder=null;
+      saveGame();
+      openNameEntryModal(bonus);
+      return;
+    }
+    state='CLEAR';
+    if (false) {}
     else {
       const flawless = player.hp >= runStartHp;
       if (flawless) agencyStats.flawlessRuns++;
@@ -6485,6 +6404,19 @@ function draw() {
     }
     ctx.drawImage(lightCanvas,0,0,W,H);
   }
+  if(currentOrder&&currentOrder.isTutorial){
+    const txt = t('tutBanner');
+    ctx.save();
+    ctx.font = '900 12.5px "Trebuchet MS",sans-serif';
+    const tw = Math.min(W - 220, ctx.measureText(txt).width + 26);
+    const bx = (W - tw) / 2, by = 12;
+    ctx.fillStyle = 'rgba(26, 20, 44, 0.86)';
+    ctx.strokeStyle = '#f6b93b'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.roundRect(bx, by, tw, 28, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center';
+    ctx.fillText(txt, W / 2, by + 18.5);
+    ctx.restore();
+  }
   if(currentLayout.hasFire){ ctx.fillStyle='#3e2723'; ctx.fillRect(16,16,170,18); ctx.fillStyle=player.oxygen<25?'#ef4444':'#38bdf8'; ctx.fillRect(18,18,166*(player.oxygen/100),14); drawGbaText(t('oxygenHud',{pct:Math.ceil(player.oxygen)}),101,30,'#fff',11.5); }
   if(player.bulbReplaceTimer>0){ ctx.fillStyle='#3e2723'; ctx.fillRect(W/2-110,H/2-58,220,18); ctx.fillStyle='#f6b93b'; ctx.fillRect(W/2-108,H/2-56,216*(1-player.bulbReplaceTimer/10),14); drawGbaText(t('bulbReplaceHud',{sec:player.bulbReplaceTimer.toFixed(1)}),W/2,H/2-64,'#fde68a'); }
   for(const f of floatingTexts)drawGbaText(f.text,f.x-cx+sx,f.y-cy+sy,f.color||'#78e08f');
@@ -6508,7 +6440,6 @@ startLogoImg.addEventListener('error', () => {
 let startReady = false;
 function finishPreload() {
   if (startReady) return;
-  cgSdk.loadingStop();
   startReady = true;
   loadFill.style.width = '100%';
   loadStatus.textContent = t('loadingReady');
@@ -6553,12 +6484,10 @@ function startGameFromTitle() {
   musicState.unlocked = true;
   startScreen.classList.add('hiding');
   setTimeout(() => { startScreen.style.display = 'none'; }, 360);
-  if (!playerName || !tutorialDone) {
-    state = 'INTRO';
-    introModal.style.display = 'flex';
-    playerNameInput.focus();
-    updateControlsHint();
-    setMusicScene('office');
+  if (!tutorialDone) {
+    startTutorialOrder();
+  } else if (!playerName) {
+    openNameEntryModal(0);
   } else {
     enterOffice();
   }
@@ -6607,10 +6536,9 @@ function applyStaticTranslations() {
   $('intro-title').textContent = t('introTitle');
   $('intro-desc').textContent = t('introDesc');
   const prevDefault = ['Охотник', 'Hunter', 'Cazador'];
-  if (prevDefault.includes(playerNameInput.value) || !playerNameInput.value) playerNameInput.value = t('defaultHunter');
+  if (prevDefault.includes(playerNameInput.value)) playerNameInput.value = t('defaultHunter');
   playerNameInput.placeholder = t('namePlaceholder');
-  $('intro-tut-grid').innerHTML = t('introTut');
-  $('intro-note').innerHTML = t('introNote');
+  $('intro-note').innerHTML = lastTutorialBonus > 0 ? t('introNote', { bonus: lastTutorialBonus }) : t('introNoteNoBonus');
   startTutorialBtn.textContent = t('startTutorialBtn');
   $('reloc-sub').textContent = t('relocSub');
   $('reloc-rent-h3').textContent = t('relocRentH3');
@@ -6667,7 +6595,7 @@ function applyStaticTranslations() {
 function setLang(newLang) {
   if (!SUPPORTED_LANGS.includes(newLang)) return;
   lang = newLang;
-  try { cgSdk.setItem('haunt_lang', lang); } catch(e) {}
+  try { gameStorage.setItem('haunt_lang', lang); } catch(e) {}
   toastEl.classList.remove('show');
   clearTimeout(toastTimer);
   applyStaticTranslations();
